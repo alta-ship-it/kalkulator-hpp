@@ -1682,6 +1682,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       weeks: [], sel: '', doc: 'rekap'
     };
     var g = state.gaji;
+    if (g.makan === undefined) g.makan = 50000;
     if (!g.weeks.length) {
       g.weeks.push({ id: 'k1', label: 'Contoh dari catatan', start: '', paid: '', lines: [
         { wid: 'w1', items: [{ n: 'Jahit kaos oversize kantong', q: 21, h: 5000 }, { n: 'Jahit kaos polosan', q: 103, h: 2500 }, { n: 'Ganti label', q: 76, h: 3500 }], hari: 0, upah: 0, plus: [], minus: [] },
@@ -1694,6 +1695,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function wkCur() { var g = G(); for (var i = 0; i < g.weeks.length; i++) if (g.weeks[i].id === g.sel) return g.weeks[i]; return g.weeks[g.weeks.length - 1]; }
   function wById(id) { var w = null; G().workers.forEach(function (x) { if (x.id === id) w = x; }); return w; }
+  function newLine(w) { var g = G(); return { wid: w.id, items: [], hari: 0, upah: w.upah || 0, plus: w.tipe !== 'harian' && g.makan > 0 ? [{ n: 'Uang makan', v: g.makan }] : [], minus: [] }; }
   function lineTotal(l) {
     var w = wById(l.wid), t = 0;
     if (w && w.tipe === 'harian') t += (l.hari || 0) * (l.upah || w.upah || 0);
@@ -1748,7 +1750,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       return '<div class="wk"><div class="row2"><input type="text" class="txt" data-gw2="' + wi + '" data-gf2="n" value="' + esc(w.n) + '"><select data-gw2="' + wi + '" data-gf2="tipe"><option value="borongan"' + (w.tipe !== 'harian' ? ' selected' : '') + '>Borongan</option><option value="harian"' + (w.tipe === 'harian' ? ' selected' : '') + '>Harian</option></select>' +
         '<button type="button" class="x" data-gwx="' + wi + '" aria-label="Hapus pegawai">&times;</button></div>' +
         (w.tipe === 'harian' ? '<div class="row2"><span>Upah per hari</span>' + numIn('data-gw2="' + wi + '" data-gf2="upah"', w.upah) + '<span></span></div>' : '') + '</div>';
-    }).join('') + '<div class="actions"><button type="button" id="b-gwadd">+ Pegawai</button></div></div>';
+    }).join('') + '<div class="actions"><button type="button" id="b-gwadd">+ Pegawai</button></div>' +
+      '<div class="wk" style="border:0;padding:0;margin-top:10px"><div class="row2"><span>Uang makan borongan per orang per minggu</span>' + numIn('data-gmk="1"', g.makan) + '<span></span></div><p class="note">Otomatis masuk ke Tambahan setiap pegawai borongan saat membuat minggu baru. Isi 0 kalau tidak ada.</p></div></div>';
     h += '<div class="card"><h2>Tarif borongan</h2><p class="sub">Tarif per pcs yang sering dipakai. Muncul sebagai pilihan saat mengetik pekerjaan.</p><div class="wk" style="border:0;padding:0">' + g.tarif.map(function (t, ti) {
       return '<div class="row2"><input type="text" class="txt" data-gt="' + ti + '" data-gf2="n" value="' + esc(t.n) + '">' + numIn('data-gt="' + ti + '" data-gf2="h"', t.h) + '<button type="button" class="x" data-gtx="' + ti + '" aria-label="Hapus tarif">&times;</button></div>';
     }).join('') + '<div class="actions"><button type="button" id="b-gtadd">+ Tarif</button></div></div></div>';
@@ -1766,7 +1769,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     function val() { return (f === 'n' || f === 'tipe') ? el.value : (parseNum(el.value) || 0); }
     if (el.id === 'f-gjweek') { if (e.type === 'change') { g.sel = el.value; save(); renderGj(); } return true; }
     if (el.id === 'f-gjdoc') { g.doc = el.value; save(); return true; }
-    if (el.id === 'f-gjaddw') { if (e.type === 'change' && el.value) { var w = wById(el.value); k.lines.push({ wid: el.value, items: [], hari: 0, upah: w.upah || 0, plus: [], minus: [] }); save(); renderGj(); } return true; }
+    if (el.id === 'f-gjaddw') { if (e.type === 'change' && el.value) { k.lines.push(newLine(wById(el.value))); save(); renderGj(); } return true; }
     if (el.getAttribute('data-gw') === 'label') { k.label = el.value; save(); return true; }
     var gl = el.getAttribute('data-gl');
     if (gl !== null) {
@@ -1781,6 +1784,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (la !== null) { k.lain[+la][f] = val(); save(); gjRefreshTotals(); return true; }
     var w2 = el.getAttribute('data-gw2');
     if (w2 !== null) { g.workers[+w2][f] = val(); save(); if (f !== 'n' || e.type === 'change') { if (e.type === 'change') renderGj(); } return true; }
+    if (el.getAttribute('data-gmk')) { g.makan = parseNum(el.value) || 0; save(); return true; }
     var gt = el.getAttribute('data-gt');
     if (gt !== null) { g.tarif[+gt][f] = val(); save(); return true; }
     return false;
@@ -1795,7 +1799,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if ((x = t.closest('[data-gtx]'))) { g.tarif.splice(+x.getAttribute('data-gtx'), 1); save(); renderGj(); return true; }
     var b = t.closest('button'), id = b ? b.id : '';
     if (id === 'b-gjnew') {
-      var nk = { id: rid('k'), label: weekLabel(), start: new Date().toISOString().slice(0, 10), paid: '', lines: g.workers.map(function (w) { return { wid: w.id, items: [], hari: 0, upah: w.upah || 0, plus: [], minus: [] }; }), lain: [] };
+      var nk = { id: rid('k'), label: weekLabel(), start: new Date().toISOString().slice(0, 10), paid: '', lines: g.workers.map(newLine), lain: [] };
       g.weeks.push(nk); g.sel = nk.id; save(); renderGj(); return true;
     }
     if (id === 'b-gjpaid') { k.paid = k.paid ? '' : new Date().toISOString().slice(0, 10); save(); renderGj(); return true; }
