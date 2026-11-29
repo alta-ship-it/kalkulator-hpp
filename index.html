@@ -307,6 +307,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     <h2 style="margin-top:28px">Order tersimpan</h2>
     <p class="note">Ketuk FOB atau CMT di atas untuk order baru. Ketuk order di bawah untuk melanjutkan.</p>
     <div id="order-list"></div>
+    <div class="card" style="margin-top:20px"><h2>Sinkron antar perangkat</h2>
+      <p class="sub" id="sync-state"></p>
+      <div class="field full"><label>Alamat sinkron (URL Web App)</label><input type="text" id="f-syncurl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="field full"><label>Kunci</label><input type="text" id="f-synckey"></div>
+      <div class="actions"><button type="button" class="primary" id="b-syncsave">Sambungkan dan sinkronkan</button><button type="button" id="b-syncnow">Sinkronkan sekarang</button><button type="button" id="b-syncoff">Putuskan</button></div>
+      <p class="note" id="sync-note"></p></div>
     <div class="card" style="margin-top:20px"><h2>Cadangan data</h2>
       <p class="sub">Semua order, vendor, tanda tangan, rekening, dan lampiran tersimpan di HP ini saja. Simpan cadangan ke Google Drive secara rutin, misalnya seminggu sekali.</p>
       <div class="actions"><button type="button" class="primary" id="b-backup">Simpan cadangan</button><button type="button" id="b-restore">Pulihkan dari cadangan</button></div>
@@ -471,8 +477,75 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
-    for (var i = 0; i < orders.list.length; i++) if (orders.list[i].id === state.orderId) { orders.list[i].d = perOrder(state); orders.list[i].upd = Date.now(); }
+    for (var i = 0; i < orders.list.length; i++) if (orders.list[i].id === state.orderId) {
+      var nd = perOrder(state);
+      if (JSON.stringify(nd) !== JSON.stringify(orders.list[i].d)) { orders.list[i].d = nd; orders.list[i].upd = Date.now(); }
+    }
     try { localStorage.setItem(ORD, JSON.stringify(orders)); } catch (e) {}
+    schedulePush();
+  }
+
+  /* ---------- Sinkronisasi antar perangkat (Google Apps Script di Drive) ---------- */
+  var SYNC = 'pandera-sync', pushT = null, syncBusy = false;
+  function syncCfg() { try { return JSON.parse(localStorage.getItem(SYNC) || '{}'); } catch (e) { return {}; } }
+  function setSync(o) { try { localStorage.setItem(SYNC, JSON.stringify(o)); } catch (e) {} }
+  function payload() { return JSON.stringify({ app: 'pandera-kalkulator', ver: 1, state: state, orders: orders }); }
+  function hashStr(s) { var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return s.length + ':' + x; }
+  function syncNote(t) { var el = document.getElementById('sync-note'); if (el) el.textContent = t; }
+  function syncStamp() { return new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  function schedulePush() {
+    var c = syncCfg(); if (!c.url || syncBusy) return;
+    clearTimeout(pushT); pushT = setTimeout(pushNow, 2500);
+  }
+  function pushNow() {
+    var c = syncCfg(); if (!c.url) return;
+    var body = payload(), hs = hashStr(body);
+    if (hs === c.hash) return;
+    syncNote('Menyimpan ke Drive...');
+    fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: c.key, data: body }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { syncNote('Gagal sinkron: ' + (j.err || 'kunci salah')); return; }
+        c = syncCfg(); c.at = j.at; c.hash = hs; setSync(c); syncNote('Tersinkron ' + syncStamp());
+      }).catch(function () { syncNote('Belum tersinkron. Cek internet, nanti dicoba lagi.'); });
+  }
+  function pullNow(manual) {
+    var c = syncCfg(); if (!c.url) return;
+    syncNote('Mengecek data di Drive...');
+    fetch(c.url + (c.url.indexOf('?') < 0 ? '?' : '&') + 'key=' + encodeURIComponent(c.key || '') + '&t=' + Date.now())
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { syncNote('Gagal sinkron: ' + (j.err || 'kunci salah')); return; }
+        var local = hashStr(payload()), dirty = c.hash && local !== c.hash;
+        if (!j.data) { c.hash = ''; setSync(c); pushNow(); return; }
+        if ((j.at || 0) > (c.at || 0) && hashStr(j.data) !== local) {
+          if ((dirty || !c.at) && !confirm(c.at ? 'Ada perubahan di perangkat lain dan juga di perangkat ini. Pakai data terbaru dari Drive? Perubahan di perangkat ini yang belum tersimpan akan diganti.' : 'Data di Drive ditemukan. Pakai data dari Drive di perangkat ini?')) { c.at = j.at; c.hash = ''; setSync(c); pushNow(); return; }
+          var d = JSON.parse(j.data);
+          syncBusy = true;
+          try { localStorage.setItem(STORE, JSON.stringify(d.state)); localStorage.setItem(ORD, JSON.stringify(d.orders)); } catch (e) {}
+          c.at = j.at; c.hash = hashStr(j.data); setSync(c);
+          location.reload();
+          return;
+        }
+        if (dirty || !c.hash) { c.at = Math.max(c.at || 0, j.at || 0); setSync(c); pushNow(); }
+        else syncNote('Tersinkron ' + syncStamp());
+        if (manual && !dirty) syncNote('Sudah sama dengan Drive. ' + syncStamp());
+      }).catch(function () { syncNote('Tidak bisa terhubung ke Drive. Cek internet atau alamat sinkron.'); });
+  }
+  function syncSetupFromHash() {
+    var m = /#sync=([^&]+)/.exec(location.hash);
+    if (!m) return;
+    try {
+      var v = decodeURIComponent(m[1]).split('|');
+      var c = syncCfg(); if (c.url !== v[0]) { c = { url: v[0], key: v[1] || '' }; } else c.key = v[1] || '';
+      setSync(c);
+    } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function renderSync() {
+    var c = syncCfg(), el = document.getElementById('sync-state');
+    if (el) el.innerHTML = c.url ? '<span class="ok">Tersambung ke Google Drive.</span> Data otomatis sama di semua perangkat yang memakai link sinkron yang sama.' : 'Belum tersambung. Data hanya ada di perangkat ini.';
+    var u = document.getElementById('f-syncurl'), k = document.getElementById('f-synckey');
+    if (u && document.activeElement !== u) u.value = c.url || '';
+    if (k && document.activeElement !== k) k.value = c.key || '';
   }
   function openOrder(id) {
     var o = null; orders.list.forEach(function (x) { if (x.id === id) o = x; });
@@ -2599,6 +2672,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var btn = t.closest('button'), id = btn ? btn.id : t.id;
     if (id === 'b-back') home();
     else if (id === 'b-openpl') openPl();
+    else if (id === 'b-syncsave') { var su = document.getElementById('f-syncurl').value.trim(), sk = document.getElementById('f-synckey').value.trim(); if (!/^https:\/\/script\.google\.com\//.test(su)) { syncNote('Alamat harus diawali https://script.google.com/'); return; } setSync({ url: su, key: sk }); renderSync(); pullNow(true); }
+    else if (id === 'b-syncnow') pullNow(true);
+    else if (id === 'b-syncoff') { if (confirm('Putuskan sinkron di perangkat ini? Data di perangkat ini tetap ada.')) { setSync({}); renderSync(); syncNote(''); } }
     else if (id === 'b-opengj') openGj();
     else if (id === 'b-plback') { curView = 'home'; document.getElementById('v-pl').hidden = true; home(); }
     else if (id === 'b-plnew') { newPl(); renderPl(); }
@@ -2656,7 +2732,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       cat: 'Please check the items upon receipt. If anything is missing or damaged, kindly let us know within 2 days of receipt.' });
     state.plSel = state.pls[state.pls.length - 1].id;
   }
-  loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary();
+  syncSetupFromHash();
+  loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary(); renderSync();
+  pullNow();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pullNow(); else pushNow(); });
 })();
 </script>
 </body>
