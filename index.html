@@ -408,7 +408,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     ttb: [], ttbSel: '', kwSel: '', kwNos: {}, kwFrom: '', kwAmount: 0, kwFor: '', kwKota: 'Bandung',
     samples: [],
     pls: [], plSel: '',
-    gaji: null,
+    gaji: null, ttd2: {},
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
     vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
@@ -562,7 +562,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var keep = perOrder(state);
     ['brand', 'up', 'brandAlamat', 'nomor', 'invNo', 'invPoRef', 'poNomor', 'sjSel', 'invDlv', 'poVendor'].forEach(function (k) { keep[k] = ''; });
     keep.invQty = 0; keep.invDP = 0; keep.hargaFix = 0; keep.dlv = []; keep.poNos = {}; keep.qty = DEF.qty;
-    keep.links = []; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
+    keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
     for (var k in keep) state[k] = keep[k];
     orders.list.unshift({ id: state.orderId, upd: Date.now(), d: perOrder(state) });
     save(); renderAtt();
@@ -861,7 +861,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     y += 26; doc.setDrawColor(0); doc.setLineWidth(0.3);
     cx.forEach(function (x) { doc.line(x, y - 5, x + 50, y - 5); });
     doc.setFont('helvetica', 'bold'); doc.text(q.ttd || '', cx[0], y);
-    doc.setFont('helvetica', 'normal'); doc.text('(Nama)', cx[1], y); doc.text('(Nama, tanggal, cap)', cx[2], y);
+    doc.setFont('helvetica', 'normal'); doc.text('(Nama)', cx[1], y); doc.text(T2('sj', '(Nama, tanggal, cap)'), cx[2], y);
     return doc;
   }
   function sjHTML(q) {
@@ -873,7 +873,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += q.table ? tableHTML(q.table) : '<div class="nt"><b>Jumlah dikirim: ' + n(q.total) + ' pcs</b></div>';
     if (q.cat) h += '<div class="nt"><b>Catatan</b>' + br(q.cat) + '</div>';
     h += '<div class="nt" style="color:#555">Barang diterima dalam keadaan baik dan jumlah sesuai, kecuali dicatat di atas.</div>';
-    h += '<div class="ttd ttd3"><div>Pengirim,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:160px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Sopir / kurir,<div class="sp"></div>(Nama)</div><div>Penerima,<div class="sp"></div>(Nama, tanggal, cap)</div></div>';
+    h += '<div class="ttd ttd3"><div>Pengirim,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:160px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Sopir / kurir,<div class="sp"></div>(Nama)</div><div>Penerima,<div class="sp"></div>' + esc(T2('sj', '(Nama, tanggal, cap)')) + '</div></div>';
     return h;
   }
 
@@ -1131,6 +1131,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div class="field full"><label>Lampiran invoice</label></div>' +
       fieldHTML(['invAttPo', 'Lampirkan PO dari brand', 'check']) + fieldHTML(['invAttSj', 'Lampirkan surat jalan', 'check']) +
       '<div class="actions"><button type="button" id="b-pobrand">+ Upload PO dari brand</button></div><div class="hint" id="inv-att"></div></div>' +
+      '<div id="ttd2-box" class="field full"><label id="ttd2-lab" for="f-ttd2"></label><input type="text" class="txt" id="f-ttd2" placeholder="Kosongkan untuk teks bawaan"></div>' +
       '<div id="pok-box">' + [['pokVendor', 'Supplier tujuan PO', 'povendor'], ['pokNomor', 'Nomor PO (kosongkan untuk otomatis)', 'text']].map(fieldHTML).join('') +
         '<div class="field full"><label>Barang yang dipesan</label></div><div id="pok-items"></div>' +
         '<div class="actions"><button type="button" data-itadd="pok">+ Tambah barang</button><button type="button" id="b-pokfill">Isi dari kebutuhan order</button></div>' +
@@ -1195,6 +1196,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     }
     var kr = document.getElementById('kerja-rinci'), kb = document.getElementById('kerja-borongan');
     if (kr) { kr.hidden = state.kerjaMode === 'borongan'; kb.hidden = state.kerjaMode !== 'borongan'; }
+    refreshTtd2();
     var ib = document.getElementById('inv-box'); if (ib) { ib.hidden = state.pdfMode !== 'invoice'; renderInvAtt(); }
     var sb = document.getElementById('sj-box'); if (sb) sb.hidden = state.pdfMode !== 'sj';
     ['pok', 'ttb', 'kw'].forEach(function (m) { var bx = document.getElementById(m + '-box'); if (bx) bx.hidden = state.pdfMode !== m; });
@@ -1696,7 +1698,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     function f(k, label, area) {
       return '<div class="field' + (area ? ' full' : '') + '"><label>' + esc(label) + '</label>' + (area ? '<textarea class="txt" rows="2" data-pf="' + k + '">' + esc(pl[k] || '') + '</textarea>' : '<input type="text" class="txt" data-pf="' + k + '" value="' + esc(pl[k] || '') + '">') + '</div>';
     }
-    document.getElementById('pl-form').innerHTML = '<h2>Isi packing list</h2>' + f('no', 'Nomor (kosongkan untuk otomatis)') + f('tgl', 'Tanggal') + f('to', 'Kepada') + f('attn', 'Attention (nama penerima)') + f('addr', 'Alamat', 1) + f('koli', 'Jumlah koli / paket') +
+    document.getElementById('pl-form').innerHTML = '<h2>Isi packing list</h2>' + f('no', 'Nomor (kosongkan untuk otomatis)') + f('tgl', 'Tanggal') + f('to', 'Kepada') + f('attn', 'Attention (nama penerima)') + f('addr', 'Alamat', 1) + f('koli', 'Jumlah koli / paket') + f('ttd2', 'Nama penerima di kolom tanda tangan (kosong: Name, date, stamp)') +
       '<div class="field full"><label>Daftar barang</label></div><div id="pl-items">' + itemsHTML('pl', pl.items, false) + '</div>' +
       '<div class="actions"><button type="button" data-itadd="pl">+ Tambah barang</button></div>' + f('cat', 'Catatan', 1) +
       '<p class="note">Tanda tangan pengirim memakai tanda tangan dan nama di kartu Surat penawaran.</p>';
@@ -1729,7 +1731,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     });
     y += 3;
     if (pl.cat) { doc.setFontSize(9.5); doc.setTextColor(80); var cl = doc.splitTextToSize(pl.cat, W); doc.text(cl, L, y); y += cl.length * 4.6 + 2; }
-    sigPdf(doc, y, L, R, ['Sent by,', q.ttd || '', true], ['Received by,', '(Name, date, stamp)'], q);
+    sigPdf(doc, y, L, R, ['Sent by,', q.ttd || '', true], ['Received by,', T2('pl', '(Name, date, stamp)')], q);
     return doc;
   }
   function plHTML(q) {
@@ -1741,7 +1743,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<table class="q"><thead><tr><th>No</th><th>Item</th><th style="text-align:right">Qty</th><th>Unit</th><th>Remarks</th></tr></thead><tbody>' +
       pl.items.map(function (it, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(it.d || '-') + '</td><td style="text-align:right">' + (it.q ? fmtIn(it.q) : '') + '</td><td>' + esc(it.u || '') + '</td><td>' + esc(it.k || '') + '</td></tr>'; }).join('') + '</tbody></table>';
     if (pl.cat) h += '<div class="nt" style="color:#555">' + esc(pl.cat) + '</div>';
-    h += '<div class="ttd"><div>Sent by,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Received by,<div class="sp"></div>(Name, date, stamp)</div></div>';
+    h += '<div class="ttd"><div>Sent by,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Received by,<div class="sp"></div>' + esc(T2('pl', '(Name, date, stamp)')) + '</div></div>';
     return h;
   }
 
@@ -1818,6 +1820,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<div class="card"><div class="total" style="font-size:18px"><span>Total gaji minggu ini</span><span id="gj-total">' + rp(weekTotal(k)) + '</span></div></div>';
     h += '<div class="card"><h2>PDF</h2><div class="field full"><label>Dokumen</label><select id="f-gjdoc"><option value="rekap"' + (g.doc === 'rekap' ? ' selected' : '') + '>Rekap gaji semua pegawai</option>' +
       k.lines.map(function (l) { var w = wById(l.wid); return w ? '<option value="slip:' + esc(w.id) + '"' + (g.doc === 'slip:' + w.id ? ' selected' : '') + '>Slip gaji ' + esc(w.n) + '</option>' : ''; }).join('') + '</select></div>' +
+      '<div class="field full"><label>Nama "Disetujui oleh" di rekap</label><input type="text" class="txt" data-gttd2="1" value="' + esc(g.ttd2 || '') + '" placeholder="Kosongkan untuk (Nama)"></div>' +
       '<div class="actions"><button type="button" id="b-gj-preview">Lihat preview</button><button type="button" class="primary" id="b-gj-share">Bagikan PDF</button><button type="button" id="b-gj-save">Simpan ke File</button><button type="button" id="b-gj-print">Cetak</button></div><p class="note" id="gj-note"></p></div>';
     h += '<div class="card"><h2>Data pegawai</h2>' + g.workers.map(function (w, wi) {
       return '<div class="wk"><div class="row2"><input type="text" class="txt" data-gw2="' + wi + '" data-gf2="n" value="' + esc(w.n) + '"><select data-gw2="' + wi + '" data-gf2="tipe"><option value="borongan"' + (w.tipe !== 'harian' ? ' selected' : '') + '>Borongan</option><option value="harian"' + (w.tipe === 'harian' ? ' selected' : '') + '>Harian</option></select>' +
@@ -1857,6 +1860,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (la !== null) { k.lain[+la][f] = val(); save(); gjRefreshTotals(); return true; }
     var w2 = el.getAttribute('data-gw2');
     if (w2 !== null) { g.workers[+w2][f] = val(); save(); if (f !== 'n' || e.type === 'change') { if (e.type === 'change') renderGj(); } return true; }
+    if (el.getAttribute('data-gttd2')) { g.ttd2 = el.value; save(); return true; }
     if (el.getAttribute('data-gmk')) { g.makan = parseNum(el.value) || 0; save(); return true; }
     var gt = el.getAttribute('data-gt');
     if (gt !== null) { g.tarif[+gt][f] = val(); save(); return true; }
@@ -1922,7 +1926,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     doc.setDrawColor(B[0], B[1], B[2]); doc.setLineWidth(0.8); doc.line(L, y - 3, R, y - 3); y += 3;
     doc.setFontSize(12); row(q.slip ? 'Gaji diterima' : 'Total gaji minggu ini', rp(q.total), true);
     if (q.paid) { doc.setFontSize(10); doc.setTextColor(27, 122, 61); doc.text('Dibayar ' + dmy(q.paid), L + 2, y + 2); doc.setTextColor(0); y += 6; }
-    sigPdf(doc, y + 4, L, R, ['Dibuat oleh,', q.ttd || '', true], [q.slip ? 'Diterima oleh,' : 'Disetujui oleh,', q.slip ? q.people[0].n : '(Nama)'], q);
+    sigPdf(doc, y + 4, L, R, ['Dibuat oleh,', q.ttd || '', true], [q.slip ? 'Diterima oleh,' : 'Disetujui oleh,', q.slip ? q.people[0].n : T2('gj', '(Nama)')], q);
     return doc;
   }
   function gjHTML(q) {
@@ -1934,8 +1938,26 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     });
     if (q.lain.length) h += '<table class="q"><thead><tr><th>Biaya lain</th><th></th></tr></thead><tbody>' + q.lain.map(function (x) { return '<tr><td>' + esc(x.n || '-') + '</td><td style="text-align:right">' + rp(x.v || 0) + '</td></tr>'; }).join('') + '</tbody></table>';
     h += '<div class="nt" style="font-size:16px"><b>' + (q.slip ? 'Gaji diterima' : 'Total gaji minggu ini') + ': ' + rp(q.total) + '</b>' + (q.paid ? '<br><span style="color:#1b7a3d">Dibayar ' + dmy(q.paid) + '</span>' : '') + '</div>';
-    h += '<div class="ttd"><div>Dibuat oleh,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>' + (q.slip ? 'Diterima oleh,' : 'Disetujui oleh,') + '<div class="sp"></div>' + esc(q.slip ? q.people[0].n : '(Nama)') + '</div></div>';
+    h += '<div class="ttd"><div>Dibuat oleh,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>' + (q.slip ? 'Diterima oleh,' : 'Disetujui oleh,') + '<div class="sp"></div>' + esc(q.slip ? q.people[0].n : T2('gj', '(Nama)')) + '</div></div>';
     return h;
+  }
+
+  // Nama penanda tangan pihak kedua, bisa diisi sendiri per jenis dokumen.
+  var T2LABEL = { brand: 'Approved by (pihak brand)', sj: 'Penerima barang', po: 'Diterima oleh (vendor)', pok: 'Diterima oleh (supplier)', ttb: 'Diserahkan oleh (pihak brand)' };
+  function T2(mode, def) {
+    if (mode === 'pl') { var cp = curPl(); return (cp && cp.ttd2) || def; }
+    if (mode === 'gj') { var g = G(); return g.ttd2 || def; }
+    var v = (state.ttd2 || {})[mode];
+    return v && String(v).trim() ? v : def;
+  }
+  function refreshTtd2() {
+    var box = document.getElementById('ttd2-box'), el = document.getElementById('f-ttd2');
+    if (!box) return;
+    var lab = T2LABEL[state.pdfMode];
+    box.hidden = !lab;
+    if (!lab) return;
+    document.getElementById('ttd2-lab').textContent = 'Nama tanda tangan pihak kedua: ' + lab;
+    if (document.activeElement !== el) el.value = (state.ttd2 || {})[state.pdfMode] || '';
   }
 
   /* ---------- Sampel dan QC ---------- */
@@ -2016,7 +2038,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     y = simpleTablePdf(doc, q.tb, y, L, R);
     if (q.cat) { var cl = doc.splitTextToSize(q.cat, W); doc.setFont('helvetica', 'bold'); doc.text('Catatan', L, y); y += 5; doc.setFont('helvetica', 'normal'); doc.text(cl, L, y); y += cl.length * 4.8 + 4; }
     doc.setFontSize(9.5); doc.setTextColor(60); var ck = doc.splitTextToSize('Bahan di atas sudah diterima dan dicek jumlahnya. Sisa bahan setelah produksi dikembalikan atau dilaporkan ke pemilik bahan.', W); doc.text(ck, L, y); y += ck.length * 4.6 + 2;
-    sigPdf(doc, y, L, R, ['Diterima oleh,', q.ttd || '', true], ['Diserahkan oleh,', q.dari || '(Nama)'], q);
+    sigPdf(doc, y, L, R, ['Diterima oleh,', q.ttd || '', true], ['Diserahkan oleh,', T2('ttb', q.dari || '(Nama)')], q);
     return doc;
   }
   function ttbHTML(q) {
@@ -2026,7 +2048,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<table class="q"><thead><tr><th>Barang</th><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr></thead><tbody>' + q.tb.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td style="text-align:right">' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody></table>';
     if (q.cat) h += '<div class="nt"><b>Catatan</b>' + esc(q.cat) + '</div>';
     h += '<div class="nt" style="color:#555">Bahan di atas sudah diterima dan dicek jumlahnya. Sisa bahan setelah produksi dikembalikan atau dilaporkan ke pemilik bahan.</div>';
-    h += '<div class="ttd"><div>Diterima oleh,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Diserahkan oleh,<div class="sp"></div>' + esc(q.dari || '(Nama)') + '</div></div>';
+    h += '<div class="ttd"><div>Diterima oleh,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Diserahkan oleh,<div class="sp"></div>' + esc(T2('ttb', q.dari || '(Nama)')) + '</div></div>';
     return h;
   }
 
@@ -2181,7 +2203,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     y += 26; doc.setDrawColor(0); doc.setLineWidth(0.3);
     doc.line(L, y - 5, L + 55, y - 5); doc.line(R - 60, y - 5, R, y - 5);
     doc.setFont('helvetica', 'bold'); doc.text(q.ttd || '', L, y);
-    doc.setFont('helvetica', 'normal'); doc.text(q.vendor, R - 60, y);
+    doc.setFont('helvetica', 'normal'); doc.text(T2(state.pdfMode === 'pok' ? 'pok' : 'po', q.vendor), R - 60, y);
     return doc;
   }
 
@@ -2200,7 +2222,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Total</b></td><td style="text-align:right"><b>' + esc(q.total) + '</b></td></tr></tbody></table>';
     if (q.sizes) h += '<div class="nt"><b>Rincian ukuran dan warna</b></div>' + tableHTML(q.sizes);
     q.notes.forEach(function (nt) { h += '<div class="nt"><b>' + esc(nt[0]) + '</b>' + br(nt[1]) + '</div>'; });
-    h += '<div class="ttd"><div>Hormat kami,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Diterima oleh,<div class="sp"></div>' + esc(q.vendor) + '</div></div>';
+    h += '<div class="ttd"><div>Hormat kami,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Diterima oleh,<div class="sp"></div>' + esc(T2(state.pdfMode === 'pok' ? 'pok' : 'po', q.vendor)) + '</div></div>';
     return h;
   }
 
@@ -2283,7 +2305,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     y += 26; doc.setDrawColor(0); doc.setLineWidth(0.3);
     doc.line(L, y - 5, L + 55, y - 5); doc.line(R - 60, y - 5, R, y - 5);
     doc.setFont('helvetica', 'bold'); doc.text(q.ttd || '', L, y);
-    doc.setFont('helvetica', 'normal'); doc.text('(Name and date)', R - 60, y);
+    doc.setFont('helvetica', 'normal'); doc.text(T2('brand', '(Name and date)'), R - 60, y);
     return doc;
   }
 
@@ -2301,7 +2323,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       (q.items.length > 1 ? '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Grand total</b></td><td style="text-align:right"><b>Rp ' + Math.round(q.items.reduce(function (a, it) { return a + it.totalN; }, 0)).toLocaleString('en-US') + '</b></td></tr>' : '') + '</tbody></table>';
     q.items.forEach(function (it) { if (it.sizes) h += '<div class="nt"><b>Size breakdown' + (q.items.length > 1 ? ': ' + esc(it.produk) : '') + '</b></div>' + tableHTML(it.sizes, ['Color'].concat(it.sizes.head.slice(1))); });
     q.notes.forEach(function (nt) { h += '<div class="nt"><b>' + esc(nt[0]) + '</b>' + br(nt[1]) + '</div>'; });
-    h += '<div class="ttd"><div>Sincerely,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Approved by,<div class="sp"></div>(Name and date)</div></div>';
+    h += '<div class="ttd"><div>Sincerely,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Approved by,<div class="sp"></div>' + esc(T2('brand', '(Name and date)')) + '</div></div>';
     return h;
   }
 
@@ -2511,6 +2533,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var el = e.target;
     if (!el || !el.getAttribute) return;
     if (curView === 'gj' && gjInput(el, e)) return;
+    if (el.id === 'f-ttd2') { state.ttd2 = state.ttd2 || {}; state.ttd2[state.pdfMode] = el.value; save(); return; }
     if (el.id === 'f-plpick') { if (e.type === 'change') { state.plSel = el.value; save(); renderPl(); } return; }
     var pf = el.getAttribute('data-pf'); if (pf) { var cpl = curPl(); if (cpl) { cpl[pf] = el.value; save(); } return; }
     if (el.id === 'f-lkadd') { if (e.type === 'change' && el.value) { state.links = (state.links || []).concat([el.value]); save(); renderLinks(); render(); } return; }
