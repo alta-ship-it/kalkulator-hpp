@@ -430,7 +430,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     pls: [], plSel: '',
     gaji: null, ttd2: {}, logo: '', logoRatio: 0,
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
-    vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '',
+    vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '', fobSub: 0, byFob: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
     poVendor: '', poNomor: '', poKirim: '', poBayar: 'Pembayaran 14 hari setelah barang diterima dan dicek, transfer bank.', poCatatan: 'Barang yang cacat atau tidak sesuai spesifikasi dikembalikan untuk diperbaiki tanpa biaya tambahan.',
     qty: 15000,
@@ -943,11 +943,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var sus = 1 + s.susut / 100;
     var c = {};
     var meter = s.satuan === 'meter';
+    c.fobSub = fob && s.kerjaMode === 'fob';
+    if (c.fobSub) fob = false;
     c.kainUtama = fob ? (meter ? s.kainM * s.pakaiM * sus : s.kain / y * sus) : 0;
     c.furing = fob && meter ? s.furingM * s.pakaiFuring * sus : 0;
     c.kain = c.kainUtama + c.furing;
     c.rib = fob && !meter ? (s.kain + s.ribSel) * s.ribRol / (s.rol * y) * sus : 0;
-    c.kerja = s.kerjaMode === 'borongan' ? (s.cmtSub || 0) : s.cutting + s.making + s.trimming;
+    c.kerja = c.fobSub ? (s.fobSub || 0) : s.kerjaMode === 'borongan' ? (s.cmtSub || 0) : s.cutting + s.making + s.trimming;
     c.custom = s.custom.reduce(function (a, x) { return a + x.v; }, 0);
     c.reject = (c.kain + c.rib + c.kerja) * s.reject / 100;
     c.hpp = c.kain + c.rib + c.kerja + c.custom + c.reject;
@@ -977,7 +979,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (kind === 'dlvsel') h += '<select id="f-' + key + '" data-k="' + key + '"></select>';
     else if (kind === 'ttbsel' || kind === 'kwsel') h += '<select id="f-' + key + '" data-k="' + key + '"></select>';
     else if (kind === 'satuan') h += selectHTML(key, [['kg', 'Kilogram (kaos, rajut)'], ['meter', 'Meter (jaket, kemeja, blazer)']]);
-    else if (kind === 'kmode') h += selectHTML(key, [['rinci', 'Rinci: cutting, making, trimming'], ['borongan', 'Subcon borongan (satu harga)']]);
+    else if (kind === 'kmode') h += selectHTML(key, [['rinci', 'Rinci: cutting, making, trimming'], ['borongan', 'Subcon jahit borongan (satu harga)']].concat(scheme === 'FOB' ? [['fob', 'Subcon FOB: vendor beli bahan dan jahit']] : []));
     else if (kind === 'vendor') h += '<select class="vsel" id="f-' + key + '" data-k="' + key + '">' + vendorOptions(state[key]) + '</select>';
     else if (kind === 'povendor') h += '<select class="vsel" id="f-' + key + '" data-k="' + key + '"></select>';
     else if (kind === 'area') h += '<textarea class="txt" rows="3" id="f-' + key + '" data-k="' + key + '">' + esc(state[key]) + '</textarea>';
@@ -1003,7 +1005,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   // Semua pekerjaan per pcs beserta siapa yang mengerjakan.
   function workItems() {
-    var w = state.kerjaMode === 'borongan' ? [['Jasa jahit borongan (cutting, making, trimming)', state.cmtSub, state.byCmt]] :
+    var w = (state.kerjaMode === 'fob' && scheme === 'FOB') ? [['Produk jadi FOB (bahan, cutting, making, trimming)', state.fobSub, state.byFob]] :
+      state.kerjaMode === 'borongan' ? [['Jasa jahit borongan (cutting, making, trimming)', state.cmtSub, state.byCmt]] :
       [['Cutting', state.cutting, state.byCutting], ['Making (jahit)', state.making, state.byMaking], ['Trimming', state.trimming, state.byTrimming]];
     state.custom.forEach(function (x) { if (x.v > 0 || x.n) w.push([x.n || 'Biaya lain', x.v, x.by || '']); });
     return w.map(function (x) { return { l: x[0], v: x[1], by: vendorById(x[2]) ? x[2] : '' }; });
@@ -1118,6 +1121,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         ['making', 'Making (jahit)'], ['byMaking', 'Making dikerjakan oleh', 'vendor'],
         ['trimming', 'Trimming (finishing, benang)'], ['byTrimming', 'Trimming dikerjakan oleh', 'vendor']].map(fieldHTML).join('') + '</div>' +
       '<div id="kerja-borongan">' + [['byCmt', 'Vendor subcon', 'vendor'], ['cmtSub', 'Harga borongan per pcs (Rp)', null, 'Satu harga untuk cutting, making, dan trimming.']].map(fieldHTML).join('') + '</div>' +
+      '<div id="kerja-fob">' + [['byFob', 'Vendor subcon FOB', 'vendor'], ['fobSub', 'Harga FOB dari vendor per pcs (Rp)', null, 'Vendor yang membeli bahan dan menjahit sampai jadi. Kartu Bahan dan Rib tidak dipakai.']].map(fieldHTML).join('') + '</div>' +
       '<div class="total"><span>Total pengerjaan</span><span id="x-kerja"></span></div></div>';
     h += '<div class="card" id="c-custom"><h2>Custom: biaya lain</h2>' +
       '<p class="sub">Plastik, overhead, atau biaya apa saja per pcs. Tambah atau hapus sesuai kebutuhan.</p>' +
@@ -1222,7 +1226,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function parts(c) {
     var p = [];
-    if (scheme === 'FOB') {
+    if (scheme === 'FOB' && !c.fobSub) {
       if (state.satuan === 'meter') { p.push(['Kain (' + fmtIn(state.pakaiM) + ' m)', c.kainUtama]); if (c.furing > 0) p.push(['Furing (' + fmtIn(state.pakaiFuring) + ' m)', c.furing]); }
       else { p.push(['Kain', c.kain]); p.push(['Rib', c.rib]); }
     }
@@ -1248,7 +1252,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       var xb = document.getElementById('x-bahan'); if (xb) xb.textContent = rp(c.kain + c.rib);
     }
     var kr = document.getElementById('kerja-rinci'), kb = document.getElementById('kerja-borongan');
-    if (kr) { kr.hidden = state.kerjaMode === 'borongan'; kb.hidden = state.kerjaMode !== 'borongan'; }
+    var km = state.kerjaMode === 'fob' && scheme !== 'FOB' ? 'rinci' : state.kerjaMode;
+    if (kr) { kr.hidden = km !== 'rinci'; kb.hidden = km !== 'borongan'; var kf = document.getElementById('kerja-fob'); if (kf) kf.hidden = km !== 'fob'; }
+    var cb2 = document.getElementById('c-bahan'); if (cb2) { cb2.hidden = km === 'fob'; var cr2 = document.getElementById('c-rib'); if (cr2 && km === 'fob') cr2.hidden = true; }
     refreshTtd2();
     var ib = document.getElementById('inv-box'); if (ib) { ib.hidden = state.pdfMode !== 'invoice'; renderInvAtt(); }
     var sb = document.getElementById('sj-box'); if (sb) sb.hidden = state.pdfMode !== 'sj';
@@ -1302,7 +1308,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (curView === 'pl') { var cpd = curPl() || {}; return { title: 'Packing List', file: 'Packing-List-' + (cpd.no || '') + (cpd.to ? '-' + cpd.to.replace(/[^A-Za-z0-9]+/g, '-') : '') + '.pdf', meta: [], sections: [] }; }
     var c = calc(state, scheme), fob = scheme === 'FOB';
     var date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    var skemaTxt = fob ? 'FOB (kain dari konveksi)' : 'CMT (kain dari brand)';
+    var skemaTxt = fob ? (state.kerjaMode === 'fob' ? 'FOB, dikerjakan vendor subcon (vendor beli bahan dan jahit)' : 'FOB (kain dari konveksi)') : 'CMT (kain dari brand)';
     var d = { meta: [['Tanggal', date], ['Untuk', state.brand || '-'], ['Dari', state.usaha || '-'], ['Produk', state.nama || '-'], ['Skema', skemaTxt]], sections: [], note: '' };
     if (state.pdfMode === 'internal') {
       d.title = 'Rincian Hitung Harga Konveksi (Internal)';
@@ -2176,7 +2182,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     function pad(x) { return (x < 10 ? '0' : '') + x; }
     var tot = 0;
     var rows = its.map(function (w) { var t = w.v * state.qty; tot += t; return [w.l, state.spek || '-', n(state.qty) + ' pcs', rp(w.v), rp(t)]; });
-    var notes = [['Harga sudah termasuk', state.poInclude], ['Harga belum termasuk', state.poExclude], ['Syarat pembayaran', state.poBayar], ['Pengiriman dan waktu produksi', state.poKirim], ['Ketentuan lain', state.poCatatan]]
+    var fobPo = state.kerjaMode === 'fob' && scheme === 'FOB';
+    var inc = state.poInclude, exc = state.poExclude;
+    if (fobPo && inc === DEF.poInclude) inc = 'Bahan, cutting, making, trimming, dan packing per pcs sesuai sampel yang disetujui.';
+    if (fobPo && exc === DEF.poExclude) exc = 'Label dan hangtag (dari kami), ongkos kirim.';
+    var notes = [['Harga sudah termasuk', inc], ['Harga belum termasuk', exc], ['Syarat pembayaran', state.poBayar], ['Pengiriman dan waktu produksi', state.poKirim], ['Ketentuan lain', state.poCatatan]]
       .filter(function (x) { return x[1] && String(x[1]).trim(); });
     return {
       usaha: state.usaha, alamat: state.alamat, telp: state.telp,
@@ -2668,6 +2678,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (!k) return;
     if (el.tagName === 'SELECT' || el.classList.contains('txt')) state[k] = el.value;
     else state[k] = parseNum(el.value);
+    if (k === 'kerjaMode' && state.kerjaMode === 'fob' && !state.fobSub) { state.fobSub = Math.round(calc(Object.assign({}, state, { kerjaMode: 'rinci' }), 'FOB').kain + calc(Object.assign({}, state, { kerjaMode: 'rinci' }), 'FOB').rib + state.cutting + state.making + state.trimming); setField('fobSub'); }
     if (k === 'kerjaMode' && state.kerjaMode === 'borongan' && !state.cmtSub) { state.cmtSub = state.cutting + state.making + state.trimming; setField('cmtSub'); }
     if (k === 'invDlv') { state.invNo = (state.invNos || {})[state.invDlv || 'all'] || ''; setField('invNo'); }
     if (k === 'invNo') { state.invNos = state.invNos || {}; state.invNos[state.invDlv || 'all'] = state.invNo; }
