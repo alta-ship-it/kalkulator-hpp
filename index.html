@@ -1470,7 +1470,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       tanggal: dt(now), berlaku: state.berlaku > 0 ? dt(until) : '',
       kepada: state.brand || '-', up: state.up,
       perihal: 'Price quotation for ' + productItems(en).map(function (x) { return x.produk; }).join(', ') + ' (' + scheme + ')',
-      items: productItems(en).map(function (x) { return { produk: x.produk, spek: x.spek, qty: en(x.qtyN) + ' pcs', harga: 'Rp ' + en(x.harga), total: 'Rp ' + en(x.total), totalN: x.total, sizes: x.sizes }; }),
+      items: productItems(en).map(function (x) { return { produk: x.produk, spek: x.spek, qtyN: x.qtyN, qty: en(x.qtyN) + ' pcs', harga: 'Rp ' + en(x.harga), total: 'Rp ' + en(x.total), totalN: x.total, sizes: x.sizes }; }),
       produk: state.nama || '-', spek: state.spek, qty: en(state.qty) + ' pcs', harga: 'Rp ' + en(c.harga), total: 'Rp ' + en(c.omzet),
       notes: [['Price includes', termasuk], ['Price excludes', state.belum], ['Payment terms', state.bayar],
         ['Delivery and production time', state.kirim], ['Other terms', state.ketentuan]].filter(function (x) { return x[1] && String(x[1]).trim(); }),
@@ -2340,7 +2340,14 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     });
     if (q.items.length > 1) {
       var gt = q.items.reduce(function (a, it) { return a + it.totalN; }, 0);
-      doc.setFont('helvetica', 'bold'); doc.text('Grand total', L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt).toLocaleString('en-US'), L + 172, y, { align: 'right' }); y += 4;
+      doc.setFont('helvetica', 'bold'); doc.text('Grand total', L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt).toLocaleString('en-US'), L + 172, y, { align: 'right' }); y += 5.5;
+      var tq = q.items.reduce(function (a, it) { return a + (it.qtyN || 0); }, 0);
+      if (tq > 0) {
+        doc.setFont('helvetica', 'normal'); doc.setTextColor(60);
+        doc.text('Total quantity', L + 138, y, { align: 'right' }); doc.text(Math.round(tq).toLocaleString('en-US') + ' pcs', L + 172, y, { align: 'right' }); y += 5.5;
+        doc.setFont('helvetica', 'bold'); doc.setTextColor(0);
+        doc.text('Average price / pcs', L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt / tq).toLocaleString('en-US'), L + 172, y, { align: 'right' }); y += 4;
+      }
     }
     y += 4;
     q.items.forEach(function (it) {
@@ -2386,7 +2393,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<div class="m"><b>Subject</b>' + esc(q.perihal) + '</div>';
     h += '<table class="q"><thead><tr><th>Product</th><th>Specification</th><th style="text-align:right">Quantity</th><th style="text-align:right">Unit price</th><th style="text-align:right">Total</th></tr></thead><tbody>' +
       q.items.map(function (it) { return '<tr><td>' + esc(it.produk) + '</td><td>' + br(it.spek || '-') + '</td><td style="text-align:right">' + esc(it.qty) + '</td><td style="text-align:right">' + esc(it.harga) + '</td><td style="text-align:right"><b>' + esc(it.total) + '</b></td></tr>'; }).join('') +
-      (q.items.length > 1 ? '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Grand total</b></td><td style="text-align:right"><b>Rp ' + Math.round(q.items.reduce(function (a, it) { return a + it.totalN; }, 0)).toLocaleString('en-US') + '</b></td></tr>' : '') + '</tbody></table>';
+      (q.items.length > 1 ? '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Grand total</b></td><td style="text-align:right"><b>Rp ' + Math.round(q.items.reduce(function (a, it) { return a + it.totalN; }, 0)).toLocaleString('en-US') + '</b></td></tr>' + (function () {
+        var gt = q.items.reduce(function (a, it) { return a + it.totalN; }, 0), tq = q.items.reduce(function (a, it) { return a + (it.qtyN || 0); }, 0);
+        return tq > 0 ? '<tr><td></td><td></td><td></td><td style="text-align:right">Total quantity</td><td style="text-align:right">' + Math.round(tq).toLocaleString('en-US') + ' pcs</td></tr>' +
+          '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Average price / pcs</b></td><td style="text-align:right"><b>Rp ' + Math.round(gt / tq).toLocaleString('en-US') + '</b></td></tr>' : '';
+      })() : '') + '</tbody></table>';
     q.items.forEach(function (it) { if (it.sizes) h += '<div class="nt"><b>Size breakdown' + (q.items.length > 1 ? ': ' + esc(it.produk) : '') + '</b></div>' + tableHTML(it.sizes, ['Color'].concat(it.sizes.head.slice(1))); });
     q.notes.forEach(function (nt) { h += '<div class="nt"><b>' + esc(nt[0]) + '</b>' + br(nt[1]) + '</div>'; });
     h += '<div class="ttd"><div>Sincerely,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Approved by,<div class="sp"></div>' + esc(T2('brand', '(Name and date)')) + '</div></div>';
