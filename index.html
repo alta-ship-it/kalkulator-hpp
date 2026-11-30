@@ -267,6 +267,8 @@ button.danger { color: var(--bad, #b3261e); }
 .prow { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line, #e3e3e3); font-size: 14px; }
 .prow small { color: var(--muted); }
 .prow button { flex: none; }
+.pbtn { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.pbtn .pdel { color: #a33; border-color: #e3b9b9; background: transparent; }
 h3.ph { font-size: 14px; margin: 14px 0 4px; }
 .ok { color: #1b7a3d; font-weight: 600; } .warn { color: #9a6200; font-weight: 600; } .bad { color: #b3261e; font-weight: 600; }
 .chk { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 6px 0; }
@@ -615,7 +617,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     for (var i = 0; i < list.length; i++) if (list[i].no === rec.no) { for (var k in rec) if (rec[k] !== undefined) list[i][k] = rec[k]; return; }
     list.push(rec);
   }
-  // Catat invoice dan PO setiap kali dokumennya dibuat, supaya bisa dipantau pembayarannya.
+  // Catat invoice dan PO saat dokumennya dibagikan, disimpan atau dicetak (bukan saat preview).
   function recordDocs() {
     var m = state.pdfMode, today = new Date().toISOString().slice(0, 10);
     state.piutang = state.piutang || []; state.utang = state.utang || [];
@@ -641,12 +643,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (!box) return;
     var pi = (state.piutang || []).map(function (x, i) {
       return '<div class="prow"><div><b>' + esc(x.no) + '</b> · ' + rp(x.amount) + '<br><small>Terbit ' + dmy(x.tgl) + ' · jatuh tempo ' + dmy(x.due) + '</small><br>' + payStatus(x, true) + '</div>' +
-        '<button type="button" data-ppay="' + i + '">' + (x.paid ? 'Batal lunas' : 'Tandai lunas') + '</button></div>';
-    }).join('') || '<p class="note">Belum ada invoice. Invoice tercatat otomatis saat dibuat.</p>';
+        '<div class="pbtn"><button type="button" data-ppay="' + i + '">' + (x.paid ? 'Batal lunas' : 'Tandai lunas') + '</button><button type="button" class="pdel" data-pdel="p|' + i + '">Hapus</button></div></div>';
+    }).join('') || '<p class="note">Belum ada invoice. Invoice tercatat otomatis saat PDF-nya dibagikan atau disimpan.</p>';
     var ut = (state.utang || []).map(function (x, i) {
       var v = vendorById(x.vendor);
       return '<div class="prow"><div><b>' + esc(x.no) + '</b> · ' + esc(v ? vendorName(v, state.vendors.indexOf(v)) : 'Vendor') + ' · ' + rp(x.amount) + '<br><small>PO ' + dmy(x.tgl) + '</small><br>' + payStatus(x, false) + '</div>' +
-        '<button type="button" data-upay="' + i + '">' + (x.paid ? 'Batal lunas' : 'Tandai lunas') + '</button></div>';
+        '<div class="pbtn"><button type="button" data-upay="' + i + '">' + (x.paid ? 'Batal lunas' : 'Tandai lunas') + '</button><button type="button" class="pdel" data-pdel="u|' + i + '">Hapus</button></div></div>';
     }).join('') || '<p class="note">Belum ada PO ke vendor atau supplier.</p>';
     var sumP = (state.piutang || []).reduce(function (a, x) { return a + (x.paid ? 0 : x.amount); }, 0);
     var sumU = (state.utang || []).reduce(function (a, x) { return a + (x.paid ? 0 : x.amount); }, 0);
@@ -1134,7 +1136,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div class="actions" style="margin-top:6px"><button type="button" id="b-vadd">+ Tambah vendor</button></div></div>';
     h += '<div class="card" id="c-sample"><h2>Sampel dan QC</h2><p class="sub">Catat persetujuan sampel sebelum produksi massal. Reject per pengiriman diisi di kartu Pengiriman.</p><div id="sample-rows"></div><div class="actions"><button type="button" id="b-sadd">+ Tahap sampel</button></div><p class="note" id="qc-sum"></p></div>';
     h += '<div class="card" id="c-ttb"><h2>Bahan dari brand</h2><p class="sub">Untuk order CMT: catat kain dan aksesoris yang diterima dari brand. Bisa dicetak sebagai tanda terima.</p><div id="ttb-rows"></div><div class="actions"><button type="button" id="b-tadd">+ Penerimaan bahan</button></div></div>';
-    h += '<div class="card" id="c-pay"><h2>Pembayaran</h2><p class="sub">Invoice dan PO tercatat otomatis saat dibuat. Tandai lunas kalau uang sudah masuk atau sudah kamu transfer.</p><div id="pay-rows"></div></div>';
+    h += '<div class="card" id="c-pay"><h2>Pembayaran</h2><p class="sub">Invoice dan PO tercatat otomatis saat PDF-nya dibagikan, disimpan atau dicetak. Preview tidak dicatat. Tandai lunas kalau uang sudah masuk atau sudah kamu transfer, atau Hapus kalau tidak jadi.</p><div id="pay-rows"></div></div>';
     h += '<div class="card" id="c-dlv"><h2>Pengiriman dan surat jalan</h2><p class="sub">Satu pengiriman = satu surat jalan. Nomor surat jalan otomatis.</p>' +
       '<p class="note" id="dlv-sum"></p><div id="dlv-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-dadd">+ Pengiriman baru</button></div></div>';
     h += '<div class="card" id="c-att"><h2>Lampiran: tech pack dan desain</h2>' +
@@ -2501,7 +2503,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function sheetHTML() {
     if (curView === 'gj') { var gq = gjData(); if (!gq) { setNote('Belum ada pegawai di minggu ini.'); return; } return gjHTML(gq); }
     if (curView === 'pl') { var plq = plData(); if (!plq) { setNote('Tambahkan minimal satu barang.'); return; } return plHTML(plq); }
-    ensureNumbers(); recordDocs();
+    ensureNumbers();
     var d = docData();
     var h, m = state.pdfMode;
     if (m === 'pok') { var kq = pokData(); if (!kq) { setNote('Pilih supplier dan isi barang yang dipesan.'); return; } return poHTML(kq); }
@@ -2539,6 +2541,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function printSheet() {
     var html = sheetHTML();
     if (!html) return;
+    recordDocs();
     document.getElementById('sheet').innerHTML = html;
     try { window.print(); setNote(''); } catch (e) { setNote('Cetak tidak didukung di sini. Buka kalkulator lewat link aplikasinya, lalu coba lagi.'); }
   }
@@ -2727,6 +2730,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (idl) { var pr2 = idl.getAttribute('data-itdel').split('|'); itemList(pr2[0]).splice(+pr2[1], 1); save(); if (pr2[0] === 'pok') renderPok(); else if (pr2[0] === 'pl') renderPl(); else renderTtb(); return; }
     var tdl = t.closest('[data-tdel]');
     if (tdl) { if (!confirm('Hapus catatan penerimaan bahan ini?')) return; var gone2 = state.ttb.splice(+tdl.getAttribute('data-tdel'), 1)[0]; if (gone2 && state.ttbSel === gone2.id) state.ttbSel = ''; save(); renderTtb(); return; }
+    var pdl = t.closest('[data-pdel]');
+    if (pdl) {
+      var pr3 = pdl.getAttribute('data-pdel').split('|'), lst = pr3[0] === 'p' ? state.piutang : state.utang, r3 = lst[+pr3[1]];
+      if (r3 && confirm('Hapus ' + r3.no + ' dari daftar tagihan? Dokumennya tidak ikut terhapus.')) { lst.splice(+pr3[1], 1); save(); renderPay(); }
+      return;
+    }
     var pp = t.closest('[data-ppay]'), up = t.closest('[data-upay]');
     if (pp || up) {
       var rec = pp ? state.piutang[+pp.getAttribute('data-ppay')] : state.utang[+up.getAttribute('data-upay')];
