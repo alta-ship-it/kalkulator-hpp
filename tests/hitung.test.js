@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp', 'labaRekap'];
 var ctx = {};
 vm.createContext(ctx);
 vm.runInContext(NAMA.map(ambil).join('\n') + '\nthis.F = {' + NAMA.map(function (x) { return x + ':' + x; }).join(',') + '};', ctx);
@@ -137,6 +137,34 @@ tes('rupiah dan terbilang di kwitansi', function () {
   assert.strictEqual(F.terbilang(1500), 'seribu lima ratus');
   assert.strictEqual(F.terbilang(2750000), 'dua juta tujuh ratus lima puluh ribu');
   assert.strictEqual(F.terbilang(1000000000), 'satu miliar');
+});
+
+console.log('Laporan laba');
+tes('rekap bulanan: invoice, PO, dan gaji menurut tanggal', function () {
+  var list = [
+    { id: 'a', d: { brand: 'Brand A', nama: 'Kaos', piutang: [{ no: 'INV-1', amount: 10000000, tgl: '2026-11-20', paid: '2026-11-30' }, { no: 'INV-2', amount: 5000000, tgl: '2026-12-02', paid: '' }],
+      utang: [{ no: 'PO-1', amount: 3000000, tgl: '2026-11-10' }, { no: 'PO-2', amount: 2000000, tgl: '2026-12-01' }] } },
+    { id: 'b', d: { brand: 'Brand B', nama: 'Jaket', piutang: [], utang: [{ no: 'PO-3', amount: 1000000, tgl: '2026-10-05' }] } }
+  ];
+  var weeks = [{ start: '2026-11-02', t: 700000 }, { start: '2026-11-30', t: 800000 }, { start: '2026-12-07', t: 900000 }, { start: '', t: 999 }];
+  var ren = function (o) { return { omzet: o.id === 'a' ? 15000000 : 0, modal: 0, laba: 0 }; };
+  var r = F.labaRekap(list, weeks, '2026-11', ren, function (k) { return k.t; });
+  assert.strictEqual(r.masuk, 10000000);
+  assert.strictEqual(r.diterima, 10000000);
+  assert.strictEqual(r.keluar, 3000000);
+  assert.strictEqual(r.gaji, 1500000);
+  assert.strictEqual(r.minggu, 2);
+  assert.strictEqual(r.laba, 5500000);
+  assert.strictEqual(r.orders.length, 1, 'hanya order yang ada transaksi di bulan itu');
+  assert.strictEqual(r.orders[0].inv, 15000000, 'per order memakai semua invoice');
+  assert.strictEqual(r.orders[0].po, 5000000);
+  var d = F.labaRekap(list, weeks, '2026-12', ren, function (k) { return k.t; });
+  assert.strictEqual(d.masuk, 5000000);
+  assert.strictEqual(d.diterima, 0);
+  assert.strictEqual(d.laba, 5000000 - 2000000 - 900000);
+  var kosong = F.labaRekap(list, weeks, '2025-01', ren, function (k) { return k.t; });
+  assert.strictEqual(kosong.laba, 0);
+  assert.strictEqual(kosong.orders.length, 0);
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
