@@ -1,0 +1,2046 @@
+{
+ "ver": "2026-12-05a",
+ "tokos": [
+  {
+   "id": "kat-adnan",
+   "n": "Adnan Textile",
+   "a": "Jl. Cigondewah Kidul RT.02/RW.04 No.33 (Blodes), Bandung",
+   "t": "+62 818-0224-9670",
+   "c": "IG @adnantextile_. Pricelist 26 Okt 2026. Harga ecer +Rp 13.000/kg. Harga tidak mengikat."
+  },
+  {
+   "id": "kat-ckp",
+   "n": "CKP Textile Bandung",
+   "a": "",
+   "t": "",
+   "c": "Pricelist 20 Okt 2026, termasuk PPN. Ecer +Rp 14.000/kg. Selisih bruto dan netto garansi 8%."
+  }
+ ],
+ "bahans": [
+  {
+   "id": "kat-adnan-cotton-combed-100-30s",
+   "n": "Cotton Combed 100% 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 103000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 108000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 111000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 114000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 118000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-cotton-combed-100-24s",
+   "n": "Cotton Combed 100% 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 106000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 109000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 112000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-cotton-combed-100-20s",
+   "n": "Cotton Combed 100% 20s",
+   "gsm": 205,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 100000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 105000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 108000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 111000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 115000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-cotton-carded-30s",
+   "n": "Cotton Carded 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 91500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 98500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 101500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 103000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 106000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-cotton-carded-24s",
+   "n": "Cotton Carded 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 89000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 96000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 99000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 100500.0,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 103500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 106500.0,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-cotton-carded-20s",
+   "n": "Cotton Carded 20s",
+   "gsm": 205,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 88000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 95000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 98000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 99500.0,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 102500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 105500.0,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-stripe-cvc-24s",
+   "n": "Stripe CVC 24s",
+   "gsm": 180,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Gramasi perkiraan. Lebar 72 inch.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 111000,
+     "u": "kg",
+     "w": "Feeder",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 111000,
+     "u": "kg",
+     "w": "Engineering",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-adnan-new-stripe-cvc-24s",
+   "n": "New Stripe CVC 24s",
+   "gsm": 180,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Gramasi perkiraan. Lebar 72 inch.",
+   "harga": [
+    {
+     "t": "kat-adnan",
+     "h": 114000,
+     "u": "kg",
+     "w": "Feeder",
+     "d": "2026-10-26"
+    },
+    {
+     "t": "kat-adnan",
+     "h": 114000,
+     "u": "kg",
+     "w": "Engineering",
+     "d": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-maxcel-30s",
+   "n": "Combed Maxcel 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 98000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 113000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 113000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 118000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-maxcel-24s",
+   "n": "Combed Maxcel 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 96000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 108000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 114000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 116000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-maxcel-20s",
+   "n": "Combed Maxcel 20s",
+   "gsm": 205,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 95000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 107000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 115000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-microcel-30s",
+   "n": "Combed Microcel 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 113000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 117000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 120000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 123000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 125000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 125000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-microcel-24s",
+   "n": "Combed Microcel 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 112000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 116000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 119000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 124000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 124000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-microcel-20s",
+   "n": "Combed Microcel 20s",
+   "gsm": 205,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 115000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 118000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 121000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 123000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 123000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-premium-primacel-30s",
+   "n": "Combed Premium Primacel 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 112000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 116000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 119000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 124000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 124000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-premium-primacel-24s",
+   "n": "Combed Premium Primacel 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 115000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 118000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 121000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 123000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 123000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-premium-primacel-20s",
+   "n": "Combed Premium Primacel 20s",
+   "gsm": 205,
+   "lebar": 0,
+   "tub": true,
+   "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 114000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 117000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 120000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 122000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 122000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cotton-cd-softcel-mz-30s",
+   "n": "Cotton CD Softcel/MZ 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Cotton carded, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. ",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 92000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 104000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 107000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 104000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 112000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 98000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cotton-cd-softcel-mz-24s",
+   "n": "Cotton CD Softcel/MZ 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Cotton carded, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. ",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 89000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 102000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 105000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 108000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 102000,
+     "u": "kg",
+     "w": "Black distro/Jetblack",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "Carbonano",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 98000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-aircel-cool-touch-40s",
+   "n": "Aircel Cool Touch 40s",
+   "gsm": 215,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "210-220 gsm, F72 inch, netto. Treatment cool touch, anti bakteri, anti kusut. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 112000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 116000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 119000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua/Jetblack",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-doubleknit-giocel-40s",
+   "n": "Combed Doubleknit Giocel 40s",
+   "gsm": 215,
+   "lebar": 0,
+   "tub": false,
+   "ket": "100% cotton combed, 210-220 gsm, netto, cool touch. Lebar belum diketahui. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 135000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 140000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 143000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 146000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 147500.0,
+     "u": "kg",
+     "w": "Black distro",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-maxcel-print-30s",
+   "n": "Combed Maxcel Print 30s",
+   "gsm": 155,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "150-160 gsm, finish 72 inch, netto, all design. Minimal 6 roll boleh campur.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 138000,
+     "u": "kg",
+     "w": "Roll",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 152000,
+     "u": "kg",
+     "w": "Ecer kg",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-combed-maxcel-print-24s",
+   "n": "Combed Maxcel Print 24s",
+   "gsm": 175,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "170-180 gsm, finish 72 inch, netto, all design. Minimal 6 roll boleh campur.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 137000,
+     "u": "kg",
+     "w": "Roll",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 151000,
+     "u": "kg",
+     "w": "Ecer kg",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-heavy-cotton-mikacel-16s",
+   "n": "Heavy Cotton Mikacel 16s",
+   "gsm": 245,
+   "lebar": 0,
+   "tub": true,
+   "ket": "240-250 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 101500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 107500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 113500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 115000,
+     "u": "kg",
+     "w": "Black distro",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 106500.0,
+     "u": "kg",
+     "w": "Sulfur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-rayon-betta-24s",
+   "n": "Rayon Betta 24s",
+   "gsm": 190,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Rayon 95% spandex 5%, 180-200 gsm, F72 inch, cool touch. (Judul pricelist menulis 30s, baris menulis 24s.)",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 88500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 90500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 92500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 94500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-pe-body-size-30s",
+   "n": "PE Body Size 30s",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Cal 18 dan 21 inch body size (built up). Gramasi tidak tertulis. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 46500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 48500.0,
+     "u": "kg",
+     "w": "Warna",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-kenji-spandex-130d",
+   "n": "Kenji Spandex 130D",
+   "gsm": 235,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "PE 92% spandex 8%, 230-240 gsm, F72 inch, netto, wicking, anti bakteri.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 97000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-elio-spandex-130d",
+   "n": "Elio Spandex 130D",
+   "gsm": 215,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "PE 92% spandex 8%, 210-220 gsm, F72 inch, netto, wicking, anti bakteri.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 84000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-poly-pe-polaris-print-30s",
+   "n": "Poly PE Polaris Print 30s",
+   "gsm": 155,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "150-160 gsm, finish 72 inch, netto, all design. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 86500.0,
+     "u": "kg",
+     "w": "Lebih dari 6 roll",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 91500.0,
+     "u": "kg",
+     "w": "1-5 roll",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 100500.0,
+     "u": "kg",
+     "w": "Ecer kg",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-dryfit-wicking-active-30s",
+   "n": "Dryfit Wicking Active 30s",
+   "gsm": 155,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Rexie1 140-150, Benzema 150-160, Mesh/Rexie2/Puma/Milano 160-170 gsm. F72 inch. Anti static, cool touch. Gramasi rata-rata, cek jenisnya.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 63000,
+     "u": "kg",
+     "w": "Putih/RFP",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 65000,
+     "u": "kg",
+     "w": "Warna",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-dryfit-jacquard-arrow-30s",
+   "n": "Dryfit Jacquard Arrow 30s",
+   "gsm": 165,
+   "lebar": 165.1,
+   "tub": false,
+   "ket": "160-170 gsm, F65 inch, netto. Warna tidak tersedia.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 80000,
+     "u": "kg",
+     "w": "Putih/RFP",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-dryfit-polymess-brazil-embos-topo-30s",
+   "n": "Dryfit Polymess Brazil Embos Topo 30s",
+   "gsm": 175,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "160-190 gsm, F72 inch. Warna tidak tersedia.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 70000,
+     "u": "kg",
+     "w": "Putih/RFP",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-berry-waffel",
+   "n": "Berry Waffel",
+   "gsm": 265,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Netto, all color. Anti bakteri, anti static, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 86000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-berry-square-spandex",
+   "n": "Berry Square Spandex",
+   "gsm": 245,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Netto, all color. Anti bakteri, anti static, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 86000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-berry-stripe",
+   "n": "Berry Stripe",
+   "gsm": 245,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Netto, all color. Anti bakteri, anti static, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 86000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-berry-popcorn",
+   "n": "Berry Popcorn",
+   "gsm": 245,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Netto, all color. Anti bakteri, anti static, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 86000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-berry-fishskin",
+   "n": "Berry Fishskin",
+   "gsm": 265,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "Netto, all color. Anti bakteri, anti static, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 86000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cvc-pique-20s",
+   "n": "CVC Pique 20s",
+   "gsm": 225,
+   "lebar": 213.4,
+   "tub": false,
+   "ket": "220-230 gsm, F84 inch. Krah dan manset +Rp 10.000/kg dari body. Black distro tidak tersedia.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 99000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 103000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 106000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 114000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-pique-air-24s",
+   "n": "Pique Air 24s",
+   "gsm": 225,
+   "lebar": 213.4,
+   "tub": false,
+   "ket": "220-230 gsm, F84 inch. Krah dan manset +Rp 10.000/kg dari body.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 103000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cvc-two-tone-30s",
+   "n": "CVC Two Tone 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "150-160 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "M68",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "M71",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "M81",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 107000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cvc-tri-tone-30s",
+   "n": "CVC Tri Tone 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "150-160 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 110000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cvc-shiro-30s",
+   "n": "CVC Shiro 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "150-160 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 108000,
+     "u": "kg",
+     "w": "Two tone/Tritone",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-ponte-tr",
+   "n": "Ponte TR",
+   "gsm": 285,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "280-290 gsm, F72 inch, netto. Cool touch, anti bakteri.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 100000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-danbal-bycel-30s",
+   "n": "Danbal Bycel 30s",
+   "gsm": 245,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "240-250 gsm, F72 inch. Netto. Anti bakteri, cool touch, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 105000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 108000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-danbal-bycel-air-30s",
+   "n": "Danbal Bycel Air 30s",
+   "gsm": 195,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "190-200 gsm, F72 inch. Netto. Anti bakteri, cool touch, anti kusut. Rib 1x1 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 105000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 108000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-danbal-bycel-hydra-30s",
+   "n": "Danbal Bycel Hydra 30s",
+   "gsm": 195,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "190-200 gsm, F72 inch. Netto. Anti bakteri, cool touch, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 118000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 121000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 124000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 127000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-danbal-bycel-prime-30s",
+   "n": "Danbal Bycel Prime 30s",
+   "gsm": 330,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "320-340 gsm, F72 inch. Netto. Anti bakteri, cool touch, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 122000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 125000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 128000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 131000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-danball-athlas",
+   "n": "Danball Athlas",
+   "gsm": 410,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "75D 400-420 gsm, F72 inch. Netto. Anti bakteri, cool touch, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 84000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-danball-maximus-75d",
+   "n": "Danball Maximus 75D",
+   "gsm": 350,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "340-360 gsm, F72 inch. Netto. Anti bakteri, cool touch, anti kusut.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 94000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cotton-fleece-colombia-30s",
+   "n": "Cotton Fleece Colombia 30s",
+   "gsm": 330,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "100% cotton, 320-340 gsm, finish 72 inch, netto. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 118500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 122500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 125500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 128500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 115000,
+     "u": "kg",
+     "w": "Sulfur",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 133500.0,
+     "u": "kg",
+     "w": "Benhur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cvc-fleece-elgon",
+   "n": "CVC Fleece Elgon",
+   "gsm": 290,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Elgon 280-300, Colorado 260-280 gsm, finish 72 inch, netto. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 94500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 100000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 103000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 106000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-cvc-fleece-colorado",
+   "n": "CVC Fleece Colorado",
+   "gsm": 270,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Elgon 280-300, Colorado 260-280 gsm, finish 72 inch, netto. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 94500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 100000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 103000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 106000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 111000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-pe-fleece-logan",
+   "n": "PE Fleece Logan",
+   "gsm": 290,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "F72 inch, all color. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 64500.0,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-pe-fleece-robson",
+   "n": "PE Fleece Robson",
+   "gsm": 230,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "F72 inch, all color. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 64500.0,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-pe-fleece-larson",
+   "n": "PE Fleece Larson",
+   "gsm": 200,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "F72 inch, all color. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 64500.0,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-pe-fleece-alpen",
+   "n": "PE Fleece Alpen",
+   "gsm": 270,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "F72 inch, all color. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 64500.0,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-france-terry-fugo",
+   "n": "France Terry Fugo",
+   "gsm": 310,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "100% cotton, 300-320 gsm, finish 72 inch, netto. Rib 2x2 +Rp 3.000/kg.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 117500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 121500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 124500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 127500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 115000,
+     "u": "kg",
+     "w": "Sulfur",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 132500.0,
+     "u": "kg",
+     "w": "Benhur",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-terios-twill-20x20",
+   "n": "Terios Twill 20x20",
+   "gsm": 185,
+   "lebar": 147.3,
+   "tub": false,
+   "ket": "130D, 180-190 gsm, F58 inch. Harga per meter.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 23500.0,
+     "u": "meter",
+     "w": "All color",
+     "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-ckp-rayon-woven-raycel-raycen-print-30s",
+   "n": "Rayon Woven Raycel/Raycen Print 30s",
+   "gsm": 115,
+   "lebar": 147.3,
+   "tub": false,
+   "ket": "100% rayon, 110-120 gsm, lebar 58 inch. Harga per yard. Minimal 6 roll boleh campur.",
+   "harga": [
+    {
+     "t": "kat-ckp",
+     "h": 16500.0,
+     "u": "yard",
+     "w": "Lebih dari 6 roll",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 17500.0,
+     "u": "yard",
+     "w": "1-5 roll",
+     "d": "2026-10-20"
+    },
+    {
+     "t": "kat-ckp",
+     "h": 19000,
+     "u": "yard",
+     "w": "Ecer",
+     "d": "2026-10-20"
+    }
+   ]
+  }
+ ]
+}
