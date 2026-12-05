@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-05b",
+ "ver": "2026-12-05c",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -14,6 +14,27 @@
    "a": "",
    "t": "",
    "c": "Pricelist 20 Okt 2026, termasuk PPN. Ecer +Rp 14.000/kg. Selisih bruto dan netto garansi 8%."
+  },
+  {
+   "id": "kat-zaki",
+   "n": "Zaki Textile (CV. Zaki Textile Bandung)",
+   "a": "Jl. Cigondewah Rahayu No. 34, Bandung",
+   "t": "Admin 1: 0896-6210-6744, Admin 2: 0813-9282-8820",
+   "c": "Pricelist 9 Juli 2026. zakitextile3.com. Harga per roll; ecer atau rib (>3 kg) +Rp 7.000/kg."
+  },
+  {
+   "id": "kat-focus",
+   "n": "Focus Textile",
+   "a": "Ruko Holis Regency M15-17, Bandung",
+   "t": "0819-3838-8000, (022) 2056 9565",
+   "c": "Pricelist ready stock 7 Sep 2026. focustextile.co.id. Rib +Rp 1.000/kg, krah+manset +Rp 10.000/kg, spandex +Rp 12.000/kg, rib spandex +Rp 13.000/kg dari harga body. Diskon member sampai Rp 4.000/kg."
+  },
+  {
+   "id": "kat-rumahkaos",
+   "n": "Rumah Kaos",
+   "a": "",
+   "t": "",
+   "c": "Tabel harga (kode 18-8). Lebar dan gramasi tidak tertulis; gramasi diisi perkiraan dari jenis benang."
   }
  ],
  "bahans": [
@@ -2039,6 +2060,2379 @@
      "u": "yard",
      "w": "Ecer",
      "d": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-carded-24s",
+   "n": "Carded 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\" atau 36\", 175-185 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 93500.0,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 101500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 104500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 106000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 111500.0,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 106000,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 105500.0,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-carded-30s",
+   "n": "Carded 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\", 150-160 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 96500.0,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 103000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 106000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 112000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 109000,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 107000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-combed-24s",
+   "n": "Combed 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\" atau 36\", 175-185 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 103000,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 109000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 112000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 115000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 118000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 115000,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 113000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 118000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-combed-30s",
+   "n": "Combed 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\", 150-160 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 104000,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 110000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 113000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 119000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 116000,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 114000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 120000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-combed-20s",
+   "n": "Combed 20s",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\" atau 36\", 195-205 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 100000,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 106000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 109000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 112000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 115000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 112000,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 110000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-combed-16s",
+   "n": "Combed 16s",
+   "gsm": 240,
+   "lebar": 91.4,
+   "tub": true,
+   "ket": "36\", 230-250 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 100500.0,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 106500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 109500.0,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 112500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 115500.0,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 112500.0,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 110500.0,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-cotton-organik-16s",
+   "n": "Cotton Organik 16s",
+   "gsm": 240,
+   "lebar": 86.4,
+   "tub": true,
+   "ket": "34\", 230-250 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 96500.0,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 108500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 106500.0,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-cvc-24s",
+   "n": "CVC 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\", 175-185 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 92000,
+     "u": "kg",
+     "w": "Misty M-71",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-cvc-30s",
+   "n": "CVC 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\", 150-160 gsm. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 94000,
+     "u": "kg",
+     "w": "Misty M-71",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-krah-manset-polos-cm-20s",
+   "n": "Krah/Manset Polos CM 20s",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Harga ecer/rib. Gramasi dan ukuran tidak tertulis.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 128500.0,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-cotton-printing",
+   "n": "Cotton Printing",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi dan lebar tidak tertulis. Ecer +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 119000,
+     "u": "kg",
+     "w": "Salur",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 122000,
+     "u": "kg",
+     "w": "Karakter",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-scuba",
+   "n": "Scuba",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 72500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-serena",
+   "n": "Serena",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 62000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-milano",
+   "n": "Milano",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis. Rib/ecer Rp 69.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 66500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-benzema",
+   "n": "Benzema",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis. Rib/ecer Rp 67.500/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 65000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-waffle",
+   "n": "Waffle",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis. Rib/ecer Rp 67.500/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 65000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-brazil",
+   "n": "Brazil",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis. Rib/ecer Rp 69.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 66500.0,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-spandex-balon",
+   "n": "Spandex Balon",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya warna putih. Gramasi dan lebar tidak tertulis.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 73000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-cotton-bamboo-30s",
+   "n": "Cotton Bamboo 30s",
+   "gsm": 155,
+   "lebar": 0.0,
+   "tub": true,
+   "ket": "Gramasi perkiraan (30s), lebar tidak tertulis. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 98000,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 104000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 107000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 110000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 110000,
+     "u": "kg",
+     "w": "Hitam reactive",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 108000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 113000,
+     "u": "kg",
+     "w": "Hitam bali",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-zaki-combed-40s-dk-danball",
+   "n": "Combed 40s DK Danball",
+   "gsm": 215,
+   "lebar": 0.0,
+   "tub": false,
+   "ket": "Gramasi perkiraan (40s DK 210-220), lebar tidak tertulis. Ecer/rib (>3 kg) +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-zaki",
+     "h": 100000,
+     "u": "kg",
+     "w": "Putih/SW",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 113000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-zaki",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-combed-100-30s",
+   "n": "Cotton Combed 100% 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Single jersey solid 42\". Gramasi perkiraan dari jenis benang. Ecer +Rp 13.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 104000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 109000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 112000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 115000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 119000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-combed-100-24s",
+   "n": "Cotton Combed 100% 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Single jersey solid 42\". Gramasi perkiraan dari jenis benang. Ecer +Rp 13.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 102000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 107000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 110000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 117000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-combed-100-20s",
+   "n": "Cotton Combed 100% 20s",
+   "gsm": 205,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Single jersey solid 42\". Gramasi perkiraan dari jenis benang. Ecer +Rp 13.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 106000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 109000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 112000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-carded-30s",
+   "n": "Cotton Carded 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Single jersey solid 42\". Gramasi perkiraan dari jenis benang. Ecer +Rp 12.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 98000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 103000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 106000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-carded-24s",
+   "n": "Cotton Carded 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Single jersey solid 42\". Gramasi perkiraan dari jenis benang. Ecer +Rp 12.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 96000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 101000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 104000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 107000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 111000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-heavyweight-cotton-16s",
+   "n": "Heavyweight Cotton 16s",
+   "gsm": 240,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "72\". Gramasi perkiraan. Ecer +Rp 13.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 103000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 107000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 110000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 117000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-combed-enzyme-24s",
+   "n": "Combed Enzyme 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "42\". Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 107000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 112000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 115000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 118000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-misty-cotton-combed-30s",
+   "n": "Misty Cotton Combed 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Misty single jersey 42\". Gramasi perkiraan. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 122000,
+     "u": "kg",
+     "w": "M71",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 132000,
+     "u": "kg",
+     "w": "M71 Bluish",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 122000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 127000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 132000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 137000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-misty-cotton-combed-24s",
+   "n": "Misty Cotton Combed 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Misty single jersey 42\". Gramasi perkiraan. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 120000,
+     "u": "kg",
+     "w": "M71",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 130000,
+     "u": "kg",
+     "w": "M71 Bluish",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 120000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 125000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 135000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-misty-cvc-30s",
+   "n": "Misty CVC 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "60% combed 40% PE, 42\". Gramasi perkiraan. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 112000,
+     "u": "kg",
+     "w": "M71",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 122000,
+     "u": "kg",
+     "w": "M71 Bluish",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 112000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 117000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 127000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-misty-cvc-24s",
+   "n": "Misty CVC 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "60% combed 40% PE, 42\". Gramasi perkiraan. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 110000,
+     "u": "kg",
+     "w": "M71",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 120000,
+     "u": "kg",
+     "w": "M71 Bluish",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 110000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 115000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 120000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 125000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-lacoste-cvc-24s",
+   "n": "Lacoste CVC 24s",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Lacoste/pique 60% combed 40% PE, 42\". Gramasi perkiraan. Ecer +Rp 12.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 100000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 104000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 107000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 110000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 114000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-lacoste-pe-20s",
+   "n": "Lacoste PE 20s",
+   "gsm": 250,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Lacoste/pique PE 240-260 gsm, 42\". Ecer +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 60000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 61500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 63000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 65000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 67000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-salur-combed-30s",
+   "n": "Salur Combed 30s",
+   "gsm": 155,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Salur 72\". Gramasi perkiraan. Ecer +Rp 15.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 137000,
+     "u": "kg",
+     "w": "Feeder",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 143000,
+     "u": "kg",
+     "w": "Engineering",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-salur-combed-24s",
+   "n": "Salur Combed 24s",
+   "gsm": 180,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Salur 72\". Gramasi perkiraan. Ecer +Rp 15.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 135000,
+     "u": "kg",
+     "w": "Feeder",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 141000,
+     "u": "kg",
+     "w": "Engineering",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-airsys-airism",
+   "n": "Cotton Airsys/Airism",
+   "gsm": 210,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Premium finish 72\", 200-220 gsm. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 121000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 125000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 128000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 131000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 134000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-cotton-combed-spandex-30s",
+   "n": "Cotton Combed Spandex 30s",
+   "gsm": 195,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Premium finish 72\", 190-200 gsm. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 121000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 124000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 127000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 134000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-rayon-spandex-30s",
+   "n": "Rayon Spandex 30s",
+   "gsm": 195,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Premium finish 72\", 190-200 gsm. Ecer +Rp 10.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 96000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 100000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 102000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 104000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-premium-cotton-focus-30s",
+   "n": "Premium Cotton Focus 30s",
+   "gsm": 155,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Premium finish 72\". Gramasi perkiraan. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 118000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 122000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 125000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 128000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 132000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-premium-cotton-focus-24s",
+   "n": "Premium Cotton Focus 24s",
+   "gsm": 180,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "Premium finish 72\". Gramasi perkiraan. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 116000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 120000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 123000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 126000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-baby-terry-cotton-combed-100",
+   "n": "Baby Terry Cotton Combed 100%",
+   "gsm": 0,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "72\". Gramasi tidak tertulis. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 115000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 118000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 121000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 125000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 132000,
+     "u": "kg",
+     "w": "Misty M71 Bluish",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-fleece-cotton-combed-100",
+   "n": "Fleece Cotton Combed 100%",
+   "gsm": 0,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "72\". Gramasi tidak tertulis. Ecer +Rp 14.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 114000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 118000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 121000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 124000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 128000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 135000,
+     "u": "kg",
+     "w": "Misty M71 Bluish",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-dry-fit",
+   "n": "Dry-Fit",
+   "gsm": 0,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "72\". Gramasi tidak tertulis.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 60000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-pe-corak-waffle",
+   "n": "PE Corak Waffle",
+   "gsm": 0,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "72\". Gramasi tidak tertulis. Ecer +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 60000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 61500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 63000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 65000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-focus-pe-corak-drop-needle",
+   "n": "PE Corak Drop Needle",
+   "gsm": 0,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "72\". Gramasi tidak tertulis. Ecer +Rp 7.000/kg.",
+   "harga": [
+    {
+     "t": "kat-focus",
+     "h": 60000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 61500.0,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 63000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-09-07"
+    },
+    {
+     "t": "kat-focus",
+     "h": 65000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-cotton-24s",
+   "n": "Cotton 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 108000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 107000,
+     "u": "kg",
+     "w": "Tua +",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 106000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 103000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 99000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 103000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 108000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 94000,
+     "u": "kg",
+     "w": "Putih natural",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 95000,
+     "u": "kg",
+     "w": "Putih bluish",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-cotton-30s",
+   "n": "Cotton 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 110000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua +",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 108000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 105000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 101000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 105000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 110000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 96000,
+     "u": "kg",
+     "w": "Putih natural",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 97000,
+     "u": "kg",
+     "w": "Putih bluish",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-combed-24s",
+   "n": "Combed 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 115000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 114000,
+     "u": "kg",
+     "w": "Tua +",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 110000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 106000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 110000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 115000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih natural",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 102000,
+     "u": "kg",
+     "w": "Putih bluish",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 133000,
+     "u": "kg",
+     "w": "M71 bluish",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-combed-30s",
+   "n": "Combed 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 117000,
+     "u": "kg",
+     "w": "Benhur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua +",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 115000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 112000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 108000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 112000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 117000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 103000,
+     "u": "kg",
+     "w": "Putih natural",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 104000,
+     "u": "kg",
+     "w": "Putih bluish",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 135000,
+     "u": "kg",
+     "w": "M71 bluish",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-combed-20s",
+   "n": "Combed 20s",
+   "gsm": 205,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 113000,
+     "u": "kg",
+     "w": "Tua +",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 112000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 109000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 105000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 109000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 114000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 100000,
+     "u": "kg",
+     "w": "Putih natural",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih bluish",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-combed-16s-heavy-weight",
+   "n": "Combed 16s Heavy Weight",
+   "gsm": 240,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 115000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 101000,
+     "u": "kg",
+     "w": "Putih natural",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 102000,
+     "u": "kg",
+     "w": "Putih bluish",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-combed-24s-body-size",
+   "n": "Combed 24s Body Size",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Body size. Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 112000,
+     "u": "kg",
+     "w": "Hitam sulfur",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-lacoste-cvc",
+   "n": "Lacoste CVC",
+   "gsm": 200,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua spesial",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 108000,
+     "u": "kg",
+     "w": "Tua +",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 107000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 104000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 101000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 109000,
+     "u": "kg",
+     "w": "Hitam R jet black",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 96000,
+     "u": "kg",
+     "w": "Putih",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 109000,
+     "u": "kg",
+     "w": "Misty",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-cvc-30s",
+   "n": "CVC 30s",
+   "gsm": 155,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 105000,
+     "u": "kg",
+     "w": "M71 bluish",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 105000,
+     "u": "kg",
+     "w": "M81",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 105000,
+     "u": "kg",
+     "w": "Misty twotone",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 108000,
+     "u": "kg",
+     "w": "Misty tritone",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-cvc-24s",
+   "n": "CVC 24s",
+   "gsm": 180,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 104000,
+     "u": "kg",
+     "w": "M71",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 104000,
+     "u": "kg",
+     "w": "M81",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 104000,
+     "u": "kg",
+     "w": "Misty twotone",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 107000,
+     "u": "kg",
+     "w": "Misty tritone",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-rumahkaos-lacoste-pe",
+   "n": "Lacoste PE",
+   "gsm": 250,
+   "lebar": 0,
+   "tub": true,
+   "ket": "Gramasi perkiraan.",
+   "harga": [
+    {
+     "t": "kat-rumahkaos",
+     "h": 65000,
+     "u": "kg",
+     "w": "Tua",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 64000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 63000,
+     "u": "kg",
+     "w": "Muda",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 63000,
+     "u": "kg",
+     "w": "Putih",
+     "d": ""
+    },
+    {
+     "t": "kat-rumahkaos",
+     "h": 67000,
+     "u": "kg",
+     "w": "M71/M81",
+     "d": ""
     }
    ]
   }
