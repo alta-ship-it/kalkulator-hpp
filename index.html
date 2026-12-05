@@ -110,6 +110,15 @@ h1 { font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); line-h
 .choice .what { font-weight: 700; margin: 6px 0 8px; }
 .choice .desc { color: var(--muted); font-size: 14px; font-weight: 400; }
 
+.layout.slides { grid-template-columns: minmax(0, 1fr) !important; }
+.layout.slides .card.off { display: none; }
+.layout.slides .results { position: static; }
+.snav { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 10px; margin-bottom: 4px; scrollbar-width: none; }
+.snav::-webkit-scrollbar { display: none; }
+.snav button { white-space: nowrap; min-height: 34px; padding: 4px 12px; border-radius: 999px; font-size: 14px; flex: none; }
+.snav button.on { background: var(--accent); color: var(--accent-ink); }
+.sbar { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--bg); padding: 10px 0 max(10px, env(safe-area-inset-bottom)); margin-top: 12px; border-top: 1px solid var(--line); }
+.sbar span { font-size: 14px; color: var(--muted); }
 .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .badge { font-weight: 700; font-size: 12px; letter-spacing: .05em; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 
@@ -365,6 +374,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     <div class="topbar">
       <button type="button" id="b-back">&larr; Daftar order</button>
       <span class="badge" id="badge"></span>
+      <button type="button" id="b-smode" style="margin-left:auto"></button>
     </div>
     <h1 id="calc-title"></h1>
     <p class="lead" id="calc-lead"></p>
@@ -375,6 +385,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       <div class="s" id="t-s"></div>
     </section>
 
+    <div class="snav" id="snav" hidden></div>
     <div class="layout">
       <div class="stack" id="col-inputs"></div>
       <div class="stack results">
@@ -398,6 +409,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         <div class="card" id="col-pdf"></div>
       </div>
     </div>
+    <div class="sbar" id="sbar" hidden><button type="button" id="b-sprev">&larr; Sebelumnya</button><span id="s-pos"></span><button type="button" class="primary" id="b-snext">Berikutnya &rarr;</button></div>
   </div>
 
 </div>
@@ -440,7 +452,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     pls: [], plSel: '',
     gaji: null, ttd2: {}, logo: '', logoRatio: 0,
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
-    tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', warnaK: '', katVer: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
+    slideMode: true, tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', warnaK: '', katVer: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
     pmModel: 'kaos', pmFor: '', pmChart: {}, pmParams: {}, rasio: {}, efis: 80,
     vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '', fobSub: 0, byFob: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
@@ -503,7 +515,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -1571,7 +1583,58 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       row('Omzet total', rp(c.omzet)) +
       row('Laba total', rp(c.labaTotal), 'hl') +
       row('Margin total', pct(c.margin));
+    renderSlides();
   }
+
+  /* ---------- Tampilan per kartu (slide) ---------- */
+  // Satu kartu tampil sekali waktu. Pindah dengan tombol, chip di atas, atau geser layar ke kiri/kanan.
+  var slideCur = null, slideIdx = 0;
+  function slideCards() {
+    return Array.prototype.slice.call(document.querySelectorAll('#v-calc .layout > .stack > .card')).filter(function (c) { return !c.hidden; });
+  }
+  function slideTitle(c) {
+    var h = c.querySelector('h2') || c.querySelector('summary');
+    return h ? h.textContent.trim() : 'Kartu';
+  }
+  function renderSlides() {
+    var lay = document.querySelector('#v-calc .layout'); if (!lay) return;
+    var on = state.slideMode !== false, nav = document.getElementById('snav'), bar = document.getElementById('sbar');
+    var mb = document.getElementById('b-smode'); if (mb) mb.textContent = on ? 'Tampilkan semua' : 'Per kartu';
+    lay.classList.toggle('slides', on); nav.hidden = !on; bar.hidden = !on;
+    var all = document.querySelectorAll('#v-calc .layout > .stack > .card');
+    if (!on) { for (var a = 0; a < all.length; a++) all[a].classList.remove('off'); return; }
+    var cs = slideCards(); if (!cs.length) return;
+    var i = slideCur ? cs.indexOf(slideCur) : -1;
+    if (i < 0) i = Math.min(Math.max(slideIdx, 0), cs.length - 1);
+    slideIdx = i; slideCur = cs[i];
+    for (var b = 0; b < all.length; b++) all[b].classList.toggle('off', all[b] !== slideCur);
+    var html = cs.map(function (c, j) { return '<button type="button" data-slide="' + j + '"' + (j === i ? ' class="on"' : '') + '>' + esc(slideTitle(c)) + '</button>'; }).join('');
+    if (nav._h !== html) { nav.innerHTML = html; nav._h = html; var act = nav.querySelector('.on'); if (act) nav.scrollLeft = act.offsetLeft - nav.clientWidth / 2 + act.clientWidth / 2; }
+    document.getElementById('s-pos').textContent = (i + 1) + ' / ' + cs.length;
+    document.getElementById('b-sprev').disabled = i === 0;
+    var nx = document.getElementById('b-snext'); nx.disabled = i === cs.length - 1;
+    nx.innerHTML = i < cs.length - 1 ? esc(slideTitle(cs[i + 1])) + ' &rarr;' : 'Selesai';
+  }
+  function goSlide(i) {
+    var cs = slideCards(); if (!cs.length) return;
+    slideIdx = Math.min(Math.max(i, 0), cs.length - 1); slideCur = cs[slideIdx];
+    renderSlides();
+    var nav = document.getElementById('snav'); if (nav && nav.getBoundingClientRect().top < 0) window.scrollTo(0, nav.offsetTop);
+    else if (window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
+  }
+  (function () {
+    var sx = 0, sy = 0, ok = false, lay = document.querySelector('#v-calc .layout');
+    if (!lay) return;
+    lay.addEventListener('touchstart', function (e) {
+      var t = e.target; ok = state.slideMode !== false && e.touches.length === 1 && !(t.closest && t.closest('input, textarea, select, .sct, .tablewrap, [style*="overflow-x"]'));
+      if (ok) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, { passive: true });
+    lay.addEventListener('touchend', function (e) {
+      if (!ok) return; ok = false;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) goSlide(slideIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
 
   /* ---------- Dokumen PDF dan cetak ---------- */
   function docData() {
@@ -2862,6 +2925,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     document.getElementById('calc-lead').textContent = fob ? 'Konveksi membeli kain. Isi bahan, rib, pengerjaan, dan biaya custom.' : 'Kain dari brand. Isi biaya pengerjaan dan biaya custom.';
     document.getElementById('t-k').textContent = 'Harga jual ' + sch;
     document.getElementById('tile').className = 'tile' + (fob ? '' : ' cmt');
+    slideCur = null; slideIdx = 0;
     buildInputs();
     render();
     window.scrollTo(0, 0);
@@ -3041,6 +3105,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var bdl = t.closest('[data-bdel]'); if (bdl) { var bx = state.bahans[+bdl.getAttribute('data-bdel')]; if (bx && confirm('Hapus bahan ' + (bx.n || '') + ' dari katalog?')) { state.bahans.splice(+bdl.getAttribute('data-bdel'), 1); if (state.bahanSel === bx.id) state.bahanSel = ''; save(); renderKatalog(); refreshKatSelects(); render(); } return; }
     var had = t.closest('[data-hadd]'); if (had) { var hb2 = state.bahans[+had.getAttribute('data-hadd')]; if (hb2) { hb2.harga = hb2.harga || []; hb2.harga.push({ t: state.tokos.length === 1 ? state.tokos[0].id : '', h: 0, u: 'kg', w: '', d: '' }); save(); renderKatalog(); } return; }
     var hdl = t.closest('[data-hdel]'); if (hdl) { var hq = hdl.getAttribute('data-hdel').split('|'), hb3 = state.bahans[+hq[0]]; if (hb3) { hb3.harga.splice(+hq[1], 1); save(); renderKatalog(); refreshKatSelects(); } return; }
+    var sl = t.closest('[data-slide]'); if (sl) { goSlide(+sl.getAttribute('data-slide')); return; }
     var gd = t.closest('[data-gdel]');
     if (gd) { state.grid.splice(+gd.getAttribute('data-gdel'), 1); syncQty(); save(); renderGrid(); renderDlv(); render(); setField('qty'); return; }
     var dd = t.closest('[data-ddel]');
@@ -3082,6 +3147,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     }
     var btn = t.closest('button'), id = btn ? btn.id : t.id;
     if (id === 'b-back') home();
+    else if (id === 'b-sprev') goSlide(slideIdx - 1);
+    else if (id === 'b-snext') goSlide(slideIdx + 1);
+    else if (id === 'b-smode') { state.slideMode = state.slideMode === false; save(); renderSlides(); }
     else if (id === 'b-openpl') openPl();
     else if (id === 'b-ws') showWs();
     else if (id === 'b-logo') document.getElementById('f-logofile').click();
