@@ -457,7 +457,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     gaji: null, ttd2: {}, logo: '', logoRatio: 0,
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
     slideMode: true, tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', warnaK: '', katVer: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
-    pmModel: 'kaos', pmFor: '', pmChart: {}, pmParams: {}, rasio: {}, efis: 80, consMode: 'marker',
+    mkMax: 5, pmModel: 'kaos', pmFor: '', pmChart: {}, pmParams: {}, rasio: {}, efis: 80, consMode: 'marker',
     vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '', fobSub: 0, byFob: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
     poVendor: '', poNomor: '', poKirim: '', poBayar: 'Pembayaran 14 hari setelah barang diterima dan dicek, transfer bank.', poCatatan: 'Barang yang cacat atau tidak sesuai spesifikasi dikembalikan untuk diperbaiki tanpa biaya tambahan.',
@@ -521,7 +521,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['mkMax', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -1316,102 +1316,144 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     }
     return { n: n, top: top, bot: bot };
   }
-  // pieces: [{size, name, need, fold, shapes}], W: lebar kain (cm, tubular = lebar tabung), tub: kain tubular 2 lapis.
-  function nestMarker(pieces, W, tub, maxHalf, order) {
+  // pieces: [{size, name, need, shapes}], W: lebar kain (cm, tubular = lebar tabung), tub: kain tubular 2 lapis.
+  // opt: { sets: jumlah set dalam satu marker, order: urutan (0 luas, 1 tinggi, 2 lebar), a: bobot pilihan pola penuh 2 lapis }.
+  // Di kain tubular tiap potong boleh dipotong setengah di tepi lipatan (1 potong) atau penuh di tengah (2 potong, kedua lapis),
+  // dipilih yang paling hemat saat disusun. Beberapa set sekaligus membuat ruang tengah terisi badan ukuran lain.
+  function nestMarker(pieces, W, tub, opt) {
     var cols = Math.floor(W / NEST_RES + 1e-6); if (cols < 4) return null;
     var occ = []; for (var k = 0; k < cols; k++) occ.push([]);
-    var jobs = [];
-    pieces.forEach(function (p) {
-      var c = p.need;
-      if (tub) {
-        var fullN = Math.floor(c / 2), halfN = c % 2;
-        if (maxHalf && p.shapes.half) { fullN = 0; halfN = c; }
-        if (halfN && !p.shapes.half) { fullN++; halfN = 0; }
-        for (var i = 0; i < fullN; i++) jobs.push({ p: p, half: false, yield: 2 });
-        for (var h = 0; h < halfN; h++) jobs.push({ p: p, half: true, yield: 1 });
-      } else for (var j = 0; j < c; j++) jobs.push({ p: p, half: false, yield: 1, mir: j % 2 === 1 });
+    var sets = opt.sets || 1, order = opt.order || 0, alpha = opt.a || 0;
+    var items = pieces.map(function (p) {
+      var s = p.shapes.full;
+      return { p: p, rem: p.need * sets, k: order === 1 ? s.h : order === 2 ? s.w : s.w * s.h };
     });
-    jobs.forEach(function (j) { var s = j.half ? j.p.shapes.half : j.p.shapes.full; j.k = order === 1 ? s.h : order === 2 ? s.w : s.w * s.h; });
-    jobs.sort(function (a, b) { return b.k - a.k; });
+    items.sort(function (a, b) { return b.k - a.k; });
     var placed = [], tooWide = [];
-    jobs.forEach(function (j) {
-      var base = j.half ? j.p.shapes.half : j.p.shapes.full, opts = [];
-      if (j.half) {
-        [false, true].forEach(function (fy) {
-          opts.push({ sh: nestFlip(base, false, fy), xs: [0] });
-          opts.push({ sh: nestFlip(base, true, fy), xs: ['R'] });
-        });
-      } else {
-        [[false, false], [true, true], [true, false], [false, true]].forEach(function (f) { opts.push({ sh: nestFlip(base, f[0] !== !!j.mir, f[1]), xs: null }); });
-      }
-      var best = null;
-      opts.forEach(function (o) {
-        var pr = o.sh._pr || (o.sh._pr = nestProfile(o.sh));
-        if (pr.n > cols) return;
-        var xs = o.xs ? o.xs.map(function (x) { return x === 'R' ? cols - pr.n : 0; }) : null;
-        if (!xs) { xs = []; for (var x = 0; x <= cols - pr.n; x += 2) xs.push(x); if (xs[xs.length - 1] !== cols - pr.n) xs.push(cols - pr.n); }
-        xs.forEach(function (x) {
-          // Cari posisi terendah tanpa menabrak potongan lain (boleh mengisi celah di bawah potongan lain).
-          var cand = [0];
-          for (var c = 0; c < pr.n; c++) { var iv = occ[x + c]; for (var t = 0; t < iv.length; t++) { var v = iv[t][1] - pr.top[c]; if (v > 0) cand.push(v); } }
-          cand.sort(function (p, q) { return p - q; });
-          for (var ci = 0; ci < cand.length; ci++) {
-            var y = cand[ci];
-            if (ci && y - cand[ci - 1] < 1e-6) continue;
-            if (best && y + o.sh.h >= best.bottom - 0.01) break;
-            var ok = true;
-            for (var c2 = 0; c2 < pr.n && ok; c2++) {
-              var lo = y + pr.top[c2] + 1e-6, hi = y + pr.bot[c2] - 1e-6, iv2 = occ[x + c2];
-              for (var t2 = 0; t2 < iv2.length; t2++) if (lo < iv2[t2][1] && hi > iv2[t2][0]) { ok = false; break; }
-            }
-            if (ok) { best = { x: x, y: y, bottom: y + o.sh.h, sh: o.sh, pr: pr }; break; }
+    function tryPlace(o, best, score) {
+      var pr = o.sh._pr || (o.sh._pr = nestProfile(o.sh));
+      if (pr.n > cols) return best;
+      var xs = o.xs ? o.xs.map(function (x) { return x === 'R' ? cols - pr.n : 0; }) : null;
+      if (!xs) { xs = []; for (var x = 0; x <= cols - pr.n; x += 2) xs.push(x); if (xs[xs.length - 1] !== cols - pr.n) xs.push(cols - pr.n); }
+      xs.forEach(function (x) {
+        // Cari posisi terendah tanpa menabrak potongan lain (boleh mengisi celah di bawah potongan lain).
+        var cand = [0];
+        for (var c = 0; c < pr.n; c++) { var iv = occ[x + c]; for (var t = 0; t < iv.length; t++) { var v = iv[t][1] - pr.top[c]; if (v > 0) cand.push(v); } }
+        cand.sort(function (p, q) { return p - q; });
+        for (var ci = 0; ci < cand.length; ci++) {
+          var y = cand[ci];
+          if (ci && y - cand[ci - 1] < 1e-6) continue;
+          var sc = y + o.sh.h - score;
+          if (best && sc >= best.score - 0.01) break;
+          var ok = true;
+          for (var c2 = 0; c2 < pr.n && ok; c2++) {
+            var lo = y + pr.top[c2] + 1e-6, hi = y + pr.bot[c2] - 1e-6, iv2 = occ[x + c2];
+            for (var t2 = 0; t2 < iv2.length; t2++) if (lo < iv2[t2][1] && hi > iv2[t2][0]) { ok = false; break; }
           }
-        });
+          if (ok) { best = { x: x, y: y, score: sc, sh: o.sh, pr: pr, half: o.half, yield: o.yield }; break; }
+        }
       });
-      if (!best) { tooWide.push(j.p.name); return; }
-      for (var c = 0; c < best.pr.n; c++) if (best.pr.bot[c] > best.pr.top[c]) occ[best.x + c].push([best.y + best.pr.top[c], best.y + best.pr.bot[c]]);
-      placed.push({ p: j.p, half: j.half, yield: j.yield, x: best.x * NEST_RES, y: best.y, sh: best.sh });
+      return best;
+    }
+    items.forEach(function (it) {
+      var n = 0;
+      while (it.rem > 0) {
+        var best = null, sh = it.p.shapes;
+        if (tub && sh.half) [false, true].forEach(function (fy) {
+          best = tryPlace({ sh: nestFlip(sh.half, false, fy), xs: [0], half: true, yield: 1 }, best, 0);
+          best = tryPlace({ sh: nestFlip(sh.half, true, fy), xs: ['R'], half: true, yield: 1 }, best, 0);
+        });
+        if (!tub || it.rem >= 2 || !sh.half) {
+          var y2 = tub ? 2 : 1, mir = !tub && n % 2 === 1;
+          [[false, false], [true, true], [true, false], [false, true]].forEach(function (f) {
+            best = tryPlace({ sh: nestFlip(sh.full, f[0] !== mir, f[1]), xs: null, half: false, yield: y2 }, best, (y2 - 1) * alpha * sh.full.h);
+          });
+        }
+        if (!best) { tooWide.push(it.p.name); break; }
+        for (var c = 0; c < best.pr.n; c++) if (best.pr.bot[c] > best.pr.top[c]) occ[best.x + c].push([best.y + best.pr.top[c], best.y + best.pr.bot[c]]);
+        placed.push({ p: it.p, half: best.half, yield: best.yield, x: best.x * NEST_RES, y: best.y, sh: best.sh });
+        it.rem -= best.yield; n++;
+      }
     });
     var L = 0; placed.forEach(function (q) { L = Math.max(L, q.y + q.sh.h); });
-    return { L: L, W: cols * NEST_RES, placed: placed, tooWide: tooWide, tub: tub };
-  }
-  // Coba beberapa cara menyusun, ambil marker terpendek.
-  function nestBest(pieces, W, tub) {
-    var best = null;
-    [false, true].forEach(function (mh) {
-      if (mh && !tub) return;
-      [0, 1, 2].forEach(function (o) {
-        var m = nestMarker(pieces, W, tub, mh, o);
-        if (m && !m.tooWide.length && (!best || m.L < best.L)) best = m;
-      });
-    });
-    return best || nestMarker(pieces, W, tub, false, 0);
+    return { L: L, W: cols * NEST_RES, placed: placed, tooWide: tooWide, tub: tub, sets: sets };
   }
   var mkCache = { key: '', val: null };
   function rasioOf(s) { return state.rasio && state.rasio[s] !== undefined ? +state.rasio[s] : 1; }
   // Marker satu set sesuai rasio ukuran, di kain selebar lebarK (tubular: lebar tabung, 2 lapis).
   function katMarker() {
     var ar = pmAreas(); if (!ar || !pmRun || !(state.lebarK > 0)) return null;
-    var key = pmCache.key + '|' + JSON.stringify(state.rasio) + '|' + state.lebarK + '|' + !!state.tubular;
+    var key = pmCache.key + '|' + JSON.stringify(state.rasio) + '|' + state.lebarK + '|' + !!state.tubular + '|' + (state.mkMax || 0);
     if (mkCache.key === key) return mkCache.val;
     // Menyusun marker butuh sepersekian detik, jadi dijalankan sebentar setelah berhenti mengetik.
     clearTimeout(mkTimer);
-    mkTimer = setTimeout(function () { mkCache = { key: key, val: buildMarker() }; save(); render(); }, 350);
+    mkTimer = setTimeout(function () {
+      buildMarker(function (val) { if (mkCache.key === key) return; mkCache = { key: key, val: val }; save(); render(); }, key);
+    }, 350);
     return undefined;
   }
   var mkTimer = null;
-  function buildMarker() {
-    var pieces = [];
+  // Disusun bertahap (satu cara per giliran) supaya layar HP tidak macet.
+  // Panjang meja potong dibatasi: kalau satu marker terlalu panjang, ukuran dibagi ke beberapa marker
+  // (ukuran berurutan), lalu dicari pembagian dan jumlah set yang kainnya paling sedikit per set.
+  var mkJob = 0;
+  function buildMarker(done, key) {
+    var bySize = [];
     pmRun.sizes.forEach(function (s) {
       var q = Math.round(rasioOf(s)); if (!(q > 0)) return;
+      var ps = [];
       Object.keys(pmRun.results[s].pieces).forEach(function (k) {
         var pc = pmRun.results[s].pieces[k];
         if (/rib|furing|drill/i.test(pc.cut) || /^RIB/i.test(pc.name)) return;
         var need = (parseInt((String(pc.cut).match(/(\d+)/) || [0, 1])[1], 10) || 1) * q;
-        pieces.push({ size: s, name: pc.name, need: need, shapes: nestShapes(pc) });
+        ps.push({ size: s, name: pc.name, need: need, shapes: nestShapes(pc) });
       });
+      if (ps.length) bySize.push({ s: s, ps: ps });
     });
-    return pieces.length ? nestBest(pieces, state.lebarK, !!state.tubular) : null;
+    if (!bySize.length) { done(null); return; }
+    var W = state.lebarK, tub = !!state.tubular, max = (state.mkMax > 0 ? state.mkMax : 0) * 100, n = bySize.length;
+    // Semua kelompok ukuran berurutan x jumlah set x bobot; tanpa batas cukup satu kelompok (semua ukuran).
+    var tasks = [];
+    [1, 2, 3].forEach(function (st) {
+      for (var i = 0; i < n; i++) for (var j = i + 1; j <= n; j++) {
+        if (!max && (i > 0 || j < n)) continue;
+        (tub && !max ? [0, 1] : [0]).forEach(function (a) { tasks.push({ i: i, j: j, st: st, a: a }); });
+      }
+    });
+    var res = {}, tooLong = {}, t = 0, job = ++mkJob;
+    (function step() {
+      if (job !== mkJob) return;
+      var end = Date.now() + 40;
+      while (t < tasks.length && Date.now() < end) {
+        var k = tasks[t++], key2 = k.i + '-' + k.j + '-' + k.st, pcs = [];
+        // Kelompok lebih besar dari kelompok yang sudah kepanjangan pasti kepanjangan juga.
+        if (max && k.j > k.i + 1 && tooLong[k.i + '-' + k.st] < k.j) continue;
+        for (var g = k.i; g < k.j; g++) pcs = pcs.concat(bySize[g].ps);
+        var m = nestMarker(pcs, W, tub, { sets: k.st, order: 0, a: k.a });
+        if (m && !m.tooWide.length && (!res[key2] || m.L < res[key2].L - 0.01)) { m.sizes = bySize.slice(k.i, k.j).map(function (x) { return x.s; }); res[key2] = m; }
+        if (max && k.a === (tub && !max ? 1 : 0) && res[key2] && res[key2].L > max) { var tl = k.i + '-' + k.st; if (!(tooLong[tl] <= k.j)) tooLong[tl] = k.j; }
+        else if (max && k.a === (tub && !max ? 1 : 0) && !res[key2]) { var tl2 = k.i + '-' + k.st; if (!(tooLong[tl2] <= k.j)) tooLong[tl2] = k.j; }
+      }
+      if (t < tasks.length) { setTimeout(step, 0); return; }
+      // Pembagian terbaik per jumlah set (urut dari ukuran pertama), utamakan yang semua marker muat di meja.
+      var best = null;
+      [1, 2, 3].forEach(function (st) {
+        var dp = [{ c: 0, parts: [], over: 0 }];
+        for (var j = 1; j <= n; j++) {
+          dp[j] = null;
+          for (var i = 0; i < j; i++) {
+            var m = res[i + '-' + j + '-' + st]; if (!m || !dp[i]) continue;
+            var over = dp[i].over + (max && m.L > max ? m.L - max : 0), c = dp[i].c + m.L;
+            if (!dp[j] || over < dp[j].over - 0.01 || (Math.abs(over - dp[j].over) < 0.01 && c < dp[j].c)) dp[j] = { c: c, over: over, parts: dp[i].parts.concat([m]) };
+          }
+        }
+        var d = dp[n]; if (!d) return;
+        var cand = { L: d.c, W: d.parts[0].W, tub: tub, sets: st, parts: d.parts, over: d.over, tooWide: [] };
+        if (!best || cand.over < best.over - 0.01 || (Math.abs(cand.over - best.over) < 0.01 && cand.L / st < best.L / best.sets - 0.01)) best = cand;
+      });
+      if (!best) { var f = nestMarker([].concat.apply([], bySize.map(function (x) { return x.ps; })), W, tub, { sets: 1 }); if (f) { f.parts = [f]; f.over = 0; } best = f; }
+      done(best);
+    })();
   }
   function katCalc() {
     var ar = pmAreas(); if (!ar) return null;
@@ -1428,7 +1470,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       if (m && m.L > 0 && !m.tooWide.length) {
         var cut = 0, pcs = 0;
         rows.forEach(function (r) { var q = Math.round(r.r); if (q > 0) { cut += r.a * q; pcs += q; } });
-        var fab = m.L * m.W * (m.tub ? 2 : 1) / 1e4;
+        var fab = m.L * m.W * (m.tub ? 2 : 1) / 1e4 / (m.sets || 1);
         o.marker = m; o.fabM2 = fab; o.eff = fab > 0 ? cut / fab : 0;
         o.setKg = fab * (state.gsm || 0) / 1000; o.setPcs = pcs; o.kgPcs = pcs ? o.setKg / pcs : 0;
         rows.forEach(function (r) { r.kg = cut > 0 ? r.a / cut * o.setKg : 0; });
@@ -1533,6 +1575,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var kc = katCalc(), cn = document.getElementById('kat-cheap'); if (cn) cn.textContent = cheapNote();
     var hk = document.getElementById('kat-hkg'); if (hk) hk.textContent = state.satuanK === 'kg' || !state.hargaK ? '' : 'Sama dengan sekitar ' + rp(hargaPerKg()) + ' per kg (dari gramasi dan lebar).';
     var eb = document.getElementById('efis-box'); if (eb) eb.hidden = state.consMode !== 'efis';
+    var mb = document.getElementById('mkmax-box'); if (mb) mb.hidden = state.consMode === 'efis';
     renderMarkerSvg(kc);
     if (!kc) { el.innerHTML = ''; return; }
     kc.rows.forEach(function (r) {
@@ -1545,7 +1588,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<tr><td>Hasil kain</td><td style="text-align:right">' + fmtIn(Math.round(kc.hasil * 10) / 10) + ' pcs per kg</td></tr>' +
       '<tr><td>Satu set (' + n(kc.setPcs) + ' pcs)</td><td style="text-align:right">' + fmtIn(Math.round(kc.setKg * 100) / 100) + ' kg</td></tr>' +
       '<tr><td>Satu roll ' + fmtIn(state.rol || 0) + ' kg</td><td style="text-align:right"><b>' + fmtIn(Math.floor(kc.sets * 10) / 10) + ' set, sekitar ' + n(kc.pcsRoll) + ' pcs</b></td></tr>' +
-      (kc.marker ? '<tr><td>Panjang marker satu set</td><td style="text-align:right">' + fmtIn(Math.round(kc.marker.L) / 100) + ' m (' + (kc.marker.tub ? 'tubular 2 lapis' : '1 lapis') + ')</td></tr><tr><td>Efisiensi marker</td><td style="text-align:right">' + fmtIn(Math.round(kc.eff * 1000) / 10) + '%</td></tr>' : '') +
+      (kc.marker ? '<tr><td>Panjang marker' + ((kc.marker.parts || []).length > 1 ? ' total (' + kc.marker.parts.length + ' marker' : ' (') + (kc.marker.sets > 1 ? (kc.marker.parts && kc.marker.parts.length > 1 ? ', ' : '') + kc.marker.sets + ' set)' : ((kc.marker.parts || []).length > 1 ? ', 1 set)' : 'satu set)')) + '</td><td style="text-align:right">' + fmtIn(Math.round(kc.marker.L) / 100) + ' m (' + (kc.marker.tub ? 'tubular 2 lapis' : '1 lapis') + ')</td></tr>' + (kc.marker.sets > 1 ? '<tr><td>Panjang per set</td><td style="text-align:right">' + fmtIn(Math.round(kc.marker.L / kc.marker.sets) / 100) + ' m</td></tr>' : '') + '<tr><td>Efisiensi marker</td><td style="text-align:right">' + fmtIn(Math.round(kc.eff * 1000) / 10) + '%</td></tr>' : '') +
       '<tr><td>Harga kain</td><td style="text-align:right">' + rp(hargaPerKg()) + ' per kg</td></tr>' +
       '</tbody></table>';
   }
@@ -1554,21 +1597,28 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var box = document.getElementById('kat-marker'); if (!box) return;
     if (state.consMode === 'efis' || !kc) { box.innerHTML = ''; return; }
     if (!kc.marker) { box.innerHTML = kc.markerFail ? '<p class="note">' + esc(kc.markerFail) + ' Sementara dihitung dari efisiensi ' + fmtIn(state.efis || 80) + '%.</p>' : ''; return; }
-    var m = kc.marker, sizes = pmRun ? pmRun.sizes : [], P = 18, T = 22, Wd = m.W + 2 * P, H = m.L + T + 10;
+    var M = kc.marker, parts = M.parts || [M], sizes = pmRun ? pmRun.sizes : [];
     var col = function (s) { var c = MK_COL[Math.max(0, sizes.indexOf(s)) % MK_COL.length]; return c; };
-    var h = '<svg viewBox="' + (-P) + ' ' + (-T) + ' ' + Wd + ' ' + H + '" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:8px" role="img" aria-label="Marker">';
-    h += '<rect x="0" y="0" width="' + m.W + '" height="' + m.L + '" fill="#f3efe8" stroke="#8a7f70" stroke-width="0.6"/>';
-    for (var y = 0; y <= m.L; y += 50) h += '<line x1="-3" x2="0" y1="' + y + '" y2="' + y + '" stroke="#888" stroke-width="0.4"/><text x="-4" y="' + (y + 1.5) + '" font-size="4" text-anchor="end" fill="#666">' + y + '</text>';
-    if (m.tub) h += '<text x="-' + (P - 8) + '" y="' + (m.L / 2) + '" font-size="4" fill="#666" transform="rotate(-90 -' + (P - 8) + ' ' + (m.L / 2) + ')" text-anchor="middle">LIPATAN</text><text x="' + (m.W + P - 2) + '" y="' + (m.L / 2) + '" font-size="4" fill="#666" transform="rotate(90 ' + (m.W + P - 2) + ' ' + (m.L / 2) + ')" text-anchor="middle">LIPATAN</text>';
-    m.placed.forEach(function (q) {
-      var c = col(q.p.size);
-      h += '<polygon points="' + q.sh.pts.map(function (p) { return (p[0] + q.x).toFixed(1) + ',' + (p[1] + q.y).toFixed(1); }).join(' ') + '" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="0.5"/>';
-      var cx = q.x + q.sh.w / 2, cy = q.y + q.sh.h / 2, nm = String(q.p.name).replace(/^BADAN /, '').toLowerCase();
-      h += '<text x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" font-size="3.6" text-anchor="middle" fill="' + c[0] + '" font-weight="700">' + esc(q.p.size + ' · ' + nm) + '</text>';
-      h += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 4.5).toFixed(1) + '" font-size="3" text-anchor="middle" fill="' + c[0] + '">' + (q.half ? 'lipat = 1' : m.tub ? '2 lapis = 2' : '1') + '</text>';
+    var h = '';
+    if (parts.length > 1) h += '<p class="note"><b>' + parts.length + ' marker</b> karena satu marker lebih panjang dari meja potong ' + fmtIn(state.mkMax) + ' m. Total ' + fmtIn(Math.round(M.L) / 100) + ' m untuk ' + M.sets + ' set.</p>';
+    if (M.over > 0) h += '<p class="note">Ada marker yang tetap lebih panjang dari meja potong ' + fmtIn(state.mkMax) + ' m.</p>';
+    parts.forEach(function (m, pi) {
+      var P = 18, T = 22, Wd = m.W + 2 * P, H = m.L + T + 10;
+      h += '<svg viewBox="' + (-P) + ' ' + (-T) + ' ' + Wd + ' ' + H + '" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:8px" role="img" aria-label="Marker">';
+      h += '<rect x="0" y="0" width="' + m.W + '" height="' + m.L + '" fill="#f3efe8" stroke="#8a7f70" stroke-width="0.6"/>';
+      for (var y = 0; y <= m.L; y += 50) h += '<line x1="-3" x2="0" y1="' + y + '" y2="' + y + '" stroke="#888" stroke-width="0.4"/><text x="-4" y="' + (y + 1.5) + '" font-size="4" text-anchor="end" fill="#666">' + y + '</text>';
+      if (m.tub) h += '<text x="-' + (P - 8) + '" y="' + (m.L / 2) + '" font-size="4" fill="#666" transform="rotate(-90 -' + (P - 8) + ' ' + (m.L / 2) + ')" text-anchor="middle">LIPATAN</text><text x="' + (m.W + P - 2) + '" y="' + (m.L / 2) + '" font-size="4" fill="#666" transform="rotate(90 ' + (m.W + P - 2) + ' ' + (m.L / 2) + ')" text-anchor="middle">LIPATAN</text>';
+      m.placed.forEach(function (q) {
+        var c = col(q.p.size);
+        h += '<polygon points="' + q.sh.pts.map(function (p) { return (p[0] + q.x).toFixed(1) + ',' + (p[1] + q.y).toFixed(1); }).join(' ') + '" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="0.5"/>';
+        var cx = q.x + q.sh.w / 2, cy = q.y + q.sh.h / 2, nm = String(q.p.name).replace(/^BADAN /, '').toLowerCase();
+        h += '<text x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" font-size="3.6" text-anchor="middle" fill="' + c[0] + '" font-weight="700">' + esc(q.p.size + ' · ' + nm) + '</text>';
+        h += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 4.5).toFixed(1) + '" font-size="3" text-anchor="middle" fill="' + c[0] + '">' + (q.half ? 'lipat = 1' : m.tub ? '2 lapis = 2' : '1') + '</text>';
+      });
+      var ttl = (parts.length > 1 ? 'Marker ' + (pi + 1) + ': ' + (m.sizes || []).join(', ') + ' · ' : '') + 'Lebar ' + fmtIn(Math.round(m.W * 10) / 10) + ' cm' + (m.tub ? ' tubular' : '') + ' · panjang ' + fmtIn(Math.round(m.L)) + ' cm' + (M.sets > 1 ? ' · ' + M.sets + ' set' : '');
+      h += '<text x="' + (m.W / 2) + '" y="-8" font-size="' + (parts.length > 1 ? 4.2 : 5) + '" text-anchor="middle" font-weight="700" fill="#333">' + esc(ttl) + '</text></svg>';
     });
-    h += '<text x="' + (m.W / 2) + '" y="-8" font-size="5" text-anchor="middle" font-weight="700" fill="#333">Lebar ' + fmtIn(Math.round(m.W * 10) / 10) + ' cm' + (m.tub ? ' tubular' : '') + ' · panjang ' + fmtIn(Math.round(m.L)) + ' cm</text>';
-    h += '</svg><p class="note">Disusun otomatis dari pola Pattern Maker untuk satu set sesuai rasio' + (sizes.some(function (s) { var r = rasioOf(s); return r > 0 && r !== Math.round(r); }) ? ' (rasio dibulatkan)' : '') + '. Potongan tidak diputar menyamping, mengikuti arah serat. Bisa sedikit lebih panjang dari susunan manual di Marker Puzzle.</p>';
+    h += '<p class="note">Disusun otomatis dari pola Pattern Maker untuk ' + (M.sets > 1 ? M.sets + ' set sekaligus (' + M.sets + 'x rasio), karena lebih hemat daripada satu set' : 'satu set sesuai rasio') + '. Badan bisa dipotong lipat di tepi (1 potong) atau 2 lapis di tengah (2 potong), dipilih yang paling hemat' + (sizes.some(function (s) { var r = rasioOf(s); return r > 0 && r !== Math.round(r); }) ? ' (rasio dibulatkan)' : '') + '. Potongan tidak diputar menyamping, mengikuti arah serat.</p>';
     box.innerHTML = h;
   }
   function renderKatalog() {
@@ -1644,6 +1694,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         '<p class="note">Ukuran jadi (flat) dalam cm, sama seperti di Pattern Maker. Rasio 0 untuk ukuran yang tidak dipakai.</p><div id="sc-rows"></div>' +
         fieldHTML(['consMode', 'Cara hitung kebutuhan kain', 'cmode']) +
         '<div id="efis-box">' + fieldHTML(['efis', 'Efisiensi marker (%)', null, 'Bagian kain yang jadi potongan. 80% berarti sisa potong 20%. Lihat angka efisiensi di Marker Puzzle.']) + '</div>' +
+        '<div id="mkmax-box">' + fieldHTML(['mkMax', 'Panjang meja potong (m)', null, 'Marker tidak dibuat lebih panjang dari ini. Kalau tidak muat, ukuran dibagi ke beberapa marker. Isi 0 kalau bebas.']) + '</div>' +
         '<div id="kat-marker"></div>' +
         fieldHTML(['rol', 'Berat satu roll kain (kg)']) +
         '<div id="kat-sum"></div></div>' +
