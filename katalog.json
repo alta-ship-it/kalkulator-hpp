@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-05a",
+ "ver": "2026-12-05b",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -21,9 +21,9 @@
    "id": "kat-adnan-cotton-combed-100-30s",
    "n": "Cotton Combed 100% 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
-   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch.",
    "harga": [
     {
      "t": "kat-adnan",
@@ -66,9 +66,9 @@
    "id": "kat-adnan-cotton-combed-100-24s",
    "n": "Cotton Combed 100% 24s",
    "gsm": 180,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
-   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch.",
    "harga": [
     {
      "t": "kat-adnan",
@@ -111,9 +111,9 @@
    "id": "kat-adnan-cotton-combed-100-20s",
    "n": "Cotton Combed 100% 20s",
    "gsm": 205,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
-   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch.",
    "harga": [
     {
      "t": "kat-adnan",
@@ -156,9 +156,9 @@
    "id": "kat-adnan-cotton-carded-30s",
    "n": "Cotton Carded 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
-   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch.",
    "harga": [
     {
      "t": "kat-adnan",
@@ -208,9 +208,9 @@
    "id": "kat-adnan-cotton-carded-24s",
    "n": "Cotton Carded 24s",
    "gsm": 180,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
-   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch.",
    "harga": [
     {
      "t": "kat-adnan",
@@ -260,9 +260,9 @@
    "id": "kat-adnan-cotton-carded-20s",
    "n": "Cotton Carded 20s",
    "gsm": 205,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
-   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch. Lebar belum diketahui.",
+   "ket": "Gramasi perkiraan (standar CKP: 20s 190-220, 24s 170-190, 30s 150-160 gsm). Single jersey solid 42 inch.",
    "harga": [
     {
      "t": "kat-adnan",
@@ -360,7 +360,7 @@
    "id": "kat-ckp-combed-maxcel-30s",
    "n": "Combed Maxcel 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -412,7 +412,7 @@
    "id": "kat-ckp-combed-maxcel-24s",
    "n": "Combed Maxcel 24s",
    "gsm": 180,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -464,7 +464,7 @@
    "id": "kat-ckp-combed-maxcel-20s",
    "n": "Combed Maxcel 20s",
    "gsm": 205,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -516,7 +516,7 @@
    "id": "kat-ckp-combed-microcel-30s",
    "n": "Combed Microcel 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -568,7 +568,7 @@
    "id": "kat-ckp-combed-microcel-24s",
    "n": "Combed Microcel 24s",
    "gsm": 180,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -620,7 +620,7 @@
    "id": "kat-ckp-combed-microcel-20s",
    "n": "Combed Microcel 20s",
    "gsm": 205,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -672,7 +672,7 @@
    "id": "kat-ckp-combed-premium-primacel-30s",
    "n": "Combed Premium Primacel 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -724,7 +724,7 @@
    "id": "kat-ckp-combed-premium-primacel-24s",
    "n": "Combed Premium Primacel 24s",
    "gsm": 180,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -776,7 +776,7 @@
    "id": "kat-ckp-combed-premium-primacel-20s",
    "n": "Combed Premium Primacel 20s",
    "gsm": 205,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "100% cotton, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. Gramasi titik tengah dari pricelist.",
    "harga": [
@@ -828,7 +828,7 @@
    "id": "kat-ckp-cotton-cd-softcel-mz-30s",
    "n": "Cotton CD Softcel/MZ 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "Cotton carded, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. ",
    "harga": [
@@ -887,7 +887,7 @@
    "id": "kat-ckp-cotton-cd-softcel-mz-24s",
    "n": "Cotton CD Softcel/MZ 24s",
    "gsm": 180,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "Cotton carded, cal 42 inch, harga per kg bruto. Rib 1x1 +Rp 1.000/kg dari body (rib 1x1 spandex +Rp 10.000/kg). Warna benhur +Rp 5.000 dari tua. ",
    "harga": [
@@ -1077,7 +1077,7 @@
    "id": "kat-ckp-heavy-cotton-mikacel-16s",
    "n": "Heavy Cotton Mikacel 16s",
    "gsm": 245,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "240-250 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
    "harga": [
@@ -1461,7 +1461,7 @@
    "id": "kat-ckp-cvc-two-tone-30s",
    "n": "CVC Two Tone 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "150-160 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
    "harga": [
@@ -1499,7 +1499,7 @@
    "id": "kat-ckp-cvc-tri-tone-30s",
    "n": "CVC Tri Tone 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "150-160 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
    "harga": [
@@ -1516,7 +1516,7 @@
    "id": "kat-ckp-cvc-shiro-30s",
    "n": "CVC Shiro 30s",
    "gsm": 155,
-   "lebar": 0,
+   "lebar": 106.7,
    "tub": true,
    "ket": "150-160 gsm, cal 42 inch. Rib 1x1 +Rp 1.000/kg.",
    "harga": [
