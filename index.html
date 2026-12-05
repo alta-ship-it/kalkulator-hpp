@@ -440,7 +440,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     pls: [], plSel: '',
     gaji: null, ttd2: {}, logo: '', logoRatio: 0,
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
-    tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
+    tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', warnaK: '', katVer: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
     pmModel: 'kaos', pmFor: '', pmChart: {}, pmParams: {}, rasio: {}, efis: 80,
     vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '', fobSub: 0, byFob: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
@@ -503,7 +503,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -986,7 +986,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function fieldHTML(f) {
     var key = f[0], label = f[1], kind = f[2], hint = f[3];
-    var h = '<div class="field' + (kind === 'area' || kind === 'pdf' || kind === 'ttbsel' || kind === 'kwsel' || kind === 'kmode' || kind === 'satuan' || kind === 'vendor' || kind === 'povendor' || kind === 'bsrc' || kind === 'toko' || kind === 'bahansel' || kind === 'pmmodel' || kind === 'dlvsel' || key === 'sizes' ? ' full' : '') + '"><label for="f-' + key + '">' + esc(label) + '</label>';
+    var h = '<div class="field' + (kind === 'area' || kind === 'pdf' || kind === 'ttbsel' || kind === 'kwsel' || kind === 'kmode' || kind === 'satuan' || kind === 'vendor' || kind === 'povendor' || kind === 'bsrc' || kind === 'toko' || kind === 'bahansel' || kind === 'warna' || kind === 'pmmodel' || kind === 'dlvsel' || key === 'sizes' ? ' full' : '') + '"><label for="f-' + key + '">' + esc(label) + '</label>';
     if (kind === 'mode') h += selectHTML(key, MODES);
     else if (kind === 'pdf') h += selectHTML(key, PDFMODES);
     else if (kind === 'check') return '<label class="chk"><input type="checkbox" id="f-' + key + '" data-k="' + key + '"' + (state[key] ? ' checked' : '') + '> ' + esc(label) + '</label>';
@@ -996,6 +996,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (kind === 'satk') h += selectHTML(key, [['kg', 'Kilogram'], ['meter', 'Meter'], ['yard', 'Yard']]);
     else if (kind === 'toko') h += '<select id="f-tokoSel" data-k="tokoSel">' + tokoOptions() + '</select>';
     else if (kind === 'bahansel') h += '<select id="f-bahanSel" data-k="bahanSel">' + bahanOptions() + '</select>';
+    else if (kind === 'warna') h += '<select id="f-warnaK" data-k="warnaK">' + warnaOptions() + '</select>';
     else if (kind === 'pmmodel') h += '<select id="f-pmModel" data-k="pmModel">' + pmModelOptions() + '</select>';
     else if (kind === 'satuan') h += selectHTML(key, [['kg', 'Kilogram (kaos, rajut)'], ['meter', 'Meter (jaket, kemeja, blazer)']]);
     else if (kind === 'kmode') h += selectHTML(key, [['rinci', 'Sendiri (CMT): cutting, making, trimming'], ['borongan', 'Subcon: pilih vendor, satu harga borongan']].concat(scheme === 'FOB' ? [['fob', 'Subcon FOB: vendor beli bahan dan jahit']] : []));
@@ -1216,11 +1217,18 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var list = state.bahans.filter(function (b) { return !state.tokoSel || (b.harga || []).some(function (e) { return e.t === state.tokoSel; }); });
     return '<option value="">' + (list.length ? 'Pilih jenis bahan' : (state.tokoSel ? 'Belum ada bahan dari toko ini' : 'Belum ada katalog bahan')) + '</option>' +
       list.map(function (b) {
-        var e = (b.harga || []).filter(function (x) { return x.t === state.tokoSel; })[0];
-        return '<option value="' + esc(b.id) + '"' + (state.bahanSel === b.id ? ' selected' : '') + '>' + esc((b.n || 'Bahan') + (b.gsm ? ' · ' + fmtIn(b.gsm) + ' gsm' : '') + (e && e.h ? ' · ' + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>';
+        var es = (b.harga || []).filter(function (x) { return (!state.tokoSel || x.t === state.tokoSel) && x.h > 0; }).sort(function (x, y) { return x.h - y.h; }), e = es[0];
+        return '<option value="' + esc(b.id) + '"' + (state.bahanSel === b.id ? ' selected' : '') + '>' + esc((b.n || 'Bahan') + (b.gsm ? ' · ' + fmtIn(b.gsm) + ' gsm' : '') + (e ? ' · ' + (es.length > 1 ? 'mulai ' : '') + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>';
       }).join('');
   }
+  // Pilihan warna / kelompok harga untuk bahan ini di toko yang dipilih.
+  function warnaOptions() {
+    var b = bahanById(state.bahanSel), es = b ? (b.harga || []).filter(function (x) { return x.t === state.tokoSel; }) : [];
+    if (!es.length) return '<option value="">-</option>';
+    return es.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + ((e.w || '') === state.warnaK ? ' selected' : '') + '>' + esc((e.w || 'Harga') + ' · ' + rp(e.h) + '/' + satLabel(e.u)) + '</option>'; }).join('');
+  }
   function refreshKatSelects() {
+    var w = document.getElementById('f-warnaK'); if (w) w.innerHTML = warnaOptions();
     var a = document.getElementById('f-tokoSel'); if (a) a.innerHTML = tokoOptions();
     var b = document.getElementById('f-bahanSel'); if (b) b.innerHTML = bahanOptions();
   }
@@ -1229,10 +1237,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var b = bahanById(state.bahanSel);
     if (k === 'tokoSel' && b && state.tokoSel && !(b.harga || []).some(function (e) { return e.t === state.tokoSel; })) { state.bahanSel = ''; b = null; }
     if (b) {
-      var e = (b.harga || []).filter(function (x) { return x.t === state.tokoSel; })[0];
+      var at = (b.harga || []).filter(function (x) { return x.t === state.tokoSel; });
+      var e = at.filter(function (x) { return (x.w || '') === state.warnaK; })[0] || at[0];
       if (!e && !state.tokoSel) { e = (b.harga || []).slice().sort(function (x, y) { return (priceKg(b, x) || 1e12) - (priceKg(b, y) || 1e12); })[0]; if (e) state.tokoSel = e.t; }
       state.gsm = b.gsm || 0; state.lebarK = b.lebar || 0; state.tubular = !!b.tub;
-      if (e) { state.hargaK = e.h || 0; state.satuanK = e.u || 'kg'; }
+      if (e) { state.hargaK = e.h || 0; state.satuanK = e.u || 'kg'; state.warnaK = e.w || ''; }
     }
     ['gsm', 'lebarK', 'hargaK', 'satuanK'].forEach(setField);
     var tb = document.getElementById('f-tubular'); if (tb) tb.checked = !!state.tubular;
@@ -1241,10 +1250,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function cheapNote() {
     var b = bahanById(state.bahanSel); if (!b || !(b.harga || []).length) return '';
     var best = null;
-    b.harga.forEach(function (e) { var p = priceKg(b, e); if (p > 0 && (!best || p < best.p)) best = { p: p, e: e }; });
+    var same = b.harga.filter(function (e) { return (e.w || '') === state.warnaK; }), pool = same.length ? same : b.harga;
+    pool.forEach(function (e) { var p = priceKg(b, e); if (p > 0 && (!best || p < best.p)) best = { p: p, e: e }; });
     if (!best) return '';
     var t = tokoById(best.e.t);
-    return best.e.t === state.tokoSel ? 'Toko ini yang termurah untuk bahan ini.' : 'Termurah: ' + tokoName(t, state.tokos.indexOf(t)) + ', ' + rp(best.e.h) + '/' + satLabel(best.e.u) + ' (sekitar ' + rp(best.p) + '/kg).';
+    return (best.e.t === state.tokoSel && (best.e.w || '') === state.warnaK ? 'Ini harga termurah untuk bahan dan warna ini.' : 'Termurah: ' + tokoName(t, state.tokos.indexOf(t)) + ', ' + rp(best.e.h) + '/' + satLabel(best.e.u) + (best.e.w ? ' (' + best.e.w + ')' : '') + '.') + (b.ket ? ' Catatan: ' + b.ket : '');
   }
   function pmModelOptions() {
     var M = pmModels(), ks = Object.keys(M);
@@ -1320,6 +1330,20 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     }).join('') || '<p class="note">Belum ada jenis bahan. Kirim katalog ke Claude, atau tambah sendiri.</p>';
   }
 
+  // Katalog toko dan bahan yang dimasukkan Claude ada di katalog.json. Item 'kat-' diganti dengan versi terbaru;
+  // toko dan bahan yang ditambah sendiri tidak disentuh.
+  function loadKatalogFile() {
+    if (!window.fetch) return;
+    fetch('katalog.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.ver || j.ver === state.katVer || !Array.isArray(j.tokos) || !Array.isArray(j.bahans)) return;
+      var mine = function (x) { return !(x && typeof x.id === 'string' && x.id.indexOf('kat-') === 0); };
+      state.tokos = j.tokos.concat(state.tokos.filter(mine));
+      state.bahans = j.bahans.concat(state.bahans.filter(mine));
+      state.katVer = j.ver; save();
+      if (document.getElementById('toko-rows')) { renderKatalog(); refreshKatSelects(); render(); }
+    }).catch(function () {});
+  }
+
   function buildInputs() {
     var fob = scheme === 'FOB';
     var h = '';
@@ -1331,7 +1355,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (fob) {
       h += '<div class="card" id="c-bahan"><h2>1. Bahan</h2><p class="sub">Pilih toko dan jenis bahan. Kebutuhan kain dihitung dari size chart memakai pola Pattern Maker.</p>' +
         fieldHTML(['bahanSrc', 'Cara isi bahan', 'bsrc']) +
-        '<div id="bahan-kat">' + fieldHTML(['tokoSel', '1.1 Toko', 'toko']) + fieldHTML(['bahanSel', '1.2 Jenis bahan', 'bahansel']) +
+        '<div id="bahan-kat">' + fieldHTML(['tokoSel', '1.1 Toko', 'toko']) + fieldHTML(['bahanSel', '1.2 Jenis bahan', 'bahansel']) + fieldHTML(['warnaK', 'Warna / kelompok harga', 'warna']) +
         '<p class="note" id="kat-cheap"></p>' +
         fieldHTML(['hargaK', 'Harga bahan di toko ini (Rp)']) + fieldHTML(['satuanK', 'Harga per', 'satk']) + '<p class="note" id="kat-hkg"></p>' +
         fieldHTML(['gsm', '1.3 Gramasi (gsm)']) + fieldHTML(['lebarK', 'Lebar kain (cm)']) + fieldHTML(['tubular', 'Kain tubular (lebar terbuka = lebar x 2)', 'check']) +
@@ -2957,7 +2981,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (k === 'poVendor') { state.poNomor = state.poNos[state.poVendor] || ''; setField('poNomor'); }
     if (k === 'poNomor' && state.poVendor) state.poNos[state.poVendor] = state.poNomor;
     if (k === 'sizes' && e.type === 'change') { renderGrid(); renderDlv(); }
-    if (k === 'tokoSel' || k === 'bahanSel') pickKatalog(k);
+    if (k === 'tokoSel' || k === 'bahanSel' || k === 'warnaK') pickKatalog(k);
     if (k === 'pmModel') { state.pmChart = {}; state.rasio = {}; pmEnsureChart(); renderSc(); }
     save(); render(); pendingFile = null;
   }
@@ -3129,6 +3153,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   document.getElementById('ws-badge').textContent = WSLIST[WS];
   try { if (!sessionStorage.getItem('ws-ok')) showWs(); } catch (e) {}
   loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary(); renderSync();
+  loadKatalogFile();
   pullNow();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pullNow(); else pushNow(); });
 })();
