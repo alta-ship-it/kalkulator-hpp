@@ -434,11 +434,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
 
   var DEF = {
     nama: 'Plain T-shirt, combed 24s', brand: '',
-    usaha: 'Pandera Garmenindo', alamat: 'Jl. Katapang Andir, Kec. Baleendah, Andir, Kec. Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40258', telp: '0813-1122-5222', nomor: '', up: '', spek: 'Combed 24s, sizes S-XXL', berlaku: 14,
-    termasuk: '', belum: 'Labels and hangtags (supplied by buyer), shipping cost.',
-    bayar: 'Payment per delivery, bank transfer no later than Saturday.',
-    kirim: 'Delivery every Friday. Production lead time to be agreed after the PO is received and materials are ready.',
-    ketentuan: 'Quantity tolerance +/- 3%. If an order is cancelled after the fabric has been purchased, the fabric cost is borne by the buyer. Changes in color, size, or quantity must be agreed in writing before production.',
+    usaha: 'Pandera Garmenindo', alamat: 'Jl. Katapang Andir, Kec. Baleendah, Andir, Kec. Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40258', telp: '0813-1122-5222', nomor: '', up: '', spek: '', berlaku: 0,
+    termasuk: '', belum: '', bayar: '', kirim: '', ketentuan: '', termsMig: false,
+    tBerlaku: 14, tTermasuk: '', tBelum: 'Labels and hangtags (supplied by buyer), shipping cost.',
+    tBayar: 'Payment per delivery, bank transfer no later than Saturday.',
+    tKirim: 'Delivery every Friday. Production lead time to be agreed after the PO is received and materials are ready.',
+    tKetentuan: 'Quantity tolerance +/- 3%. If an order is cancelled after the fabric has been purchased, the fabric cost is borne by the buyer. Changes in color, size, or quantity must be agreed in writing before production.',
     ttd: '', ttdImg: '',
     invNo: '', invPoRef: '', invQty: 0, invTempo: 14, invPajak: 0, invDP: 0,
     bank: '', rek: '', atasNama: '', invCatatan: 'Please include the invoice number in your transfer description.',
@@ -484,6 +485,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     s.vendors = []; s.tokos = []; s.bahans = []; s.pmChart = {}; s.pmParams = {}; s.rasio = {}; s.grid = []; s.dlv = []; s.poNos = {}; s.seq = { QT: 0, INV: 0, PO: 0, SJ: 0 };
     return s;
   }
+  function raw0() { try { return !!localStorage.getItem(STORE); } catch (e) { return false; } }
   function load() {
     var s = copyDef(), k;
     try {
@@ -508,6 +510,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (s.telp === '0811-2272-705') s.telp = '0813-1122-5222';
     var OLDD = {"nama": "Kaos polos 24s combed", "spek": "Combed 24s, ukuran S-XXL", "belum": "Label dan hangtag (dari brand), ongkos kirim.", "bayar": "Pembayaran tiap pengiriman, transfer paling lambat hari Sabtu.", "kirim": "Pengiriman tiap hari Jumat. Waktu produksi disepakati setelah PO diterima dan bahan siap.", "ketentuan": "Toleransi jumlah +/- 3%. Order yang dibatalkan setelah kain dibeli, biaya kain ditanggung brand. Perubahan warna, ukuran, atau jumlah disepakati tertulis sebelum produksi."};
     for (k in OLDD) if (s[k] === OLDD[k]) s[k] = DEF[k];
+    if (!s.termsMig && raw0()) { if (s.berlaku > 0) s.tBerlaku = s.berlaku; ['Termasuk', 'Belum', 'Bayar', 'Kirim', 'Ketentuan'].forEach(function (K) { var v = s[K.toLowerCase()]; if (v && String(v).trim()) s['t' + K] = v; }); }
     if (WS !== 'pandera' && !localStorage.getItem(STORE)) {
       try { var ps = JSON.parse(localStorage.getItem('kalkulator-konveksi-v3') || '{}'); s.ttd = ps.ttd || ''; s.ttdImg = ps.ttdImg || ''; } catch (e) {}
       s.usaha = WSLIST[WS]; s.alamat = ''; s.telp = ''; s.bank = ''; s.rek = ''; s.atasNama = '';
@@ -515,11 +518,21 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
     try { var o = JSON.parse(localStorage.getItem(ORD) || 'null'); if (o && Array.isArray(o.list)) orders = o; } catch (e) {}
+    if (!state.termsMig) {
+      // Syarat penawaran sekarang punya default per usaha. Isian order yang sama dengan default dikosongkan supaya ikut default.
+      var TK = { termasuk: 'tTermasuk', belum: 'tBelum', bayar: 'tBayar', kirim: 'tKirim', ketentuan: 'tKetentuan' };
+      [state].concat(orders.list.map(function (x) { return x.d || {}; })).forEach(function (d) {
+        for (var k in TK) if (typeof d[k] === 'string' && d[k].trim() === String(state[TK[k]]).trim()) d[k] = '';
+        if (d.berlaku === state.tBerlaku) d.berlaku = 0;
+        if (d.spek === 'Combed 24s, sizes S-XXL' || d.spek === 'Combed 24s, ukuran S-XXL') d.spek = '';
+      });
+      state.termsMig = true;
+    }
     if (!state.orderId) state.orderId = 'o' + Date.now().toString(36);
     if (!orders.list.some(function (x) { return x.id === state.orderId; })) orders.list.unshift({ id: state.orderId, upd: Date.now(), d: perOrder(state) });
   }
@@ -615,7 +628,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function newOrder(sch) {
     save();
     var keep = perOrder(state);
-    ['brand', 'up', 'brandAlamat', 'nomor', 'invNo', 'invPoRef', 'poNomor', 'sjSel', 'invDlv', 'poVendor'].forEach(function (k) { keep[k] = ''; });
+    ['brand', 'up', 'brandAlamat', 'nomor', 'invNo', 'invPoRef', 'poNomor', 'sjSel', 'invDlv', 'poVendor', 'spek', 'termasuk', 'belum', 'bayar', 'kirim', 'ketentuan'].forEach(function (k) { keep[k] = ''; });
+    keep.berlaku = 0;
     keep.invQty = 0; keep.invDP = 0; keep.hargaFix = 0; keep.dlv = []; keep.poNos = {}; keep.qty = DEF.qty;
     keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
     if (sch === 'FOB') keep.bahanSrc = 'katalog';
@@ -1015,9 +1029,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (kind === 'kmode') h += selectHTML(key, [['rinci', 'Sendiri (CMT): cutting, making, trimming'], ['borongan', 'Subcon: pilih vendor, satu harga borongan']].concat(scheme === 'FOB' ? [['fob', 'Subcon FOB: vendor beli bahan dan jahit']] : []));
     else if (kind === 'vendor') h += '<select class="vsel" id="f-' + key + '" data-k="' + key + '">' + vendorOptions(state[key]) + '</select>';
     else if (kind === 'povendor') h += '<select class="vsel" id="f-' + key + '" data-k="' + key + '"></select>';
-    else if (kind === 'area') h += '<textarea class="txt" rows="3" id="f-' + key + '" data-k="' + key + '">' + esc(state[key]) + '</textarea>';
+    else if (kind === 'area') h += '<textarea class="txt" rows="3" id="f-' + key + '" data-k="' + key + '"' + (f[4] ? ' placeholder="' + esc(f[4]) + '"' : '') + '>' + esc(state[key]) + '</textarea>';
     else if (kind === 'text') h += '<input type="text" class="txt" id="f-' + key + '" data-k="' + key + '" value="' + esc(state[key]) + '">';
-    else h += '<input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-' + key + '" data-k="' + key + '" value="' + fmtIn(state[key]) + '">';
+    else h += '<input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-' + key + '" data-k="' + key + '"' + (f[4] ? ' placeholder="' + esc(f[4]) + '"' : '') + ' value="' + (key === 'berlaku' && !state[key] ? '' : fmtIn(state[key])) + '">';
     if (hint) h += '<div class="hint">' + esc(hint) + '</div>';
     return h + '</div>';
   }
@@ -1537,7 +1551,14 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function buildInputs() {
     var fob = scheme === 'FOB';
     var h = '';
-    h += card('Order', null, [['nama', 'Nama produk', 'text'], ['brand', 'Untuk brand (opsional)', 'text'], ['brandAlamat', 'Alamat brand (untuk surat jalan dan invoice)', 'area'], ['qty', 'Jumlah order (pcs)', null, 'Otomatis dari rincian ukuran kalau diisi.']], '<div id="links"></div>');
+    h += card('Order', null, [['nama', 'Nama produk', 'text'], ['brand', 'Untuk brand (opsional)', 'text'], ['up', 'U.p. (nama kontak di brand)', 'text'], ['brandAlamat', 'Alamat brand (untuk surat jalan dan invoice)', 'area'], ['qty', 'Jumlah order (pcs)', null, 'Otomatis dari rincian ukuran kalau diisi.']], '<div id="links"></div>');
+    h += '<div class="card" id="c-att"><h2>Lampiran: tech pack dan desain</h2>' +
+      '<p class="sub">Foto atau PDF dari brand. Foto dan PDF dari brand digabung sebagai halaman tambahan di akhir PDF saat Bagikan PDF.</p>' +
+      '<div id="att-rows"></div>' +
+      '<input type="file" id="f-attfile" accept="image/*,application/pdf" multiple hidden>' +
+      '<div class="actions" style="margin-top:6px"><button type="button" id="b-att">+ Tambah lampiran</button></div>' +
+      fieldHTML(['attQuote', 'Lampirkan ke Quotation', 'check']) + fieldHTML(['attPo', 'Lampirkan ke PO subcon', 'check']) +
+      '<div class="hint">Lampiran tersimpan per order di HP ini, dan ikut tersimpan saat Simpan cadangan ke Google Drive.</div></div>';
     h += '<div class="card" id="c-grid"><h2>Ukuran dan warna</h2><p class="sub">Jumlah per warna dan ukuran. Totalnya otomatis jadi jumlah order.</p>' +
       fieldHTML(['sizes', 'Daftar ukuran (pisahkan dengan koma)', 'text']) +
       '<div id="grid-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-gadd">+ Tambah warna</button></div>' +
@@ -1597,35 +1618,41 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<div class="card" id="c-pay"><h2>Pembayaran</h2><p class="sub">Invoice dan PO tercatat otomatis saat PDF-nya dibagikan, disimpan atau dicetak. Preview tidak dicatat. Tandai lunas kalau uang sudah masuk atau sudah kamu transfer, atau Hapus kalau tidak jadi.</p><div id="pay-rows"></div></div>';
     h += '<div class="card" id="c-dlv"><h2>Pengiriman dan surat jalan</h2><p class="sub">Satu pengiriman = satu surat jalan. Nomor surat jalan otomatis.</p>' +
       '<p class="note" id="dlv-sum"></p><div id="dlv-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-dadd">+ Pengiriman baru</button></div></div>';
-    h += '<div class="card" id="c-att"><h2>Lampiran: tech pack dan desain</h2>' +
-      '<p class="sub">Foto atau PDF dari brand. Foto dan PDF dari brand digabung sebagai halaman tambahan di akhir PDF saat Bagikan PDF.</p>' +
-      '<div id="att-rows"></div>' +
-      '<input type="file" id="f-attfile" accept="image/*,application/pdf" multiple hidden>' +
-      '<div class="actions" style="margin-top:6px"><button type="button" id="b-att">+ Tambah lampiran</button></div>' +
-      fieldHTML(['attQuote', 'Lampirkan ke Quotation', 'check']) + fieldHTML(['attPo', 'Lampirkan ke PO subcon', 'check']) +
-      '<div class="hint">Lampiran hanya disimpan di HP ini. Lampiran tersimpan per order.</div></div>';
     h += card('Target laba', null, [
       ['mode', 'Target laba dihitung dari', 'mode'],
       ['target', 'Target laba bersih (Rp per pcs)'],
       ['hargaFix', 'Harga jual sesuai kesepakatan (Rp per pcs)', null, 'Isi kalau harga sudah disepakati dengan brand. Laba, margin, dan surat penawaran ikut berubah. Isi 0 untuk memakai harga hasil hitungan.'],
       ['targetPct', 'Target laba bersih (%)', null, 'Untuk CMT, persen dihitung dari biaya pengerjaan saja, jadi labanya kecil. Untuk CMT lebih aman pakai Rupiah per pcs.']
     ]);
-    h += card('Surat penawaran', 'Dipakai untuk PDF surat penawaran dengan kop.', [
-      ['usaha', 'Nama usaha', 'text'], ['alamat', 'Alamat usaha', 'area'], ['telp', 'Telepon / WhatsApp', 'text'],
-      ['nomor', 'Nomor surat (kosongkan untuk otomatis)', 'text'], ['up', 'Kepada, u.p. (nama kontak brand)', 'text'],
-      ['spek', 'Spesifikasi produk', 'area'], ['berlaku', 'Masa berlaku penawaran (hari)'],
-      ['termasuk', 'Harga sudah termasuk (kosongkan untuk teks otomatis)', 'area'],
-      ['belum', 'Harga belum termasuk', 'area'], ['bayar', 'Syarat pembayaran', 'area'],
-      ['kirim', 'Pengiriman dan waktu produksi', 'area'], ['ketentuan', 'Ketentuan lain', 'area'],
-      ['ttd', 'Nama penandatangan (kosong: nama usaha)', 'text']
-    ], '<div class="field full"><label>Logo di kop surat</label><div id="logo-prev" style="background:#fff;border:1px dashed var(--line,#ccc);border-radius:10px;min-height:60px;display:flex;align-items:center;justify-content:center;padding:6px;margin-bottom:8px"></div>' +
+    h += card('Surat penawaran', 'Kop surat dan syarat diambil dari default usaha. Kepada dan u.p. dari kartu Order, spesifikasi dari kartu Bahan dan ukuran.', [
+      ['nomor', 'Nomor surat (kosongkan untuk otomatis)', 'text']
+    ], '<div class="field full"><label>Kepada</label><div class="hint" id="q-to"></div></div>' +
+      '<div class="field full"><label>Spesifikasi otomatis</label><div class="hint" id="q-spek" style="white-space:pre-line"></div></div>' +
+      fieldHTML(['spek', 'Spesifikasi tambahan (opsional)', 'area', 'Ditambahkan di bawah spesifikasi otomatis.', 'Misal: sablon DTF depan A4, label leher, packing per pcs']) +
+      '<details><summary>Syarat khusus order ini</summary><p class="sub">Kosongkan untuk memakai syarat default. Isi hanya kalau order ini beda.</p>' +
+      [['berlaku', 'Masa berlaku penawaran (hari)', null, null, 'Default: ' + (state.tBerlaku || 0)],
+        ['termasuk', 'Harga sudah termasuk', 'area', null, state.tTermasuk || 'Default: teks otomatis'],
+        ['belum', 'Harga belum termasuk', 'area', null, state.tBelum], ['bayar', 'Syarat pembayaran', 'area', null, state.tBayar],
+        ['kirim', 'Pengiriman dan waktu produksi', 'area', null, state.tKirim], ['ketentuan', 'Ketentuan lain', 'area', null, state.tKetentuan]].map(fieldHTML).join('') +
+      '</details>', 'c-quote');
+    h += '<div class="card" id="c-kop"><details><summary>Kop surat dan syarat default</summary>' +
+      '<p class="sub">Berlaku untuk semua surat penawaran ' + esc(WSLIST[WS]) + '. Cukup diisi sekali.</p>' +
+      [['usaha', 'Nama usaha', 'text'], ['alamat', 'Alamat usaha', 'area'], ['telp', 'Telepon / WhatsApp', 'text'],
+        ['ttd', 'Nama penandatangan (kosong: nama usaha)', 'text']].map(fieldHTML).join('') +
+      '<div class="field full"><label>Logo di kop surat</label><div id="logo-prev" style="background:#fff;border:1px dashed var(--line,#ccc);border-radius:10px;min-height:60px;display:flex;align-items:center;justify-content:center;padding:6px;margin-bottom:8px"></div>' +
       '<input type="file" id="f-logofile" accept="image/*" hidden><div class="actions"><button type="button" id="b-logo">Ganti logo</button> <button type="button" id="b-logodel">Hapus logo</button></div>' +
       '<div class="hint">Logo khusus ' + esc(WSLIST[WS]) + '. Pakai gambar dengan latar putih atau transparan.</div></div>' +
       '<div class="field full"><label>Tanda tangan</label>' +
       '<div id="ttd-prev" style="background:#fff;border:1px dashed var(--line,#ccc);border-radius:10px;min-height:70px;display:flex;align-items:center;justify-content:center;padding:6px;margin-bottom:8px"></div>' +
       '<input type="file" id="f-ttdfile" accept="image/*" hidden>' +
       '<div class="actions"><button type="button" id="b-ttd">Pilih foto tanda tangan</button> <button type="button" id="b-ttd-del">Hapus</button></div>' +
-      '<div class="hint">Tanda tangan di kertas putih dengan pulpen hitam atau biru, lalu foto dari dekat. Latar putih dibuat transparan otomatis. Gambar hanya disimpan di HP ini.</div></div>');
+      '<div class="hint">Tanda tangan di kertas putih dengan pulpen hitam atau biru, lalu foto dari dekat. Latar putih dibuat transparan otomatis. Gambar hanya disimpan di HP ini.</div></div>' +
+      '<h3 style="margin-top:14px">Syarat default</h3>' +
+      [['tBerlaku', 'Masa berlaku penawaran (hari)'],
+        ['tTermasuk', 'Harga sudah termasuk (kosongkan untuk teks otomatis)', 'area'],
+        ['tBelum', 'Harga belum termasuk', 'area'], ['tBayar', 'Syarat pembayaran', 'area'],
+        ['tKirim', 'Pengiriman dan waktu produksi', 'area'], ['tKetentuan', 'Ketentuan lain', 'area']].map(fieldHTML).join('') +
+      '</details></div>';
     var more = [];
     if (fob) more.push(['susut', 'Cadangan susut kain (%)', null, 'Tambah 1-3% kalau ada sisa potongan']);
     more.push(['reject', 'Cadangan reject (%)', null, 'Persen dari biaya kain dan pengerjaan untuk barang cacat']);
@@ -1703,7 +1730,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
 
   function render() {
     showTtd(); showLogo();
-    applyKatalog();
+    applyKatalog(); renderQuoteBox();
     var c = calc(state, scheme);
     var bkat = document.getElementById('bahan-kat');
     if (bkat) { var isK = state.bahanSrc === 'katalog'; bkat.hidden = !isK; document.getElementById('bahan-man').hidden = isK; renderKatSum(); }
@@ -1944,10 +1971,26 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     try { return fn(); } finally { state = keep; scheme = sch; }
   }
   // Semua produk di dokumen: order ini + order yang ditautkan.
+  // Spesifikasi untuk dokumen: bahan dari kartu Bahan, warna dan ukuran dari rincian, lalu tambahan dari kartu Surat penawaran.
+  function spekText(sep) {
+    var out = [], b = scheme === 'FOB' && state.bahanSrc === 'katalog' ? bahanById(state.bahanSel) : null;
+    if (b) out.push('Fabric: ' + b.n + (state.gsm > 0 ? ', ' + state.gsm + ' gsm' : ''));
+    var w = (state.grid || []).map(function (r) { return String(r.w || '').trim(); }).filter(Boolean);
+    if (w.length) out.push('Colors: ' + w.join(', '));
+    var sz = sizeList(); if (sz.length) out.push('Sizes: ' + sz.join(', '));
+    var ex = String(state.spek || '').trim(); if (ex && ex !== 'Combed 24s, sizes S-XXL') out.push(ex);
+    return out.join(sep || '\n');
+  }
+  function termOf(k, tk) { var v = state[k]; return v && String(v).trim() ? v : state[tk]; }
+  function renderQuoteBox() {
+    var to = document.getElementById('q-to'), sp = document.getElementById('q-spek');
+    if (to) to.textContent = (state.brand || '(isi brand di kartu Order)') + (state.up ? ', u.p. ' + state.up : '');
+    if (sp) { var t = spekText(); sp.textContent = t || '(belum ada: pilih bahan dan isi rincian ukuran)'; }
+  }
   function productItems(en) {
     function one() {
       var c = calc(state, scheme);
-      return { produk: state.nama || '-', spek: state.spek || '', qtyN: state.qty, harga: c.harga, total: c.omzet,
+      return { produk: state.nama || '-', spek: spekText(), qtyN: state.qty, harga: c.harga, total: c.omzet,
         sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, false, en) : null };
     }
     var list = [one()];
@@ -1974,18 +2017,19 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     function dt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
     function en(x) { return isFinite(x) ? Math.round(x).toLocaleString('en-US') : '-'; }
     function pad(x) { return (x < 10 ? '0' : '') + x; }
-    var until = new Date(now.getTime() + (state.berlaku || 0) * 86400000);
-    var termasuk = state.termasuk || (fob ? 'Fabric, rib, cutting, making, trimming, and packaging plastic.' : 'Cutting, making, and trimming services and packaging plastic. Fabric is supplied by the buyer.');
+    var berlaku = state.berlaku > 0 ? state.berlaku : (state.tBerlaku || 0);
+    var until = new Date(now.getTime() + berlaku * 86400000);
+    var termasuk = termOf('termasuk', 'tTermasuk') || (fob ? 'Fabric, rib, cutting, making, trimming, and packaging plastic.' : 'Cutting, making, and trimming services and packaging plastic. Fabric is supplied by the buyer.');
     return {
       usaha: state.usaha, alamat: state.alamat, telp: state.telp,
       nomor: state.nomor || ('QT-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate())),
-      tanggal: dt(now), berlaku: state.berlaku > 0 ? dt(until) : '',
+      tanggal: dt(now), berlaku: berlaku > 0 ? dt(until) : '',
       kepada: state.brand || '-', up: state.up,
       perihal: 'Price quotation for ' + productItems(en).map(function (x) { return x.produk; }).join(', ') + ' (' + scheme + ')',
       items: productItems(en).map(function (x) { return { produk: x.produk, spek: x.spek, qtyN: x.qtyN, qty: en(x.qtyN) + ' pcs', harga: 'Rp ' + en(x.harga), total: 'Rp ' + en(x.total), totalN: x.total, sizes: x.sizes }; }),
-      produk: state.nama || '-', spek: state.spek, qty: en(state.qty) + ' pcs', harga: 'Rp ' + en(c.harga), total: 'Rp ' + en(c.omzet),
-      notes: [['Price includes', termasuk], ['Price excludes', state.belum], ['Payment terms', state.bayar],
-        ['Delivery and production time', state.kirim], ['Other terms', state.ketentuan]].filter(function (x) { return x[1] && String(x[1]).trim(); }),
+      produk: state.nama || '-', spek: spekText(), qty: en(state.qty) + ' pcs', harga: 'Rp ' + en(c.harga), total: 'Rp ' + en(c.omzet),
+      notes: [['Price includes', termasuk], ['Price excludes', termOf('belum', 'tBelum')], ['Payment terms', termOf('bayar', 'tBayar')],
+        ['Delivery and production time', termOf('kirim', 'tKirim')], ['Other terms', termOf('ketentuan', 'tKetentuan')]].filter(function (x) { return x[1] && String(x[1]).trim(); }),
       ttd: state.ttd || state.usaha, ttdImg: state.ttdImg, sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, false, en) : null
     };
   }
@@ -2109,9 +2153,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     function pad(x) { return (x < 10 ? '0' : '') + x; }
     var dv = dlvById(state.invDlv);
     var qty = dv ? dlvTotal(dv) : (state.invQty > 0 ? state.invQty : state.qty);
-    var rows = [[(state.nama || 'Product') + (state.spek ? ' (' + state.spek + ')' : ''), en(qty) + ' pcs', 'Rp ' + en(c.harga), 'Rp ' + en(c.harga * qty)]];
+    var rows = [[(state.nama || 'Product') + (spekText(', ') ? ' (' + spekText(', ') + ')' : ''), en(qty) + ' pcs', 'Rp ' + en(c.harga), 'Rp ' + en(c.harga * qty)]];
     var sub = c.harga * qty;
-    if (!dv) productItems(en).slice(1).forEach(function (it) { rows.push([it.produk + (it.spek ? ' (' + it.spek + ')' : ''), en(it.qtyN) + ' pcs', 'Rp ' + en(it.harga), 'Rp ' + en(it.total)]); sub += it.total; });
+    if (!dv) productItems(en).slice(1).forEach(function (it) { rows.push([it.produk + (it.spek ? ' (' + it.spek.replace(/\n/g, ', ') + ')' : ''), en(it.qtyN) + ' pcs', 'Rp ' + en(it.harga), 'Rp ' + en(it.total)]); sub += it.total; });
     var tax = sub * (state.invPajak || 0) / 100, dp = state.invDP || 0, due = sub + tax - dp;
     var sums = [['Subtotal', 'Rp ' + en(sub)]];
     if (tax > 0) sums.push(['VAT ' + fmtIn(state.invPajak) + '%', 'Rp ' + en(tax)]);
@@ -2695,7 +2739,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var now = new Date();
     function pad(x) { return (x < 10 ? '0' : '') + x; }
     var tot = 0;
-    var rows = its.map(function (w) { var t = w.v * state.qty; tot += t; return [w.l, state.spek || '-', n(state.qty) + ' pcs', rp(w.v), rp(t)]; });
+    var rows = its.map(function (w) { var t = w.v * state.qty; tot += t; return [w.l, spekText(', ') || '-', n(state.qty) + ' pcs', rp(w.v), rp(t)]; });
     var fobPo = state.kerjaMode === 'fob' && scheme === 'FOB';
     var inc = state.poInclude, exc = state.poExclude;
     if (fobPo && inc === DEF.poInclude) inc = 'Bahan, cutting, making, trimming, dan packing per pcs sesuai sampel yang disetujui.';
