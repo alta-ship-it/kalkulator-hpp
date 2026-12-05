@@ -1538,6 +1538,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var fob = scheme === 'FOB';
     var h = '';
     h += card('Order', null, [['nama', 'Nama produk', 'text'], ['brand', 'Untuk brand (opsional)', 'text'], ['brandAlamat', 'Alamat brand (untuk surat jalan dan invoice)', 'area'], ['qty', 'Jumlah order (pcs)', null, 'Otomatis dari rincian ukuran kalau diisi.']], '<div id="links"></div>');
+    h += '<div class="card" id="c-att"><h2>Lampiran: tech pack dan desain</h2>' +
+      '<p class="sub">Foto atau PDF dari brand. Foto dan PDF dari brand digabung sebagai halaman tambahan di akhir PDF saat Bagikan PDF.</p>' +
+      '<div id="att-rows"></div>' +
+      '<input type="file" id="f-attfile" accept="image/*,application/pdf" multiple hidden>' +
+      '<div class="actions" style="margin-top:6px"><button type="button" id="b-att">+ Tambah lampiran</button></div>' +
+      fieldHTML(['attQuote', 'Lampirkan ke Quotation', 'check']) + fieldHTML(['attPo', 'Lampirkan ke PO subcon', 'check']) +
+      '<div class="hint">Lampiran tersimpan per order di HP ini, dan ikut tersimpan saat Simpan cadangan ke Google Drive.</div></div>';
     h += '<div class="card" id="c-grid"><h2>Ukuran dan warna</h2><p class="sub">Jumlah per warna dan ukuran. Totalnya otomatis jadi jumlah order.</p>' +
       fieldHTML(['sizes', 'Daftar ukuran (pisahkan dengan koma)', 'text']) +
       '<div id="grid-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-gadd">+ Tambah warna</button></div>' +
@@ -1597,13 +1604,6 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += '<div class="card" id="c-pay"><h2>Pembayaran</h2><p class="sub">Invoice dan PO tercatat otomatis saat PDF-nya dibagikan, disimpan atau dicetak. Preview tidak dicatat. Tandai lunas kalau uang sudah masuk atau sudah kamu transfer, atau Hapus kalau tidak jadi.</p><div id="pay-rows"></div></div>';
     h += '<div class="card" id="c-dlv"><h2>Pengiriman dan surat jalan</h2><p class="sub">Satu pengiriman = satu surat jalan. Nomor surat jalan otomatis.</p>' +
       '<p class="note" id="dlv-sum"></p><div id="dlv-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-dadd">+ Pengiriman baru</button></div></div>';
-    h += '<div class="card" id="c-att"><h2>Lampiran: tech pack dan desain</h2>' +
-      '<p class="sub">Foto atau PDF dari brand. Foto dan PDF dari brand digabung sebagai halaman tambahan di akhir PDF saat Bagikan PDF.</p>' +
-      '<div id="att-rows"></div>' +
-      '<input type="file" id="f-attfile" accept="image/*,application/pdf" multiple hidden>' +
-      '<div class="actions" style="margin-top:6px"><button type="button" id="b-att">+ Tambah lampiran</button></div>' +
-      fieldHTML(['attQuote', 'Lampirkan ke Quotation', 'check']) + fieldHTML(['attPo', 'Lampirkan ke PO subcon', 'check']) +
-      '<div class="hint">Lampiran hanya disimpan di HP ini. Lampiran tersimpan per order.</div></div>';
     h += card('Target laba', null, [
       ['mode', 'Target laba dihitung dari', 'mode'],
       ['target', 'Target laba bersih (Rp per pcs)'],
