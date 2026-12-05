@@ -184,6 +184,8 @@ thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; co
 tr.strong td { font-weight: 700; }
 tr.hl td { background: var(--accent-soft); font-weight: 700; }
 tr.sep td { border-top: 2px solid var(--line); }
+.updbar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9999; display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #1f2937; color: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: 14px; max-width: 560px; margin: 0 auto; }
+.updbar button { flex: none; }
 .note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
 #pdf-note { min-height: 1.4em; }
 textarea.txt { width: 100%; min-height: 64px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input-bg); color: var(--input-ink); font: inherit; font-weight: 500; text-align: left; resize: vertical; }
@@ -333,6 +335,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       </button>
     </div>
     <div class="card" style="margin-top:22px"><h2>Ringkasan pembayaran</h2><div id="pay-sum"></div></div>
+    <div class="card" style="margin-top:16px"><h2>Laporan laba</h2><p class="sub">Dihitung dari invoice, PO, dan gaji yang tercatat di aplikasi ini.</p><div class="field full"><label for="f-lbm">Bulan</label><select id="f-lbm"></select></div><div id="laba-sum"></div></div>
     <h2 style="margin-top:28px">Order tersimpan</h2>
     <p class="note">Ketuk FOB atau CMT di atas untuk order baru. Ketuk order di bawah untuk melanjutkan.</p>
     <div id="order-list"></div>
@@ -648,7 +651,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       for (var k in DEF) if (GLOBAL.indexOf(k) < 0) state[k] = d[k] !== undefined ? d[k] : JSON.parse(JSON.stringify(DEF[k]));
       state.orderId = o.id;
     }
-    save(); renderOrders();
+    save(); renderOrders(); renderPaySummary(); renderLaba();
   }
   /* ---------- Pembayaran ---------- */
   function upsert(list, rec) {
@@ -693,6 +696,71 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     box.innerHTML = '<h3 class="ph">Tagihan ke brand (piutang)</h3>' + pi + '<div class="total"><span>Belum dibayar brand</span><span>' + rp(sumP) + '</span></div>' +
       '<h3 class="ph">Tagihan vendor dan supplier (utang)</h3>' + ut + '<div class="total"><span>Belum kamu bayar</span><span>' + rp(sumU) + '</span></div>';
     refreshKwSel();
+  }
+  /* ---------- Laporan laba ---------- */
+  // Rekap satu bulan (ym = 'YYYY-MM'): invoice dan PO dihitung menurut tanggal terbit, gaji menurut tanggal mulai minggu.
+  // rencana(o) memberi { omzet, modal, laba } dari kalkulator; gajiMinggu(k) memberi total gaji satu minggu.
+  function labaRekap(list, weeks, ym, rencana, gajiMinggu) {
+    var r = { masuk: 0, diterima: 0, keluar: 0, gaji: 0, minggu: 0, orders: [] };
+    function bln(t) { return String(t || '').slice(0, 7) === ym; }
+    list.forEach(function (o) {
+      var d = o.d || {}, inv = 0, po = 0, aktif = false;
+      (d.piutang || []).forEach(function (x) { var a = x.amount || 0; inv += a; if (bln(x.tgl)) { aktif = true; r.masuk += a; if (x.paid) r.diterima += a; } });
+      (d.utang || []).forEach(function (x) { var a = x.amount || 0; po += a; if (bln(x.tgl)) { aktif = true; r.keluar += a; } });
+      if (aktif) r.orders.push({ id: o.id, brand: d.brand || '', nama: d.nama || '', inv: inv, po: po, ren: rencana(o) });
+    });
+    (weeks || []).forEach(function (k) { if (bln(k.start)) { r.gaji += gajiMinggu(k); r.minggu++; } });
+    r.laba = r.masuk - r.keluar - r.gaji;
+    return r;
+  }
+  // Rencana dari kalkulator untuk satu order, ditambah produk lain yang ditautkan ke dokumennya.
+  function labaRencana(o) {
+    var t = { omzet: 0, modal: 0, laba: 0 }, seen = {};
+    function satu(id) {
+      if (seen[id]) return; seen[id] = 1;
+      withOrder(id, function () {
+        var c = calc(state, scheme), g = gridTotal(state.grid), q = g > 0 ? g : (state.qty || 0);
+        if (isFinite(c.harga) && isFinite(c.hpp)) { t.omzet += c.harga * q; t.modal += c.hpp * q; t.laba += (c.harga - c.hpp) * q; }
+      });
+    }
+    satu(o.id);
+    (o.d.links || []).forEach(function (l) { satu(typeof l === 'string' ? l : (l && l.id)); });
+    return t;
+  }
+  function labaBulanList() {
+    var m = {}, now = new Date().toISOString().slice(0, 7); m[now] = 1;
+    orders.list.forEach(function (o) {
+      (o.d.piutang || []).concat(o.d.utang || []).forEach(function (x) { if (x.tgl) m[String(x.tgl).slice(0, 7)] = 1; });
+    });
+    (G().weeks || []).forEach(function (k) { if (k.start) m[String(k.start).slice(0, 7)] = 1; });
+    return Object.keys(m).sort().reverse();
+  }
+  var labaBulan = '';
+  function renderLaba() {
+    var box = document.getElementById('laba-sum'), sel = document.getElementById('f-lbm');
+    if (!box || !sel) return;
+    var ms = labaBulanList();
+    if (ms.indexOf(labaBulan) < 0) labaBulan = ms[0];
+    sel.innerHTML = ms.map(function (m) {
+      return '<option value="' + m + '"' + (m === labaBulan ? ' selected' : '') + '>' + new Date(m + '-01T00:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) + '</option>';
+    }).join('');
+    var r = labaRekap(orders.list, G().weeks, labaBulan, labaRencana, weekTotal);
+    function baris(a, b, cls) { return '<div class="total" style="border-top:0"><span>' + a + '</span><span' + (cls ? ' class="' + cls + '"' : '') + '>' + b + '</span></div>'; }
+    var h = baris('Invoice ke brand', rp(r.masuk)) +
+      (r.masuk ? '<p class="note" style="margin-top:0">Sudah dibayar ' + rp(r.diterima) + ', belum ' + rp(r.masuk - r.diterima) + '.</p>' : '') +
+      baris('PO ke vendor dan supplier', rp(-r.keluar)) +
+      baris('Gaji pegawai (' + r.minggu + ' minggu)', rp(-r.gaji)) +
+      '<div class="total"><span>Laba kotor</span><span class="' + (r.laba < 0 ? 'bad' : 'ok') + '">' + rp(r.laba) + '</span></div>' +
+      '<p class="note">Belum termasuk biaya di luar aplikasi, misalnya listrik, sewa, dan ongkos kirim. Invoice dihitung di bulan terbitnya, walaupun belum dibayar.</p>';
+    if (r.orders.length) {
+      h += '<h3 class="ph">Per order</h3>' + r.orders.map(function (x) {
+        var nyata = x.inv - x.po, ren = x.ren;
+        return '<div class="prow"><div><b>' + esc(x.brand || 'Tanpa brand') + '</b> · ' + esc(x.nama || '-') +
+          '<br><small>Rencana: penjualan ' + rp(ren.omzet) + ', laba ' + rp(ren.laba) + (ren.omzet > 0 ? ' (' + pct(ren.laba / ren.omzet) + ')' : '') + '</small>' +
+          '<br><small>Sejauh ini: invoice ' + rp(x.inv) + ' dikurangi PO ' + rp(x.po) + ' = <b class="' + (nyata < 0 ? 'bad' : '') + '">' + rp(nyata) + '</b></small></div></div>';
+      }).join('') + '<p class="note">"Sejauh ini" memakai semua invoice dan PO order itu. Gaji pegawai sendiri tidak dibagi per order, jadi untuk order yang dijahit sendiri angka ini belum dikurangi upah.</p>';
+    } else h += '<p class="note">Belum ada invoice atau PO di bulan ini.</p>';
+    box.innerHTML = h;
   }
   function renderPaySummary() {
     var box = document.getElementById('pay-sum');
@@ -3174,7 +3242,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     scheme = null; curView = 'home';
     var vp = document.getElementById('v-pl'); if (vp) vp.hidden = true;
     var vg = document.getElementById('v-gj'); if (vg) vg.hidden = true;
-    renderOrders(); renderPaySummary();
+    renderOrders(); renderPaySummary(); renderLaba();
     document.getElementById('v-calc').hidden = true;
     document.getElementById('v-home').hidden = false;
     window.scrollTo(0, 0);
@@ -3444,10 +3512,39 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   syncSetupFromHash();
   document.getElementById('ws-badge').textContent = WSLIST[WS];
   try { if (!sessionStorage.getItem('ws-ok')) showWs(); } catch (e) {}
-  loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary(); renderSync();
+  loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary(); renderLaba(); renderSync();
+  document.addEventListener('change', function (e) { if (e.target && e.target.id === 'f-lbm') { labaBulan = e.target.value; renderLaba(); } });
   loadKatalogFile();
   pullNow();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pullNow(); else pushNow(); });
+})();
+</script>
+<script>
+/* ---------- Offline dan pemberitahuan versi baru ---------- */
+(function () {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+  // Cek apakah index.html di server sudah berubah sejak halaman ini dibuka (memakai ETag dari GitHub Pages).
+  var awal = null, shown = false;
+  function tanda() {
+    return fetch('index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      return r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '') : null;
+    }).catch(function () { return null; });
+  }
+  function tampil() {
+    if (shown) return; shown = true;
+    var b = document.createElement('div'); b.className = 'updbar'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>Ada versi baru aplikasi.</span><button type="button" class="primary">Muat ulang</button>';
+    b.querySelector('button').addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(b);
+  }
+  function cek() {
+    if (shown || document.visibilityState !== 'visible') return;
+    tanda().then(function (t) { if (!t) return; if (awal === null) awal = t; else if (t !== awal) tampil(); });
+  }
+  cek();
+  document.addEventListener('visibilitychange', cek);
+  setInterval(cek, 15 * 60 * 1000);
 })();
 </script>
 </body>
