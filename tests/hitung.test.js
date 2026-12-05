@@ -21,8 +21,8 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlHari', 'tlJadwal', 'tlMaju', 'tlSelisih', 'tlStatus', 'tlDecode'];
-var ctx = { atob: atob };
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode'];
+var ctx = { atob: atob, DAY: 864e5 };
 vm.createContext(ctx);
 vm.runInContext(NAMA.map(ambil).join('\n') + '\nthis.F = {' + NAMA.map(function (x) { return x + ':' + x; }).join(',') + '};', ctx);
 var F = ctx.F;
@@ -168,35 +168,49 @@ tes('rekap bulanan: invoice, PO, dan gaji menurut tanggal', function () {
 });
 
 console.log('\nTimeline produksi');
-var TAHAP = [{ n: 'Kain', h: 2 }, { n: 'Jahit', auto: 1 }, { n: 'Kirim', h: 1 }];
-tes('hitung mundur dari tanggal kirim, Minggu libur', function () {
-  var j = F.tlJadwal(TAHAP, '2026-12-31', { sabtu: true, qty: 600, kap: 300 });
-  assert.strictEqual(j.map(function (x) { return x.mulai + '/' + x.selesai; }).join(' '), '2026-12-26/2026-12-28 2026-12-29/2026-12-30 2026-12-31/2026-12-31');
-  var j2 = F.tlJadwal(TAHAP, '2026-12-31', { sabtu: false, qty: 600, kap: 300 });
-  assert.strictEqual(j2[0].mulai, '2026-12-25', 'Sabtu libur: mundur ke Jumat');
-  var j3 = F.tlJadwal(TAHAP, '2027-01-03', { sabtu: true, qty: 600, kap: 300 });
-  assert.strictEqual(j3[2].selesai, '2027-01-02', 'kirim hari Minggu dimajukan ke Sabtu');
+// Tahapan dan angka dari timeline NPLUS PO.26L-007 yang dibuat Ibu.
+var TAHAP = [
+  { id: 'a', n: 'Persiapan sablon', t: 'hari', h: 2 },
+  { id: 'b', n: 'Sablon dan pickup harian', t: 'kap', k: 300, harian: 1 },
+  { id: 'c', n: 'Jahit dan finishing', t: 'ikut', h: 5 },
+  { id: 'd', n: 'Labeling, sorting, packing', t: 'hari', h: 3 }
+];
+function ringkas(j) { return j.tahap.map(function (r) { return r.mulai.slice(5) + '/' + r.selesai.slice(5); }).join(' '); }
+tes('jadwal maju sama dengan timeline NPLUS (2 batch)', function () {
+  var r = F.tlRencana(TAHAP, [{ q: 3000 }, { q: 2580, h: { c: 7 } }], '2026-12-05', { sabtu: true, kap: 320 });
+  assert.strictEqual(ringkas(r[0]), '12-05/12-07 12-08/12-18 12-09/12-24 12-25/12-28');
+  assert.strictEqual(r[0].selesai, '2026-12-28');
+  assert.strictEqual(r[1].mulai, '2026-12-28', 'batch 2 mulai di hari terakhir batch 1');
+  assert.strictEqual(ringkas(r[1]), '12-28/12-29 12-30/01-08 12-31/01-16 01-18/01-20');
+  assert.strictEqual(r[1].selesai, '2027-01-20');
+  var h = r[1].tahap[1].harian;
+  assert.strictEqual(h.length, 9);
+  assert.strictEqual(h[8].q, 180, 'hari terakhir sisa 180 pcs');
 });
-tes('jahit otomatis dari kapasitas, dibulatkan ke atas', function () {
-  assert.strictEqual(F.tlHari({ auto: 1 }, 5580, 300), 19);
-  assert.strictEqual(F.tlHari({ auto: 1 }, 0, 300), 1);
-  assert.strictEqual(F.tlHari({ h: 3 }, 5580, 300), 3);
+tes('Sabtu libur dan Minggu dilewati', function () {
+  var r = F.tlBatchJadwal([{ id: 'a', t: 'hari', h: 2 }], { q: 10 }, '2026-12-05', { sabtu: false });
+  assert.strictEqual(r.tahap[0].mulai + '/' + r.tahap[0].selesai, '2026-12-07/2026-12-08');
 });
-tes('hitung maju dan selisih hari kerja', function () {
-  assert.strictEqual(F.tlMaju(TAHAP, '2026-12-26', { sabtu: true, qty: 600, kap: 300 }), '2026-12-31');
+tes('kapasitas dari jumlah penjahit kalau tahap tidak punya kapasitas sendiri', function () {
+  assert.strictEqual(F.tlHari({ t: 'kap', k: 0 }, 5580, 320), 18);
+  assert.strictEqual(F.tlHari({ t: 'kap', k: 300 }, 2580, 320), 9);
+  assert.strictEqual(F.tlHari({ t: 'hari', h: 3 }, 5580, 320), 3);
+});
+tes('target harian dibagi Oversize dulu baru Regular', function () {
+  var per = F.tlBagi([{ n: 'Oversize', q: 4890 }, { n: 'Regular', q: 690 }], [3000, 2580]);
+  assert.strictEqual(per[0].Oversize + '/' + per[0].Regular, '3000/0');
+  assert.strictEqual(per[1].Oversize + '/' + per[1].Regular, '1890/690');
+  var hari = F.tlBagi([{ n: 'Oversize', q: 1890 }, { n: 'Regular', q: 690 }], [300, 300, 300, 300, 300, 300, 300, 300, 180]);
+  assert.strictEqual(hari[6].Oversize + '/' + hari[6].Regular, '90/210', 'sama dengan 6 Januari di file Ibu');
+});
+tes('status tahap dan selisih hari kerja', function () {
+  var r = { mulai: '2026-12-08', selesai: '2026-12-18' };
+  assert.strictEqual(F.tlSt('2026-12-18', r, '2026-12-20'), 'selesai');
+  assert.strictEqual(F.tlSt(undefined, r, '2026-12-20'), 'telat');
+  assert.strictEqual(F.tlSt(undefined, r, '2026-12-10'), 'jalan');
+  assert.strictEqual(F.tlSt(undefined, r, '2026-12-01'), '');
   assert.strictEqual(F.tlSelisih('2026-12-25', '2026-12-28', true), 2);
   assert.strictEqual(F.tlSelisih('2026-12-25', '2026-12-28', false), 1);
-  assert.strictEqual(F.tlSelisih('2026-12-28', '2026-12-25', true), 0);
-});
-tes('status tahap: selesai, telat, berjalan', function () {
-  var t = [{ n: 'A', h: 2, done: true }, { n: 'B', h: 2 }, { n: 'C', h: 2 }];
-  var j = F.tlJadwal(t, '2026-12-31', { sabtu: true });
-  var s = F.tlStatus(t, j, '2026-12-29', true);
-  assert.strictEqual(s.st.join(','), 'selesai,jalan,');
-  assert.strictEqual(s.sum.next, 1);
-  var s2 = F.tlStatus([{ h: 2 }, { h: 2 }, { h: 2 }], j, '2026-12-29', true);
-  assert.strictEqual(s2.st.join(','), 'telat,jalan,');
-  assert.strictEqual(s2.sum.telat, 3, 'tahap A harusnya mulai 24 Des');
 });
 tes('kode PO dari Claude terbaca', function () {
   var data = { brand: 'NPLUS', po: 'PO.26L-007', sizes: ['M', 'L'], grid: [{ w: 'Oversize Black', q: { M: 528, L: 1125 } }] };
