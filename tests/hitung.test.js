@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -325,6 +325,24 @@ tes('Surat penawaran ditahan kalau sablon Rp0 atau marker belum selesai', functi
   assert.strictEqual(F.cekPenawaran([], TEK, 15, false, 30000, 0), '', 'Owner tanpa batas');
   assert.strictEqual(F.hargaMin(36000, 10, 500), 40000);
   assert.strictEqual(F.hargaMin(0, 10, 500), 0);
+});
+
+console.log('Sinkron database');
+tes('gabung order dari database: yang terbaru menang, hapus, order baru', function () {
+  var list = [{ id: 'a', upd: 10, d: { nama: 'lama' } }, { id: 'b', upd: 50, d: { nama: 'hp' } }, { id: 'c', upd: 5, d: {} }], pushed = {};
+  var r = F.sbMergeOrders(list, [
+    { id: 'a', upd: 20, d: { nama: 'baru' }, by: 'x@y.z', srv: 100 },
+    { id: 'b', upd: 40, d: { nama: 'server' }, by: 'x@y.z', srv: 101 },
+    { id: 'c', del: true, srv: 102 },
+    { id: 'd', upd: 30, d: { nama: 'lain' }, by: 'm@y.z', srv: 103 }
+  ], pushed);
+  assert.strictEqual(list.filter(function (o) { return o.id === 'a'; })[0].d.nama, 'baru');
+  assert.strictEqual(list.filter(function (o) { return o.id === 'b'; })[0].d.nama, 'hp', 'perubahan di HP yang lebih baru tidak ditimpa');
+  assert.ok(!list.some(function (o) { return o.id === 'c'; }));
+  assert.ok(list.some(function (o) { return o.id === 'd'; }));
+  assert.strictEqual(r.maxSrv, 103);
+  assert.strictEqual(pushed.b, 40);
+  assert.ok(r.ids.indexOf('a') >= 0 && r.ids.indexOf('b') < 0);
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
