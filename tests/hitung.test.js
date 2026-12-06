@@ -311,6 +311,30 @@ tes('PO dari chat: "Black M 50 L 100"', function () {
   assert.strictEqual(r.sizes.join(','), 'S,M,L,XL,2XL');
   assert.strictEqual(F.poParseText('halo kak, apa kabar').grid.length, 0);
 });
+tes('PO lebar: warna dari kolom Warna Bahan, bukan Warna Kancing; kolom Qty dan Rounddown tidak ikut', function () {
+  var P = [
+    t('SKU', 50, 78, 20), t('Jenis kain', 250, 78, 26), t('Sleeve', 330, 78, 17), t('Warna', 403, 75, 16), t('Bahan', 404, 81, 16),
+    t('Quantity', 511, 78, 22), t('Warna Kancing', 544, 78, 40), t('S', 603, 78, 4), t('M', 636, 78, 5), t('L', 671, 78, 3),
+    t('Qty After', 762, 75, 23), t('Rounddown', 759, 81, 32),
+    // baris 1: kancing coklat, kain dua baris
+    t('Waffle', 250, 128, 30), t('X-01', 52, 134, 20), t('Long Sleeve', 324, 134, 30), t('White', 405, 134, 14), t('75', 519, 134, 6),
+    t('Coklat Muda', 549, 134, 31), t('10', 601, 134, 6), t('20', 635, 134, 6), t('45', 669, 134, 6), t('75', 771, 134, 6), t('(Poly 260)', 252, 140, 27),
+    // baris 2: warna bahan kosong, kancing kosong, Rounddown beda dari Quantity
+    t('Cotton', 257, 211, 16), t('X-02', 52, 214, 20), t('Short Sleeve', 324, 217, 31), t('60', 519, 217, 6),
+    t('6', 603, 217, 3), t('13', 635, 217, 6), t('25', 669, 217, 6), t('63', 771, 217, 6),
+    // halaman berikut tanpa judul kolom
+    t('Cvc', 260, 900, 12), t('X-03', 52, 900, 20), t('Short Sleeve', 324, 900, 31), t('Navy', 405, 900, 14), t('30', 519, 900, 6), t('Coklat Tua', 551, 900, 27),
+    t('5', 603, 900, 3), t('10', 635, 900, 6), t('15', 669, 900, 6), t('30', 771, 900, 6)
+  ];
+  var r = F.poParse(P);
+  assert.strictEqual(r.sizes.join(','), 'S,M,L');
+  assert.strictEqual(r.grid.length, 3, 'baris tanpa warna kancing tetap ikut');
+  assert.strictEqual(r.grid[0].w, 'White Long Sleeve Waffle');
+  assert.ok(!/coklat/i.test(r.grid.map(function (g) { return g.w; }).join(',')), 'warna kancing tidak jadi warna');
+  assert.strictEqual(r.grid[1].w, 'Short Sleeve Cotton');
+  assert.strictEqual(r.grid[2].w, 'Navy Short Sleeve Cvc');
+  assert.strictEqual(JSON.stringify(r.grid[1].q), '{"S":6,"M":13,"L":25}', 'Rounddown tidak masuk ukuran');
+});
 tes('PDF tanpa tabel ukuran tidak mengisi apa-apa', function () {
   assert.strictEqual(F.poParse([t('Surat', 10, 10), t('biasa', 50, 10)]).grid.length, 0);
   assert.strictEqual(F.poNum('3.375'), 3375);

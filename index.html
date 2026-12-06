@@ -2615,47 +2615,90 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return r;
   }
   // Baca PO dari teks PDF. Hasilnya bentuk yang sama dengan kode impor: { brand, po, tglPo, sizes, grid }.
+  // Tabel dibaca per kolom memakai judul kolom (judul boleh dua baris). Warna diambil dari kolom warna bahan,
+  // bukan warna kancing/benang/label. Kolom jumlah lain (Quantity, Total, Rounddown) tidak ikut.
   function poParse(items) {
     var lines = poLines(items), all = lines.map(function (l) { return l.text; }).join('\n'), r = poMeta(all), m;
-    var hi = -1, cols = [];
-    for (var i = 0; i < lines.length && hi < 0; i++) {
-      var sz = lines[i].items.filter(function (x) { return UKURAN.test(String(x.s).trim()); });
-      if (sz.length >= 2) { hi = i; cols = sz.map(function (x) { return { n: String(x.s).trim().toUpperCase(), r: x.x + (x.w || 0), c: x.x + (x.w || 0) / 2 }; }); }
-    }
-    if (hi < 0) return r;
-    var head = lines[hi].items, tot = head.filter(function (x) { return /^total$/i.test(String(x.s).trim()); })[0];
-    var hw = head.filter(function (x) { return !UKURAN.test(String(x.s).trim()) && !/^total$/i.test(String(x.s).trim()) && x.x < cols[0].c; });
-    var colorX = hw.length ? hw[hw.length - 1].x - 20 : -Infinity, firstCol = Math.min.apply(null, cols.map(function (c) { return c.r; })) - 60;
-    var rows = [], labels = [], groups = [[]];
-    for (i = hi + 1; i < lines.length; i++) {
-      var L = lines[i];
-      if (/grand\s*total/i.test(L.text) || L.items.filter(function (x) { return UKURAN.test(String(x.s).trim()); }).length >= 2) break;
-      if (/sub\s*total/i.test(L.text)) { groups.push([]); continue; }
-      var nums = L.items.filter(function (x) { return !isNaN(poNum(x.s)) && x.x + (x.w || 0) > firstCol; });
-      var words = L.items.filter(function (x) { return isNaN(poNum(x.s)); });
-      if (!nums.length) { if (words.length && words[0].x < colorX) labels.push({ y: L.y, t: L.text }); continue; }
-      var lab = words.filter(function (x) { return x.x < colorX; }), col = words.filter(function (x) { return lab.indexOf(x) < 0 && x.x + (x.w || 0) < firstCol + 40; });
-      if (lab.length) labels.push({ y: L.y, t: lab.map(function (x) { return String(x.s).trim(); }).join(' ') });
-      var q = {}, sum = 0;
-      nums.forEach(function (x) {
-        var re = x.x + (x.w || 0);
-        if (tot && Math.abs(re - (tot.x + (tot.w || 0))) < Math.abs(re - cols[cols.length - 1].r)) return;
-        var best = cols.reduce(function (b, c) { return Math.abs(c.r - re) < Math.abs(b.r - re) ? c : b; }, cols[0]);
-        q[best.n] = (q[best.n] || 0) + poNum(x.s); sum += poNum(x.s);
-      });
-      if (!col.length || !sum) continue;
-      var row = { y: L.y, w: col.map(function (x) { return String(x.s).trim(); }).join(' '), q: q };
-      rows.push(row); groups[groups.length - 1].push(row);
-    }
-    groups.forEach(function (g) {
-      if (!g.length) return;
-      var y0 = g[0].y - 12, y1 = g[g.length - 1].y + 12, lb = labels.filter(function (l) { return l.y >= y0 && l.y <= y1; })[0];
-      g.forEach(function (row) { row.fit = lb ? lb.t : ''; });
-    });
-    r.sizes = cols.map(function (c) { return c.n; });
-    r.grid = rows.map(function (row) { return { w: poTitle((row.fit ? row.fit + ' ' : '') + row.w), q: row.q }; });
+    var isSz = function (x) { return UKURAN.test(String(x.s).trim()); }, cx = function (x) { return x.x + (x.w || 0) / 2; };
+    var hi = -1;
+    for (var i = 0; i < lines.length && hi < 0; i++) if (lines[i].items.filter(isSz).length >= 2) hi = i;
     m = /grand\s*total\D*([\d.,]+)/i.exec(all);
     if (m) r.grand = poNum(m[1]);
+    if (hi < 0) return r;
+    var hy = lines[hi].y, szH = lines[hi].items.filter(isSz);
+    // Judul kolom: semua teks di pita judul (±9 pt), yang bertumpuk digabung jadi satu kolom.
+    var hband = items.filter(function (x) { return Math.abs(x.y - hy) <= 9 && String(x.s).trim() && szH.indexOf(x) < 0; }).sort(function (a, b) { return a.x - b.x; });
+    var cols = [];
+    hband.forEach(function (x) {
+      var c = cols.filter(function (k) { return x.x < k.x1 - 1 && x.x + (x.w || 0) > k.x0 + 1; })[0];
+      if (c) { c.parts.push(x); c.x0 = Math.min(c.x0, x.x); c.x1 = Math.max(c.x1, x.x + (x.w || 0)); }
+      else cols.push({ x0: x.x, x1: x.x + (x.w || 0), parts: [x] });
+    });
+    cols.forEach(function (c) { c.n = c.parts.sort(function (a, b) { return a.y - b.y || a.x - b.x; }).map(function (x) { return String(x.s).trim(); }).join(' '); c.c = (c.x0 + c.x1) / 2; });
+    szH.forEach(function (x) { cols.push({ n: String(x.s).trim().toUpperCase(), c: cx(x), sz: 1 }); });
+    cols.sort(function (a, b) { return a.c - b.c; });
+    cols.forEach(function (c, k) { c.lo = k ? (cols[k - 1].c + c.c) / 2 : -Infinity; c.hi = k < cols.length - 1 ? (c.c + cols[k + 1].c) / 2 : Infinity; });
+    var colOf = function (x) { var p = cx(x); for (var k = 0; k < cols.length; k++) if (p >= cols[k].lo && p < cols[k].hi) return cols[k]; return null; };
+    // Baris data: baris yang punya angka di kolom ukuran.
+    var hyEnd = Math.max.apply(null, hband.concat(szH).map(function (x) { return x.y; })), stop = Infinity, sub = [], dl = [];
+    for (i = hi + 1; i < lines.length; i++) {
+      var L = lines[i];
+      if (/grand\s*total/i.test(L.text)) { stop = L.y - 3; break; }
+      if (L.items.filter(isSz).length >= 2) continue;
+      if (/sub\s*total/i.test(L.text)) { sub.push(L.y); continue; }
+      var q = {}, sum = 0;
+      L.items.forEach(function (x) { var c = colOf(x), v = poNum(x.s); if (c && c.sz && !isNaN(v)) { q[c.n] = (q[c.n] || 0) + v; sum += v; } });
+      if (sum) dl.push({ y: L.y, q: q, cell: {} });
+    }
+    if (!dl.length) { r.sizes = cols.filter(function (c) { return c.sz; }).map(function (c) { return c.n; }); return r; }
+    var tcols = cols.filter(function (c) { return !c.sz; });
+    dl.forEach(function (d, k) {
+      var a = k ? Math.max((dl[k - 1].y + d.y) / 2, d.y - 30) : Math.max(hyEnd + 3, d.y - 30);
+      var b = k < dl.length - 1 ? Math.min((d.y + dl[k + 1].y) / 2, d.y + 30) : Math.min(d.y + 30, stop);
+      sub.forEach(function (sy) { if (sy > d.y && sy < b) b = sy; if (sy < d.y && sy > a) a = sy; });
+      var got = {};
+      items.forEach(function (x) {
+        if (x.y < a || x.y >= b || !String(x.s).trim()) return;
+        var c = colOf(x); if (!c || c.sz) return;
+        (got[c.n] = got[c.n] || []).push(x);
+      });
+      Object.keys(got).forEach(function (n) { d.cell[n] = got[n].sort(function (p, q) { return p.y - q.y || p.x - q.x; }).map(function (x) { return String(x.s).trim(); }).join(' ').replace(/\s+/g, ' ').trim(); });
+    });
+    // Sel gabungan per kelompok subtotal: kalau satu kolom hanya punya satu isi di kelompok itu, isi baris yang kosong.
+    if (sub.length) {
+      var grp = [[]], si = 0, ss = sub.slice().sort(function (a, b) { return a - b; });
+      dl.forEach(function (d) { while (si < ss.length && d.y > ss[si]) { si++; grp.push([]); } grp[grp.length - 1].push(d); });
+      grp.forEach(function (g) { tcols.forEach(function (c) {
+        var v = {}; g.forEach(function (d) { if (d.cell[c.n]) v[d.cell[c.n]] = 1; });
+        var ks = Object.keys(v); if (ks.length === 1) g.forEach(function (d) { if (!d.cell[c.n]) d.cell[c.n] = ks[0]; });
+      }); });
+    }
+    var bukan = /kancing|button|benang|thread|label|zip|resleting|sablon|print|bordir|emb|tali|aksesoris|trim/i;
+    var warna = tcols.filter(function (c) { return /warna|colou?r/i.test(c.n) && !bukan.test(c.n); });
+    var wc = warna.filter(function (c) { return /bahan|kain|fabric|body|produk|baju/i.test(c.n); })[0] || warna[0];
+    var kode = tcols.filter(function (c) { return c !== wc && /kode|code|no\b/i.test(c.n) && /bahan|kain|fabric|warna|colou?r/i.test(c.n); })[0];
+    var skip = /sku|mockup|foto|photo|gambar|image|qty|quantity|jumlah|total|harga|price|rounddown|size|ukuran|catatan|note|keterangan|remark/i;
+    var wajib = 3, cand = [/sleeve|lengan/i, /fit|potongan|cutting/i, /jenis|kain|fabric|material|bahan/i, /tipe|type|model|style|artikel|article|item|produk|product|kategori|category|nama/i, /pattern|motif|texture|corak/i].map(function (re) {
+      return tcols.filter(function (c) { return c !== wc && c !== kode && re.test(c.n) && !skip.test(c.n) && !bukan.test(c.n); });
+    }).reduce(function (a, b) { return a.concat(b.filter(function (c) { return a.indexOf(c) < 0; })); }, []);
+    var base = dl.map(function (d) {
+      var w = wc ? d.cell[wc.n] || '' : '';
+      if (!w && kode && d.cell[kode.n]) w = 'Kode bahan ' + d.cell[kode.n];
+      return w ? [w] : [];
+    });
+    var nUniq = function (arr) { var o = {}; arr.forEach(function (p) { o[p.join(' ').toLowerCase()] = 1; }); return Object.keys(o).length; };
+    var pakai = [];
+    // Lengan, fit, dan jenis kain selalu ikut kalau isinya berbeda antar baris; kolom lain hanya kalau membedakan baris.
+    var pendek = function (v) { return String(v || '').replace(/\([^)]*\)?/g, ' ').replace(/(\w)- (\w)/g, '$1-$2').replace(/\s+/g, ' ').trim(); };
+    cand.forEach(function (c, ci) {
+      var coba = base.map(function (p, k) { var v = pendek(dl[k].cell[c.n]); return v && p.join(' ').toLowerCase().indexOf(v.toLowerCase()) < 0 ? p.concat([v]) : p; });
+      var beda = {}; dl.forEach(function (d) { beda[pendek(d.cell[c.n]).toLowerCase()] = 1; });
+      if ((ci < wajib && Object.keys(beda).length > 1) || nUniq(coba) > nUniq(base)) { base = coba; pakai.push(c); }
+    });
+    var prodC = tcols.filter(function (c) { return /tipe barang|produk|product|artikel|article|item|style|nama/i.test(c.n) && !skip.test(c.n); })[0];
+    if (prodC && !r.prod) { var pv = {}; dl.forEach(function (d) { if (d.cell[prodC.n]) pv[d.cell[prodC.n]] = 1; }); if (Object.keys(pv).length === 1) r.prod = Object.keys(pv)[0]; }
+    r.sizes = cols.filter(function (c) { return c.sz; }).map(function (c) { return c.n; });
+    r.grid = dl.map(function (d, k) { var w = base[k].join(' ') || ('Baris ' + (k + 1)); return { w: w === w.toUpperCase() ? poTitle(w) : w, q: d.q }; });
     return r;
   }
   var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
