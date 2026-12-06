@@ -551,10 +551,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   var DEF = {
     nama: 'Plain T-shirt, combed 24s', brand: '', qLang: '',
     usaha: 'Pandera Garmenindo', alamat: 'Jl. Katapang Andir, Kec. Baleendah, Andir, Kec. Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40258', telp: '0813-1122-5222', nomor: '', up: '', spek: '', berlaku: 0,
-    termasuk: '', belum: '', bayar: '', kirim: '', ketentuan: '', termsMig: false,
+    termasuk: '', belum: '', bayar: '', kirim: '', ketentuan: '', termsMig: false, termsMig2: false,
     tBerlaku: 14, tTermasuk: '', tBelum: 'Labels and hangtags (supplied by buyer), shipping cost.',
-    tBayar: 'Payment per delivery, bank transfer no later than Saturday.',
-    tKirim: 'Delivery every Friday. Production lead time to be agreed after the PO is received and materials are ready.',
+    tBayar: '50% down payment with the PO. The balance is paid before the goods are shipped, by bank transfer.',
+    tKirim: 'Production time 14-21 working days after the down payment is received and the sample is approved. Delivery every Friday.',
     tKetentuan: 'Quantity tolerance +/- 3%. If an order is cancelled after the fabric has been purchased, the fabric cost is borne by the buyer. Changes in color, size, or quantity must be agreed in writing before production.',
     ttd: '', ttdImg: '',
     invNo: '', invPoRef: '', invQty: 0, invTempo: 14, invPajak: 0, invDP: 0,
@@ -637,7 +637,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['embTek', 'embWarnaPct', 'minMargin', 'minMarginCmt', 'tpls', 'tiers', 'bigSz', 'mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['termsMig2', 'embTek', 'embWarnaPct', 'minMargin', 'minMarginCmt', 'tpls', 'tiers', 'bigSz', 'mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -651,6 +651,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         if (d.spek === 'Combed 24s, sizes S-XXL' || d.spek === 'Combed 24s, ukuran S-XXL') d.spek = '';
       });
       state.termsMig = true;
+    }
+    if (!state.termsMig2) {
+      if (state.tBayar === 'Payment per delivery, bank transfer no later than Saturday.') state.tBayar = DEF.tBayar;
+      if (state.tKirim === 'Delivery every Friday. Production lead time to be agreed after the PO is received and materials are ready.') state.tKirim = DEF.tKirim;
+      state.termsMig2 = true;
     }
     if (!state.orderId) state.orderId = 'o' + Date.now().toString(36);
     if (!orders.list.some(function (x) { return x.id === state.orderId; })) orders.list.unshift({ id: state.orderId, upd: Date.now(), d: perOrder(state) });
@@ -739,7 +744,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   // Tiap orang masuk dengan email sendiri, perannya diatur Owner di tabel members.
   // Order disinkron satu per satu (yang terbaru menang), setelan usaha hanya dikirim oleh Owner dan Admin.
   var SBC = 'pandera-sb', SBA = 'pandera-sb-auth', SBM = 'pandera-sbm' + SFX;
-  var SB_LOCAL = ['slideMode', 'pdfMode', 'seq', 'plSel', 'termsMig', 'katVer'];
+  var SB_LOCAL = ['slideMode', 'pdfMode', 'seq', 'plSel', 'termsMig', 'termsMig2', 'katVer'];
   var SB_RANK = { mkt: 0, admin: 1, owner: 2 };
   // Project Supabase Pandera (kunci publishable memang untuk aplikasi; keamanan dari login dan aturan RLS di supabase/schema.sql).
   var SB_DEF = { url: 'https://xwiorumejswgxprluimq.supabase.co', key: 'sb_publishable_APChTFsSz1nQadWnoG5Wmg_A17RJ2Bs' };
@@ -3052,7 +3057,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return lang === 'id' && state[tk] === DEF[tk] && ID_TERMS[tk] ? ID_TERMS[tk] : state[tk];
   }
   var DOCL = {"en": {"title": "QUOTATION", "no": "No.", "date": "Date", "valid": "Valid until", "to": "To", "attn": "Attn: ", "subject": "Subject", "subj": "Price quotation for ", "product": "Product", "spec": "Specification", "qty": "Quantity", "unit": "Unit price", "total": "Total", "grand": "Grand total", "tq": "Total quantity", "avg": "Average price / pcs", "sizes": "Size breakdown", "color": "Color", "inc": "Price includes", "exc": "Price excludes", "pay": "Payment terms", "dlv": "Delivery and production time", "other": "Other terms", "sinc": "Sincerely,", "appr": "Approved by,", "name": "(Name and date)", "tel": "Tel/WhatsApp", "loc": "en-GB", "num": "en-US", "fab": "Fabric", "colors": "Colors", "sz": "Sizes", "emb": "Embellishment", "warna": " colors", "incFob": "Fabric, rib, cutting, making, trimming, and packaging plastic.", "incCmt": "Cutting, making, and trimming services and packaging plastic. Fabric is supplied by the buyer."}, "id": {"title": "SURAT PENAWARAN HARGA", "no": "No.", "date": "Tanggal", "valid": "Berlaku sampai", "to": "Kepada", "attn": "u.p. ", "subject": "Perihal", "subj": "Penawaran harga ", "product": "Produk", "spec": "Spesifikasi", "qty": "Jumlah", "unit": "Harga satuan", "total": "Total", "grand": "Total keseluruhan", "tq": "Jumlah total", "avg": "Harga rata-rata / pcs", "sizes": "Rincian ukuran", "color": "Warna", "inc": "Harga sudah termasuk", "exc": "Harga belum termasuk", "pay": "Syarat pembayaran", "dlv": "Pengiriman dan waktu produksi", "other": "Ketentuan lain", "sinc": "Hormat kami,", "appr": "Disetujui oleh,", "name": "(Nama dan tanggal)", "tel": "Telp/WhatsApp", "loc": "id-ID", "num": "id-ID", "fab": "Bahan", "colors": "Warna", "sz": "Ukuran", "emb": "Sablon/bordir", "warna": " warna", "incFob": "Kain, rib, potong, jahit, finishing, dan plastik kemasan.", "incCmt": "Jasa potong, jahit, dan finishing serta plastik kemasan. Kain disediakan oleh pemesan."}};
-  var ID_TERMS = {"tBelum": "Label dan hangtag (dari pemesan), ongkos kirim.", "tBayar": "Pembayaran tiap pengiriman, transfer paling lambat hari Sabtu.", "tKirim": "Pengiriman tiap hari Jumat. Waktu produksi disepakati setelah PO diterima dan bahan siap.", "tKetentuan": "Toleransi jumlah +/- 3%. Order yang dibatalkan setelah kain dibeli, biaya kain ditanggung pemesan. Perubahan warna, ukuran, atau jumlah disepakati tertulis sebelum produksi."};
+  var ID_TERMS = {"tBelum": "Label dan hangtag (dari pemesan), ongkos kirim.", "tBayar": "DP 50% saat PO. Pelunasan sebelum barang dikirim, transfer bank.", "tKirim": "Waktu produksi 14-21 hari kerja setelah DP diterima dan sampel disetujui. Pengiriman tiap hari Jumat.", "tKetentuan": "Toleransi jumlah +/- 3%. Order yang dibatalkan setelah kain dibeli, biaya kain ditanggung pemesan. Perubahan warna, ukuran, atau jumlah disepakati tertulis sebelum produksi."};
   // Bahasa surat penawaran: pilihan per order, atau ikut bahasa aplikasi.
   function docLang() { return state.qLang === 'id' || state.qLang === 'en' ? state.qLang : LANG; }
   function renderQuoteBox() {
