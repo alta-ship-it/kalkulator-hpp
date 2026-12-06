@@ -92,6 +92,13 @@ h1 { font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); line-h
   border-top: 5px solid var(--accent);
 }
 .choice.cmt { border-top-color: var(--warn); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: 10px 8px; min-height: 52px; font-weight: 700; line-height: 1.2; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; letter-spacing: .04em; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.seg button[data-sch="CMT"][aria-pressed="true"] { background: var(--warn); color: var(--surface); }
 .choice.pl { border-top-color: #0357a6; }
 .choice.ws { border-top-color: var(--accent, #0f6b63); text-align: center; }
 .choice.ws img { max-width: 70%; max-height: 90px; margin: 6px auto 10px; display: block; }
@@ -311,17 +318,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     <div class="topbar" style="justify-content:space-between"><span class="badge" id="ws-badge"></span><button type="button" id="b-ws">Ganti usaha</button></div>
     <div class="logobox"><img id="logo" alt=""></div>
     <h1>Kalkulator Harga Konveksi</h1>
-    <p class="lead">Pilih skema yang ditawarkan brand. Kamu akan mengisi biaya, lalu dapat harga jual, margin, dan modal total.</p>
+    <p class="lead">Isi biaya order, lalu dapat harga jual, margin, dan modal total.</p>
     <div class="choices">
       <button type="button" class="choice" data-scheme="FOB">
-        <div class="big">FOB</div>
-        <div class="what">Konveksi beli kain sendiri</div>
-        <div class="desc">Isi bahan, rib, biaya pengerjaan, dan biaya custom.</div>
-      </button>
-      <button type="button" class="choice cmt" data-scheme="CMT">
-        <div class="big">CMT</div>
-        <div class="what">Kain dari brand</div>
-        <div class="desc">Hanya biaya pengerjaan: cutting, making, trimming, dan biaya custom.</div>
+        <div class="big">Hitung harga</div>
+        <div class="what">Order baru, FOB atau CMT</div>
+        <div class="desc">Pilih kain dari kita (FOB) atau kain dari brand (CMT) di dalam order. Bisa diganti kapan saja.</div>
       </button>
       <button type="button" class="choice pl" id="b-openpl">
         <div class="big">Packing list</div>
@@ -337,7 +339,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     <div class="card" style="margin-top:22px"><h2>Ringkasan pembayaran</h2><div id="pay-sum"></div></div>
     <div class="card" style="margin-top:16px"><h2>Laporan laba</h2><p class="sub">Dihitung dari invoice, PO, dan gaji yang tercatat di aplikasi ini.</p><div class="field full"><label for="f-lbm">Bulan</label><select id="f-lbm"></select></div><div id="laba-sum"></div></div>
     <h2 style="margin-top:28px">Order tersimpan</h2>
-    <p class="note">Ketuk FOB atau CMT di atas untuk order baru. Ketuk order di bawah untuk melanjutkan.</p>
+    <p class="note">Ketuk Hitung harga di atas untuk order baru. Ketuk order di bawah untuk melanjutkan.</p>
     <div id="order-list"></div>
     <div class="card" style="margin-top:20px"><h2>Sinkron antar perangkat</h2>
       <p class="sub" id="sync-state"></p>
@@ -380,6 +382,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       <button type="button" id="b-smode" style="margin-left:auto"></button>
     </div>
     <h1 id="calc-title"></h1>
+    <div class="seg" id="sch-seg" role="group" aria-label="Sumber kain">
+      <button type="button" data-sch="FOB" aria-pressed="false">Kain dari kita<small>FOB</small></button>
+      <button type="button" data-sch="CMT" aria-pressed="false">Kain dari brand<small>CMT</small></button>
+    </div>
     <p class="lead" id="calc-lead"></p>
 
     <section class="tile" id="tile" aria-live="polite">
@@ -3730,8 +3736,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     document.getElementById('v-home').hidden = true;
     document.getElementById('v-calc').hidden = false;
     document.getElementById('badge').textContent = sch;
-    document.getElementById('calc-title').textContent = fob ? 'Hitung harga FOB' : 'Hitung harga CMT';
-    document.getElementById('calc-lead').textContent = fob ? 'Konveksi membeli kain. Isi bahan, rib, pengerjaan, dan biaya custom.' : 'Kain dari brand. Isi biaya pengerjaan dan biaya custom.';
+    document.getElementById('calc-title').textContent = 'Hitung harga';
+    document.getElementById('calc-lead').textContent = fob ? 'Kain dibeli konveksi. Isi bahan, rib, jasa, dan biaya lain.' : 'Kain dari brand, jadi kartu Bahan dan Rib tidak dipakai. Isi jasa dan biaya lain.';
+    [].forEach.call(document.querySelectorAll('#sch-seg [data-sch]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sch') === sch ? 'true' : 'false'); });
     document.getElementById('t-k').textContent = 'Harga jual ' + sch;
     document.getElementById('tile').className = 'tile' + (fob ? '' : ' cmt');
     slideCur = null; slideIdx = 0;
@@ -3940,6 +3947,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var wsb = t.closest('[data-ws]'); if (wsb) { pickWs(wsb.getAttribute('data-ws')); return; }
     var ch = t.closest('[data-scheme]');
     if (ch) { newOrder(ch.getAttribute('data-scheme')); return; }
+    var sg = t.closest('[data-sch]'); if (sg) { var ns = sg.getAttribute('data-sch'); if (ns !== scheme) { enter(ns); save(); } return; }
     var tsd = t.closest('[data-tsdel]'); if (tsd) { var tdi = +tsd.getAttribute('data-tsdel'); if (confirm('Hapus tahap ' + ((state.tl[tdi] || {}).n || '') + '?')) { state.tl.splice(tdi, 1); save(); renderTl(); } return; }
     var tsu = t.closest('[data-tsup]'); if (tsu) { var tui = +tsu.getAttribute('data-tsup'); var tmp = state.tl[tui]; state.tl[tui] = state.tl[tui - 1]; state.tl[tui - 1] = tmp; save(); renderTl(); return; }
     var tbdl = t.closest('[data-tbdel]'); if (tbdl) { if (confirm('Hapus batch ini?')) { state.tlBatch.splice(+tbdl.getAttribute('data-tbdel'), 1); save(); renderTl(); } return; }
