@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-05c",
+ "ver": "2026-12-06a",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -35,6 +35,13 @@
    "a": "",
    "t": "",
    "c": "Tabel harga (kode 18-8). Lebar dan gramasi tidak tertulis; gramasi diisi perkiraan dari jenis benang."
+  },
+  {
+   "id": "kat-sam",
+   "n": "SAM Textile",
+   "a": "Pusat; cabang SAM Anugrah Textile (Bandung), SAM Sekawan Textile (Bandung), SAM Abadi (Jogjakarta)",
+   "t": "Pusat 0813-1356-8736. Anugrah 0812-2095-6787, Sekawan 0851-8835-8778, Abadi 0812-9030-6180",
+   "c": "Foto pricelist 6 Des 2026. Harga di katalog = harga roll per kg. Harga ecer (>5 kg dan <5 kg) dan rib per warna ada di catatan tiap bahan."
   }
  ],
  "bahans": [
@@ -4433,6 +4440,989 @@
      "u": "kg",
      "w": "M71/M81",
      "d": ""
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-heavy-weight-16s",
+   "n": "Heavy Weight 16s",
+   "gsm": 260,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 36\"/42\". Gramasi 250-270. Ecer >5 kg / ecer <5 kg / rib: Putih 114.500/117.500/115.000; Tua 126.500/130.000/126.000; Hitam 128.500/132.000/128.000; Special 128.500/132.000/128.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 105000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 118000,
+     "u": "kg",
+     "w": "Hitam",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 118000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-combed-20s",
+   "n": "Cotton Combed 20s",
+   "gsm": 205,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 42\". Gramasi 200-210. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 114.500/117.500/115.000; Muda 120.000/123.000/120.000; Sedang 123.000/126.500/123.000; Tua 126.500/130.000/126.000; Hitam 128.500/132.000/128.000; Special 128.500/132.000/128.000; Biru Benhur 139.500/143.500/138.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 105000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 110000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 113000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 116000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 118000,
+     "u": "kg",
+     "w": "Hitam",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 118000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 128000,
+     "u": "kg",
+     "w": "Biru Benhur",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-combed-24s",
+   "n": "Cotton Combed 24s",
+   "gsm": 190,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi 185-195. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 115.500/118.500/116.000; Muda 121.000/124.500/121.000; Sedang 124.500/127.500/124.000; Tua 127.500/131.000/127.000; Special 129.500/133.500/129.000; Hitam Reaktif & JetBlack 129.500/133.500/129.000; Biru Benhur 140.500/144.500/139.000; Misty M71 145.000/149.000/143.000; Misty M71 Putih 151.500/155.500/149.000; Misty M81 160.000/164.500/157.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 106000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 111000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 114000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 117000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 119000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 119000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 129000,
+     "u": "kg",
+     "w": "Biru Benhur",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 133000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 139000,
+     "u": "kg",
+     "w": "Misty M71 Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 147000,
+     "u": "kg",
+     "w": "Misty M81",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-combed-30s",
+   "n": "Cotton Combed 30s",
+   "gsm": 145,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi 140-150. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 117.500/121.000/118.000; Muda 123.000/126.500/123.000; Sedang 126.500/130.000/126.000; Tua 129.500/133.500/129.000; Special 132.000/135.500/131.000; Hitam Reaktif & JetBlack 132.000/135.500/131.000; Biru Benhur 143.000/146.500/141.000; Misty M71 147.000/151.000/145.000; Misty M71 Putih 153.500/158.000/151.000; Misty M81 162.500/167.000/159.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 108000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 113000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 116000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 119000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 131000,
+     "u": "kg",
+     "w": "Biru Benhur",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 135000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 141000,
+     "u": "kg",
+     "w": "Misty M71 Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 149000,
+     "u": "kg",
+     "w": "Misty M81",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-ultrasoft-combed-24s",
+   "n": "Cotton Ultrasoft Combed 24s",
+   "gsm": 190,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 42\". Gramasi 185-195. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 122.000/125.500/122.000; Muda 128.500/132.000/128.000; Sedang 132.000/135.500/131.000; Tua 135.000/139.000/134.000; Special 137.500/141.000/136.000; Hitam Reaktif & JetBlack 137.500/141.000/136.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 112000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 118000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 124000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 126000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 126000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-ultrasoft-combed-30s",
+   "n": "Cotton Ultrasoft Combed 30s",
+   "gsm": 150,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 42\". Gramasi 145-155. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 126.500/130.000/126.000; Muda 132.000/135.500/131.000; Sedang 135.000/139.000/134.000; Tua 138.500/142.000/137.000; Special 140.500/144.500/139.000; Hitam Reaktif & JetBlack 140.500/144.500/139.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 116000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 124000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 127000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 129000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 129000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-bamboo-24s",
+   "n": "Cotton Bamboo 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi tidak tertulis, perkiraan dari 24s. Ecer >5 kg / ecer <5 kg / rib: Putih 117.500/121.000/118.000; Muda 123.000/126.500/123.000; Sedang 126.500/130.000/126.000; Tua 129.500/133.500/129.000; Special 132.000/135.500/131.000; Hitam Reaktif & JetBlack 132.000/135.500/131.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 108000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 113000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 116000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 119000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-bamboo-30s",
+   "n": "Cotton Bamboo 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi tidak tertulis, perkiraan dari 30s. Ecer >5 kg / ecer <5 kg / rib: Putih 120.000/123.000/120.000; Muda 125.500/129.000/125.000; Sedang 128.500/132.000/128.000; Tua 132.000/135.500/131.000; Special 134.000/138.000/133.000; Hitam Reaktif & JetBlack 134.000/138.000/133.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 110000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 115000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 118000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 121000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 123000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 123000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-tensel-30s",
+   "n": "Cotton Tensel 30s",
+   "gsm": 150,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi 145-155. Ecer >5 kg / ecer <5 kg / rib: Putih 136.500/140.000/135.000; Muda 147.000/151.000/145.000; Sedang 150.500/154.500/148.000; Tua 153.500/158.000/151.000; Special 156.000/160.000/153.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 125000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 135000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 138000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 141000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 143000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-neps-30s",
+   "n": "Cotton Neps 30s",
+   "gsm": 150,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi 145-155. Ecer >5 kg / ecer <5 kg / rib: Putih 121.000/124.500/121.000; Muda 131.000/134.500/130.000; Sedang 133.500/137.000/132.500; Tua 136.500/140.000/135.000; Special 138.500/142.000/137.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 120000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 122500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 125000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 127000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-carded-soft-20s",
+   "n": "Cotton Carded Soft 20s",
+   "gsm": 195,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 42\". Seri ekonomis. Gramasi 190-200. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 105.500/108.500/107.000; Muda 112.500/115.500/113.000; Sedang 115.500/118.500/116.000; Tua 119.000/122.000/119.000; Hitam Reaktif & JetBlack 121.000/124.500/121.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 97000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 103000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 106000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 109000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 111000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-carded-soft-24s",
+   "n": "Cotton Carded Soft 24s",
+   "gsm": 190,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Seri ekonomis. Gramasi 185-195. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 107.000/110.000/108.000; Muda 113.500/116.500/114.000; Sedang 116.500/120.000/117.000; Tua 120.000/123.000/120.000; Special 122.000/125.500/122.000; Hitam Reaktif & JetBlack 122.000/125.500/122.000; Biru Benhur 133.000/136.500/132.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 98000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 104000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 107000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 110000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 112000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 112000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 122000,
+     "u": "kg",
+     "w": "Biru Benhur",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-carded-soft-30s",
+   "n": "Cotton Carded Soft 30s",
+   "gsm": 150,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Seri ekonomis. Gramasi 145-155. Ecer >5 kg / ecer <5 kg / rib: Putih Natural & Bluish 109.000/112.000/110.000; Muda 115.500/118.500/116.000; Sedang 119.000/122.000/119.000; Tua 122.000/125.500/122.000; Special 124.500/127.500/124.000; Hitam Sulfur 119.000/122.000/119.000; Hitam Reaktif & JetBlack 124.500/127.500/124.000; Biru Benhur 135.000/139.000/134.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 100000,
+     "u": "kg",
+     "w": "Putih Natural & Bluish",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 106000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 109000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 112000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 114000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 109000,
+     "u": "kg",
+     "w": "Hitam Sulfur",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 114000,
+     "u": "kg",
+     "w": "Hitam Reaktif & JetBlack",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 124000,
+     "u": "kg",
+     "w": "Biru Benhur",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-polyester-24s",
+   "n": "Polyester 24s",
+   "gsm": 0,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi tidak tertulis. Ecer >5 kg / ecer <5 kg / rib: Putih 62.000/62.000/63.000; Warna 65.500/65.500/66.500; M71 70.500/70.500/71.500; M81 75.500/75.500/76.500.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 59500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 63000,
+     "u": "kg",
+     "w": "Warna",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 68000,
+     "u": "kg",
+     "w": "M71",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 73000,
+     "u": "kg",
+     "w": "M81",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-polyester-30s",
+   "n": "Polyester 30s",
+   "gsm": 0,
+   "lebar": 101.6,
+   "tub": true,
+   "ket": "Sett 40\". Gramasi tidak tertulis. Ecer >5 kg / ecer <5 kg / rib: Misty M71 72.000/72.000/74.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 71000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-cotton-pe-dopp",
+   "n": "Cotton PE DOPP",
+   "gsm": 150,
+   "lebar": 101.6,
+   "tub": true,
+   "ket": "Sett 40\". Gramasi 145-155. Ecer >5 kg / ecer <5 kg / rib: Putih 71.500/73.500/72.000; Tua 74.000/76.000/74.500.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 65500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 68000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-diadora-waffle-pe",
+   "n": "Diadora Waffle PE",
+   "gsm": 140,
+   "lebar": 180.3,
+   "tub": false,
+   "ket": "Sett 71\". Gramasi 140-? (angka kedua terpotong di foto, dipakai 140). Lebar 71 inch dianggap kain terbuka; mohon dicek. Rib putih tidak tertulis. Ecer >5 kg / ecer <5 kg / rib: Putih 82.000/84.000/-; Tua 82.000/84.000/82.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 75000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 75000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-tc-24s",
+   "n": "TC 24s",
+   "gsm": 190,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi 185-195. Ecer >5 kg / ecer <5 kg / rib: Misty M68 100.500/103.000/102.000; Misty M68 Putih 105.500/108.500/107.000; Misty M71 100.500/103.000/102.000; Misty M71 Putih 105.500/108.500/107.000; Misty M81 113.500/116.500/114.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 92000,
+     "u": "kg",
+     "w": "Misty M68",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 97000,
+     "u": "kg",
+     "w": "Misty M68 Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 92000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 97000,
+     "u": "kg",
+     "w": "Misty M71 Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 104000,
+     "u": "kg",
+     "w": "Misty M81",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-tc-30s",
+   "n": "TC 30s",
+   "gsm": 150,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Sett 40\"/42\". Gramasi 145-155. Ecer >5 kg / ecer <5 kg / rib: Warna 111.000/114.000/112.000; Sedang 109.000/112.000/110.000; Misty M68 101.500/104.000/103.000; Misty M68 Putih 107.000/110.000/108.000; Misty M71 101.500/104.000/103.000; Misty M71 Putih 107.000/110.000/108.000; Misty M81 114.500/117.500/115.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 102000,
+     "u": "kg",
+     "w": "Warna",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 100000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 93000,
+     "u": "kg",
+     "w": "Misty M68",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 98000,
+     "u": "kg",
+     "w": "Misty M68 Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 93000,
+     "u": "kg",
+     "w": "Misty M71",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 98000,
+     "u": "kg",
+     "w": "Misty M71 Putih",
+     "d": "2026-12-06"
+    },
+    {
+     "t": "kat-sam",
+     "h": 105000,
+     "u": "kg",
+     "w": "Misty M81",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-tcm-24s",
+   "n": "TCM 24s",
+   "gsm": 190,
+   "lebar": 0.0,
+   "tub": true,
+   "ket": "Sett -. Gramasi 185-195. Lebar tidak tertulis. Ecer >5 kg / ecer <5 kg / rib: Putih 86.000/88.500/89.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 79000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-tcm-28s",
+   "n": "TCM 28s",
+   "gsm": 163,
+   "lebar": 0.0,
+   "tub": true,
+   "ket": "Sett -. Gramasi 160-165. Lebar tidak tertulis. Ecer >5 kg / ecer <5 kg / rib: Putih 87.000/89.500/90.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 80000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-sam-tcd-28s",
+   "n": "TCD 28s",
+   "gsm": 163,
+   "lebar": 0.0,
+   "tub": true,
+   "ket": "Sett -. Gramasi 160-165. Lebar tidak tertulis. Ecer >5 kg / ecer <5 kg / rib: Putih 86.000/88.500/89.000.",
+   "harga": [
+    {
+     "t": "kat-sam",
+     "h": 79000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-06"
     }
    ]
   }
