@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Pandera</title>
-<meta name="theme-color" content="#0f6b63">
+<meta name="theme-color" content="#0058a7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pandera">
@@ -1858,7 +1858,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return g;
   }
   function tlImport(code) {
-    var j = tlDecode(code);
+    var j = code && typeof code === 'object' ? code : tlDecode(code);
     if (!j) { alert('Kode tidak terbaca. Salin ulang seluruh kode dari Claude, mulai dari PANDERA-PO.'); return false; }
     if ((state.brand || gridTotal(state.grid)) && !confirm('Isi order ini dengan data PO ' + (j.po || '') + '? Brand, produk, ukuran, dan tanggal di order ini diganti. Untuk order baru, kembali ke beranda dan pilih FOB atau CMT dulu.')) return false;
     var str = function (v) { return v == null ? '' : String(v); };
@@ -1959,6 +1959,117 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     }).join('');
   }
 
+  /* ---------- Baca PDF PO buyer di HP ---------- */
+  var BULAN = { jan: 1, januari: 1, january: 1, feb: 2, februari: 2, february: 2, mar: 3, maret: 3, march: 3, apr: 4, april: 4, mei: 5, may: 5, jun: 6, juni: 6, june: 6, jul: 7, juli: 7, july: 7, agu: 8, agt: 8, agustus: 8, aug: 8, august: 8, sep: 9, sept: 9, september: 9, okt: 10, oktober: 10, oct: 10, october: 10, nov: 11, november: 11, des: 12, desember: 12, dec: 12, december: 12 };
+  var UKURAN = /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i;
+  function poNum(s) { s = String(s).trim(); if (!/^\d{1,3}([.,]\d{3})*$|^\d+$/.test(s)) return NaN; return +s.replace(/[.,]/g, ''); }
+  function poTitle(s) { return String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  // Kelompokkan potongan teks PDF ({s, x, y, w}) menjadi baris.
+  function poLines(items) {
+    var it = items.filter(function (i) { return String(i.s).trim(); }).slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }), lines = [];
+    it.forEach(function (i) {
+      var l = lines[lines.length - 1];
+      if (l && Math.abs(l.y - i.y) <= 2.5) l.items.push(i); else lines.push({ y: i.y, items: [i] });
+    });
+    lines.forEach(function (l) {
+      l.items.sort(function (a, b) { return a.x - b.x; });
+      l.text = l.items.reduce(function (t, i, k) { var p = l.items[k - 1]; return t + (p && i.x - (p.x + (p.w || 0)) > 1.2 ? ' ' : '') + String(i.s).trim(); }, '');
+    });
+    return lines;
+  }
+  // Baca PO dari teks PDF. Hasilnya bentuk yang sama dengan kode impor: { brand, po, tglPo, sizes, grid }.
+  function poParse(items) {
+    var lines = poLines(items), all = lines.map(function (l) { return l.text; }).join('\n'), r = { grid: [] };
+    var m = /#\s*(PO[\w.\-\/]*)|\b(?:No\.?\s*PO|PO\s*No\.?|Nomor\s*PO)\s*[:#]?\s*([\w.\-\/]+)/i.exec(all);
+    if (m) r.po = (m[1] || m[2]).trim();
+    m = /(\d{1,2})[\s\-\/]+([A-Za-z]+)[\s\-\/]+(\d{4})/.exec(all);
+    if (m && BULAN[m[2].toLowerCase()]) r.tglPo = m[3] + '-' + ('0' + BULAN[m[2].toLowerCase()]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+    m = /Subtotal\s+([A-Z][A-Z0-9&.\- ]*?)\s*(?:[·•|]|\d)/.exec(all) || /\bBrand\s*:\s*([^\n]+)/i.exec(all);
+    if (m) r.brand = m[1].trim();
+    var hi = -1, cols = [];
+    for (var i = 0; i < lines.length && hi < 0; i++) {
+      var sz = lines[i].items.filter(function (x) { return UKURAN.test(String(x.s).trim()); });
+      if (sz.length >= 2) { hi = i; cols = sz.map(function (x) { return { n: String(x.s).trim().toUpperCase(), r: x.x + (x.w || 0), c: x.x + (x.w || 0) / 2 }; }); }
+    }
+    if (hi < 0) return r;
+    var head = lines[hi].items, tot = head.filter(function (x) { return /^total$/i.test(String(x.s).trim()); })[0];
+    var hw = head.filter(function (x) { return !UKURAN.test(String(x.s).trim()) && !/^total$/i.test(String(x.s).trim()) && x.x < cols[0].c; });
+    var colorX = hw.length ? hw[hw.length - 1].x - 20 : -Infinity, firstCol = Math.min.apply(null, cols.map(function (c) { return c.r; })) - 60;
+    var rows = [], labels = [], groups = [[]];
+    for (i = hi + 1; i < lines.length; i++) {
+      var L = lines[i];
+      if (/grand\s*total/i.test(L.text) || L.items.filter(function (x) { return UKURAN.test(String(x.s).trim()); }).length >= 2) break;
+      if (/sub\s*total/i.test(L.text)) { groups.push([]); continue; }
+      var nums = L.items.filter(function (x) { return !isNaN(poNum(x.s)) && x.x + (x.w || 0) > firstCol; });
+      var words = L.items.filter(function (x) { return isNaN(poNum(x.s)); });
+      if (!nums.length) { if (words.length && words[0].x < colorX) labels.push({ y: L.y, t: L.text }); continue; }
+      var lab = words.filter(function (x) { return x.x < colorX; }), col = words.filter(function (x) { return lab.indexOf(x) < 0 && x.x + (x.w || 0) < firstCol + 40; });
+      if (lab.length) labels.push({ y: L.y, t: lab.map(function (x) { return String(x.s).trim(); }).join(' ') });
+      var q = {}, sum = 0;
+      nums.forEach(function (x) {
+        var re = x.x + (x.w || 0);
+        if (tot && Math.abs(re - (tot.x + (tot.w || 0))) < Math.abs(re - cols[cols.length - 1].r)) return;
+        var best = cols.reduce(function (b, c) { return Math.abs(c.r - re) < Math.abs(b.r - re) ? c : b; }, cols[0]);
+        q[best.n] = (q[best.n] || 0) + poNum(x.s); sum += poNum(x.s);
+      });
+      if (!col.length || !sum) continue;
+      var row = { y: L.y, w: col.map(function (x) { return String(x.s).trim(); }).join(' '), q: q };
+      rows.push(row); groups[groups.length - 1].push(row);
+    }
+    groups.forEach(function (g) {
+      if (!g.length) return;
+      var y0 = g[0].y - 12, y1 = g[g.length - 1].y + 12, lb = labels.filter(function (l) { return l.y >= y0 && l.y <= y1; })[0];
+      g.forEach(function (row) { row.fit = lb ? lb.t : ''; });
+    });
+    r.sizes = cols.map(function (c) { return c.n; });
+    r.grid = rows.map(function (row) { return { w: poTitle((row.fit ? row.fit + ' ' : '') + row.w), q: row.q }; });
+    m = /grand\s*total\D*([\d.,]+)/i.exec(all);
+    if (m) r.grand = poNum(m[1]);
+    return r;
+  }
+  var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  function loadPdfJs(cb) {
+    if (window.pdfjsLib) return cb(window.pdfjsLib);
+    var sc = document.createElement('script'); sc.src = PDFJS + 'pdf.min.js';
+    sc.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; cb(window.pdfjsLib); };
+    sc.onerror = function () { cb(null); };
+    document.head.appendChild(sc);
+  }
+  function poNote(t, cls) { var el = document.getElementById('tl-pdfnote'); if (el) { el.className = 'note' + (cls ? ' ' + cls : ''); el.innerHTML = t; var dt = el.closest('details'); if (dt) dt.open = true; } }
+  function readPoPdf(f) {
+    if (!f) return;
+    if (!/pdf/i.test(f.type) && !/\.pdf$/i.test(f.name)) { poNote('Ini bukan PDF. Untuk foto PO, kirim fotonya ke Claude untuk dibuatkan kode.', 'bad'); return; }
+    poNote('Membaca PDF...');
+    loadPdfJs(function (lib) {
+      if (!lib) { poNote('Pembaca PDF tidak bisa dimuat. Pastikan HP tersambung internet, lalu coba lagi.', 'bad'); return; }
+      f.arrayBuffer().then(function (buf) { return lib.getDocument({ data: new Uint8Array(buf) }).promise; }).then(function (doc) {
+        var items = [], off = 0, p = Promise.resolve();
+        for (var i = 1; i <= doc.numPages; i++) (function (k) {
+          p = p.then(function () { return doc.getPage(k); }).then(function (pg) {
+            var vp = pg.getViewport({ scale: 1 });
+            return pg.getTextContent().then(function (tc) {
+              tc.items.forEach(function (it) { if (String(it.str).trim()) items.push({ s: it.str, x: it.transform[4], y: off + vp.height - it.transform[5], w: it.width }); });
+              off += vp.height + 20;
+            });
+          });
+        })(i);
+        return p.then(function () { return items; });
+      }).then(function (items) {
+        if (!items.length) { poNote('PDF ini berupa gambar (hasil scan), jadi teksnya tidak bisa dibaca di HP. Kirim PDF-nya ke Claude untuk dibuatkan kode.', 'bad'); return; }
+        var r = poParse(items), tot = r.grid.reduce(function (a, g) { var t = 0, k; for (k in g.q) t += g.q[k]; return a + t; }, 0);
+        if (!r.grid.length) { poNote('Tabel jumlah per ukuran tidak ketemu di PDF ini. Kirim PDF-nya ke Claude untuk dibuatkan kode.', 'bad'); return; }
+        var cek = r.grand && r.grand !== tot ? ' <span class="bad">Grand total di PDF ' + n(r.grand) + ' pcs, beda dengan hasil baca. Cek lagi rincian ukuran.</span>' : '';
+        var ringkas = 'PO ' + (r.po || '-') + (r.brand ? ' · ' + r.brand : '') + ' · ' + r.grid.length + ' warna · ' + n(tot) + ' pcs';
+        if (!confirm('Terbaca: ' + ringkas + '.\nIsi order ini dengan data tersebut?')) { poNote('Batal. ' + esc(ringkas)); return; }
+        r.mulai = r.tglPo;
+        if (tlImport(r)) {
+          enter(state.scheme || scheme || 'FOB'); var ct = document.getElementById('c-tl'); if (ct) { slideCur = ct; renderSlides(); ct.scrollIntoView(); }
+          poNote('Terisi dari PDF: ' + esc(ringkas) + '.' + cek + ' Cek kartu Ukuran dan warna, lalu isi tanggal kirim dan batch.', cek ? '' : 'ok');
+        }
+      }).catch(function () { poNote('PDF tidak bisa dibuka. Kirim PDF-nya ke Claude untuk dibuatkan kode.', 'bad'); });
+    });
+  }
+
   function buildInputs() {
     var fob = scheme === 'FOB';
     var h = '';
@@ -1975,7 +2086,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div id="grid-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-gadd">+ Tambah warna</button></div>' +
       '<div class="total"><span>Total semua</span><span id="x-grid"></span></div></div>';
     h += '<div class="card" id="c-tl"><h2>Timeline produksi</h2><p class="sub">Jadwal dihitung maju dari tanggal mulai produksi, per batch. Minggu libur' + (state.tlSabtu !== false ? '' : ', Sabtu libur') + '.</p>' +
-      '<details' + (state.tl.length ? '' : ' open') + '><summary>Isi dari PO buyer</summary><p class="sub">Kirim PO buyer (PDF atau foto) ke Claude. Claude membalas dengan kode PANDERA-PO. Tempel kodenya di sini: brand, no. PO, ukuran dan warna, batch, serta tanggal langsung terisi.</p>' +
+      '<details' + (state.tl.length ? '' : ' open') + '><summary>Isi dari PO buyer</summary><p class="sub">Upload PDF PO dari buyer: brand, no. PO, tanggal, serta jumlah per warna dan ukuran langsung terisi.</p>' +
+      '<input type="file" id="f-tlpdf" accept="application/pdf,.pdf" hidden><div class="actions"><button type="button" id="b-tlpdf">Upload PDF PO</button></div><p class="note" id="tl-pdfnote"></p>' +
+      '<p class="sub" style="margin-top:10px">Untuk foto PO atau PDF hasil scan: kirim ke Claude, lalu tempel kode PANDERA-PO dari Claude di sini.</p>' +
       '<div class="field full"><textarea class="txt" id="f-tlcode" rows="3" placeholder="PANDERA-PO:..."></textarea></div><div class="actions"><button type="button" id="b-tlimp">Pakai kode PO</button></div></details>' +
       '<div class="field"><label for="f-tlpono">No. PO buyer</label><input type="text" class="txt" id="f-tlpono" data-k="invPoRef" value="' + esc(state.invPoRef || '') + '"></div>' +
       '<div class="field"><label for="f-tlPo">Tanggal PO diterima</label><input type="date" class="txt" id="f-tlPo" data-k="tlPo" value="' + esc(state.tlPo || '') + '"></div>' +
@@ -3641,6 +3754,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var pf = el.getAttribute('data-pf'); if (pf) { var cpl = curPl(); if (cpl) { cpl[pf] = el.value; save(); } return; }
     if (el.id === 'f-lkadd') { if (e.type === 'change' && el.value) { state.links = (state.links || []).concat([el.value]); save(); renderLinks(); render(); } return; }
     if (el.id === 'f-restore') { if (e.type === 'change') { restore(el.files && el.files[0]); el.value = ''; } return; }
+    if (el.id === 'f-tlpdf') { if (e.type === 'change') { readPoPdf(el.files && el.files[0]); el.value = ''; } return; }
     if (el.id === 'f-attfile') { if (e.type === 'change') { addAttFiles(el.files); el.value = ''; } return; }
     if (el.type === 'checkbox' && el.getAttribute('data-k')) { state[el.getAttribute('data-k')] = el.checked; save(); if (el.getAttribute('data-k') === 'tubular' || el.getAttribute('data-k') === 'tlSabtu') render(); return; }
     if (el.id === 'f-logofile') { if (e.type === 'change') { loadLogo(el.files && el.files[0]); el.value = ''; } return; }
@@ -3895,6 +4009,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (id === 'b-pl-save') savePdf();
     else if (id === 'b-pl-print') printSheet();
     else if (id === 'b-tlimp') { var tc = document.getElementById('f-tlcode'); if (tlImport(tc && tc.value)) { enter(state.scheme || scheme || 'FOB'); var ct = document.getElementById('c-tl'); if (ct) { slideCur = ct; renderSlides(); ct.scrollIntoView(); } } }
+    else if (id === 'b-tlpdf') document.getElementById('f-tlpdf').click();
     else if (id === 'b-tsadd') { state.tl.push(tlNorm({ n: '', t: 'hari', h: 1 })); save(); renderTl(); var tins = document.querySelectorAll('#tl-stages input[data-tsf="n"]'); if (tins.length) tins[tins.length - 1].focus(); }
     else if (id === 'b-tbadd') { state.tlBatch = state.tlBatch || []; if (!state.tlBatch.length) state.tlBatch.push({ q: tlQty(state), mulai: '', h: state.tlH || {}, done: state.tlDone || {} }); state.tlBatch.push({ q: 0, mulai: '', h: {}, done: {} }); state.tlH = {}; state.tlDone = {}; save(); renderTl(); }
     else if (id === 'b-tlnew') { if (state.tl.length && !confirm('Ganti semua tahapan order ini dengan tahapan default? Centang selesai ikut hilang.')) return; state.tl = tlTpl(); save(); renderTl(); btn.textContent = 'Ulang dari tahapan default'; }

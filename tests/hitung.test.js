@@ -21,8 +21,10 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode'];
-var ctx = { atob: atob, DAY: 864e5 };
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse'];
+var ctx = { atob: atob, DAY: 864e5,
+  BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
+  UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
 vm.createContext(ctx);
 vm.runInContext(NAMA.map(ambil).join('\n') + '\nthis.F = {' + NAMA.map(function (x) { return x + ':' + x; }).join(',') + '};', ctx);
 var F = ctx.F;
@@ -252,6 +254,40 @@ tes('embellishment masuk HPP dan cadangan reject', function () {
 tes('order lama tanpa embellishment tetap sama', function () {
   var c = F.calc(isian({ kerjaMode: 'borongan', cmtSub: 10000 }), 'CMT');
   dekat(c.emb, 0); dekat(c.hpp, 10000);
+});
+
+console.log('\nBaca PDF PO');
+// Tata letak meniru PO "Production Order Detail" (angka dan brand contoh, bukan data buyer asli).
+function t(s, x, y, w) { return { s: s, x: x, y: y, w: w || String(s).length * 5 }; }
+var PDF = [
+  t('#', 500, 68, 6), t('PO', 506, 68, 13), t('.26', 519, 68, 15), t('X-001', 534, 68, 25),
+  t('Tanggal', 460, 85, 30), t(':', 494, 85, 2), t('03', 498, 85, 10), t('Januari', 510, 85, 35), t('2027', 548, 85, 20),
+  t('FIT', 34, 138, 13), t('BAHAN', 140, 138, 30), t('M', 287, 138, 7), t('L', 356, 138, 4.5), t('XL', 416, 138, 10.6), t('TOTAL', 534, 138, 27),
+  t('BLACK', 140, 157, 27), t('120', 279, 157, 16), t('1.200', 339, 157, 21.5), t('80', 416, 157, 10.6), t('1.400', 538, 157, 23.5),
+  t('OVERSIZE', 34, 166, 40),
+  t('WHITE', 140, 176, 27), t('10', 284, 176, 10), t('20', 350, 176, 10.5), t('5', 421, 176, 5.6), t('35', 551, 176, 10.5),
+  t('SUBTOTAL', 400, 195, 40), t('OVERSIZE', 443, 195, 38), t('1.435', 538, 195, 23.5),
+  t('NAVY', 140, 214, 22), t('7', 289, 214, 5), t('8', 355, 214, 5.5), t('9', 421, 214, 5.6), t('24', 551, 214, 10.5),
+  t('REGULAR', 34, 214, 38),
+  t('SUBTOTAL', 400, 233, 40), t('REGULAR', 443, 233, 36), t('24', 551, 233, 10.5),
+  t('GRAND', 42, 270, 36), t('TOTAL', 82, 270, 33), t('1.459', 473, 272, 47), t('pcs', 525, 272, 29),
+  t('Subtotal', 400, 600, 30), t('CONTOH', 435, 600, 30), t('·', 470, 600, 3), t('3', 476, 600, 5), t('article', 484, 600, 25)
+];
+tes('PO dari PDF: no. PO, tanggal, brand, fit + warna, jumlah per ukuran', function () {
+  var r = F.poParse(PDF);
+  assert.strictEqual(r.po, 'PO.26X-001');
+  assert.strictEqual(r.tglPo, '2027-01-03');
+  assert.strictEqual(r.brand, 'CONTOH');
+  assert.strictEqual(r.sizes.join(','), 'M,L,XL');
+  assert.strictEqual(r.grid.map(function (g) { return g.w; }).join(','), 'Oversize Black,Oversize White,Regular Navy');
+  assert.strictEqual(JSON.stringify(r.grid[0].q), '{"M":120,"L":1200,"XL":80}', 'kolom TOTAL tidak ikut');
+  assert.strictEqual(JSON.stringify(r.grid[2].q), '{"M":7,"L":8,"XL":9}');
+  assert.strictEqual(r.grand, 1459);
+});
+tes('PDF tanpa tabel ukuran tidak mengisi apa-apa', function () {
+  assert.strictEqual(F.poParse([t('Surat', 10, 10), t('biasa', 50, 10)]).grid.length, 0);
+  assert.strictEqual(F.poNum('3.375'), 3375);
+  assert.ok(isNaN(F.poNum('BLACK')));
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');

@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f5f8",
-  "theme_color": "#0f6b63",
+  "theme_color": "#0058a7",
   "icons": [
     {
       "src": "pandera-192.png",
