@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -313,6 +313,11 @@ tes('Surat penawaran ditahan kalau sablon Rp0 atau marker belum selesai', functi
   assert.ok(/titik 2/.test(F.cekPenawaran([{ tek: 'p', uk: 'A4' }, { tek: 'p', uk: 'A3' }], TEK, 15, false, 0)));
   assert.strictEqual(F.cekPenawaran([{ tek: 'p', uk: 'A3' }], TEK, 15, false, 40000), '', 'harga kesepakatan dianggap sudah termasuk');
   assert.ok(/marker/.test(F.cekPenawaran([], TEK, 15, true, 0)));
+  assert.ok(/terendah/.test(F.cekPenawaran([], TEK, 15, false, 30000, 35000)), 'harga kesepakatan di bawah batas ditahan');
+  assert.strictEqual(F.cekPenawaran([], TEK, 15, false, 36000, 35000), '');
+  assert.strictEqual(F.cekPenawaran([], TEK, 15, false, 30000, 0), '', 'Owner tanpa batas');
+  assert.strictEqual(F.hargaMin(36000, 10, 500), 40000);
+  assert.strictEqual(F.hargaMin(0, 10, 500), 0);
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
