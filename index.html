@@ -320,9 +320,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   </div>
 
   <div id="v-role" hidden>
-    <div class="topbar"><button type="button" id="b-roleback">&larr; Kembali</button></div>
-    <h1 style="margin-top:12px">Pilih peran</h1>
-    <p class="lead">Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.</p>
+    <div class="topbar" id="role-top"><button type="button" id="b-roleback">&larr; Kembali</button></div>
+    <div class="logobox" id="role-logo" hidden><img id="role-logo-img" alt=""></div>
+    <h1 style="margin-top:12px" id="role-h">Pilih peran</h1>
+    <p class="lead" id="role-lead">Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.</p>
     <div class="choices" id="role-choices"></div>
     <div class="card" id="role-pin" hidden style="margin-top:16px"><h2 id="role-pin-t"></h2>
       <div class="field full"><label for="f-rolepin">PIN</label><input type="password" class="txt" inputmode="numeric" autocomplete="off" id="f-rolepin"></div>
@@ -331,7 +332,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   </div>
 
   <div id="v-home">
-    <div class="topbar" style="justify-content:space-between"><span class="badge" id="ws-badge"></span><span class="rolebar"><button type="button" id="b-role">Peran</button><button type="button" id="b-ws">Ganti usaha</button></span></div>
+    <div class="topbar" style="justify-content:space-between"><span class="badge" id="ws-badge"></span><span class="rolebar"><button type="button" id="b-role">Peran</button><button type="button" id="b-logout">Keluar</button><button type="button" id="b-ws">Ganti usaha</button></span></div>
     <div class="logobox"><img id="logo" alt=""></div>
     <h1>Pandera Production Hub</h1>
     <p class="lead">Hitung harga, catat order, produksi, dan gaji dalam satu tempat.</p>
@@ -451,8 +452,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
 <script>
 (function () {
   var WSLIST = { pandera: 'Pandera Garmenindo', needlework: 'Needlework Sewing House' };
+  // Usaha yang tampil. Needlework disembunyikan sementara (datanya tetap tersimpan di HP); tambahkan 'needlework' untuk memunculkan lagi.
+  var WS_AKTIF = ['pandera'];
   var WS = 'pandera'; try { WS = localStorage.getItem('pandera-ws') || 'pandera'; } catch (e) {}
-  if (!WSLIST[WS]) WS = 'pandera';
+  if (!WSLIST[WS] || WS_AKTIF.indexOf(WS) < 0) WS = 'pandera';
 
   /* ---------- Peran: Marketing, Admin, Owner ---------- */
   // Disimpan per HP, berlaku untuk semua usaha. PIN hanya menyembunyikan tampilan, bukan pengamanan data.
@@ -3828,7 +3831,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function showWs() {
     var box = document.getElementById('ws-choices');
-    box.innerHTML = Object.keys(WSLIST).map(function (w) {
+    box.innerHTML = WS_AKTIF.map(function (w) {
       var lg = '';
       try { if (w === WS) lg = LOGOW(); else { var st = JSON.parse(localStorage.getItem('kalkulator-konveksi-v3' + (w === 'pandera' ? '' : '-' + w)) || '{}'); lg = st.logo || (w === 'pandera' ? LOGO : LOGO_NW); } } catch (e) {}
       return '<button type="button" class="choice ws" data-ws="' + w + '">' + (lg ? '<img src="' + lg + '" alt="">' : '') + '<div class="big">' + esc(WSLIST[w]) + '</div><div class="desc">' + (w === 'pandera' ? 'Garment' : 'Konveksi') + '</div></button>';
@@ -3847,13 +3850,20 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     el.textContent = 'PIN Owner: ' + (ps.owner ? 'sudah diatur' : 'belum diatur') + '. PIN Admin: ' + (ps.admin ? 'sudah diatur' : 'belum diatur, pakai PIN Owner') + '.' +
       (ps.owner ? '' : ' Atur PIN Owner sebelum HP dipakai marketing atau admin, supaya mereka tidak bisa pindah ke Owner.');
   }
-  var roleWant = null;
-  function showRoles() {
-    roleWant = null;
+  var roleWant = null, loginMode = false;
+  // Halaman masuk: tampil setiap aplikasi dibuka. Admin dan Owner memakai PIN kalau sudah diatur.
+  function showLogin() { showRoles(true); }
+  function showRoles(login) {
+    roleWant = null; loginMode = !!login;
     var ps = pins();
+    document.getElementById('role-top').hidden = loginMode;
+    document.getElementById('role-logo').hidden = !loginMode;
+    if (loginMode) { var li = document.getElementById('role-logo-img'); if (li) li.src = LOGOW(); }
+    document.getElementById('role-h').textContent = loginMode ? 'Masuk ' + WSLIST[WS] : 'Ganti peran';
+    document.getElementById('role-lead').textContent = loginMode ? 'Pilih peran Anda. Admin dan Owner memakai PIN.' : 'Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.';
     document.getElementById('role-choices').innerHTML = ROLES.map(function (r) {
-      var lock = r[0] !== ROLE && r[0] !== 'mkt' && ROLE !== 'owner' && (r[0] === 'owner' ? ps.owner : (ps.admin || ps.owner));
-      return '<button type="button" class="choice" data-role="' + r[0] + '"><div class="big">' + esc(r[1]) + '</div><div class="what">' + (r[0] === ROLE ? 'Peran sekarang' : lock ? 'Perlu PIN' : 'Tanpa PIN') + '</div><div class="desc">' + esc(r[2]) + '</div></button>';
+      var lock = r[0] !== 'mkt' && (loginMode || (r[0] !== ROLE && ROLE !== 'owner')) && (r[0] === 'owner' ? ps.owner : (ps.admin || ps.owner));
+      return '<button type="button" class="choice" data-role="' + r[0] + '"><div class="big">' + esc(r[1]) + '</div><div class="what">' + (lock ? 'Perlu PIN' : r[0] === ROLE && !loginMode ? 'Peran sekarang' : 'Tanpa PIN') + '</div><div class="desc">' + esc(r[2]) + '</div></button>';
     }).join('');
     document.getElementById('role-pin').hidden = true;
     ['v-home', 'v-calc', 'v-pl', 'v-gj', 'v-ws'].forEach(function (v) { var el = document.getElementById(v); if (el) el.hidden = true; });
@@ -3862,7 +3872,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   // Pindah ke peran yang lebih rendah tidak perlu PIN. Owner bebas pindah. Admin bisa dibuka dengan PIN Admin atau PIN Owner.
   function pickRole(r) {
     var ps = pins(), need = '';
-    if (ROLE !== 'owner' && r !== ROLE) {
+    if (loginMode || (ROLE !== 'owner' && r !== ROLE)) {
       if (r === 'owner' && ps.owner) need = 'owner';
       if (r === 'admin' && (ps.admin || ps.owner)) need = 'admin';
     }
@@ -3880,8 +3890,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     setRole(roleWant);
   }
   function setRole(r) {
-    ROLE = r; roleWant = null;
-    try { localStorage.setItem('pandera-role', r); } catch (e) {}
+    ROLE = r; roleWant = null; loginMode = false;
+    try { localStorage.setItem('pandera-role', r); sessionStorage.setItem('login-ok', '1'); } catch (e) {}
     document.body.setAttribute('data-role', r);
     home();
   }
@@ -4189,6 +4199,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (id === 'b-role') showRoles();
     else if (id === 'b-roleback') home();
     else if (id === 'b-rolepin') tryPin();
+    else if (id === 'b-logout') { try { sessionStorage.removeItem('login-ok'); } catch (e) {} showLogin(); }
     else if (id === 'b-pinsave') savePins();
     else if (id === 'b-pinclear') clearPins();
     else if (id === 'b-logo') document.getElementById('f-logofile').click();
@@ -4272,11 +4283,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   syncSetupFromHash();
   document.getElementById('ws-badge').textContent = WSLIST[WS];
-  try { if (!sessionStorage.getItem('ws-ok')) showWs(); } catch (e) {}
+  var bws = document.getElementById('b-ws'); if (bws) bws.hidden = WS_AKTIF.length < 2;
+  document.getElementById('f-rolepin').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryPin(); } });
   renderRoleBtn();
   loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary(); renderLaba(); renderSync();
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'f-lbm') { labaBulan = e.target.value; renderLaba(); } });
   loadKatalogFile();
+  try { if (!sessionStorage.getItem('login-ok')) showLogin(); } catch (e) {}
   pullNow();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pullNow(); else pushNow(); });
 })();
