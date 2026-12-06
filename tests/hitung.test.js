@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -343,6 +343,31 @@ tes('gabung order dari database: yang terbaru menang, hapus, order baru', functi
   assert.strictEqual(r.maxSrv, 103);
   assert.strictEqual(pushed.b, 40);
   assert.ok(r.ids.indexOf('a') >= 0 && r.ids.indexOf('b') < 0);
+});
+
+console.log('Harga per jumlah dan ukuran besar');
+tes('tingkat harga per jumlah', function () {
+  var T = [{ min: 1, pct: 15 }, { min: 50, pct: 8 }, { min: 100, pct: 0 }, { min: 300, pct: -3 }];
+  assert.strictEqual(F.tierPct(24, T), 15);
+  assert.strictEqual(F.tierPct(50, T), 8);
+  assert.strictEqual(F.tierPct(299, T), 0);
+  assert.strictEqual(F.tierPct(1000, T), -3);
+  assert.strictEqual(F.tierPct(10, []), 0);
+});
+tes('ukuran besar dan total harga', function () {
+  var B = [{ sz: 'XXL', pct: 10 }, { sz: '3XL, 4XL', pct: 20 }];
+  assert.strictEqual(F.bigOf('xxl', B), 10);
+  assert.strictEqual(F.bigOf('4XL', B), 20);
+  assert.strictEqual(F.bigOf('L', B), 0);
+  var s = isian({ cutting: 1500, making: 6000, trimming: 1500, reject: 0, target: 1000, bulat: 500, minMargin: 0, minMarginCmt: 0,
+    qty: 100, grid: [{ w: 'Hitam', q: { L: 80, XXL: 20 } }], bigSz: B, tiers: [{ min: 1, pct: 10 }, { min: 100, pct: 0 }] });
+  var c = F.calc(s, 'CMT');
+  dekat(c.harga, 10000);
+  assert.strictEqual(c.big.length, 1);
+  dekat(c.big[0].harga, 11000);
+  dekat(c.omzet, 80 * 10000 + 20 * 11000);
+  s.qty = 60; s.grid = [];
+  dekat(F.calc(s, 'CMT').harga, 11000, 'order 60 pcs kena +10%');
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
