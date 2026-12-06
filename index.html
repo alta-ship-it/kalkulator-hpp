@@ -325,6 +325,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     <h1 style="margin-top:12px" id="role-h">Pilih peran</h1>
     <p class="lead" id="role-lead">Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.</p>
     <div class="choices" id="role-choices"></div>
+    <div id="role-lang" style="margin-top:18px"><div class="field full"><label>Bahasa / Language</label></div>
+      <div class="seg" role="group" aria-label="Bahasa"><button type="button" data-lang="id" aria-pressed="false">Bahasa Indonesia<small>ID</small></button><button type="button" data-lang="en" aria-pressed="false">English<small>EN</small></button></div></div>
     <div class="card" id="role-pin" hidden style="margin-top:16px"><h2 id="role-pin-t"></h2>
       <div class="field full"><label for="f-rolepin">PIN</label><input type="password" class="txt" inputmode="numeric" autocomplete="off" id="f-rolepin"></div>
       <div class="actions"><button type="button" class="primary" id="b-rolepin">Masuk</button></div>
@@ -457,6 +459,35 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   var WS = 'pandera'; try { WS = localStorage.getItem('pandera-ws') || 'pandera'; } catch (e) {}
   if (!WSLIST[WS] || WS_AKTIF.indexOf(WS) < 0) WS = 'pandera';
 
+  /* ---------- Bahasa tampilan: Indonesia (asli) atau Inggris ---------- */
+  // Tulisan diterjemahkan dari kamus saat tampil di layar. Dokumen (#sheet, preview) punya bahasanya sendiri.
+  var LANG = 'id'; try { LANG = localStorage.getItem('pandera-lang') === 'en' ? 'en' : 'id'; } catch (e) {}
+  document.documentElement.lang = LANG;
+  var EN = {"Pilih peran Anda. Admin dan Owner memakai PIN.": "Choose your role. Admin and Owner use a PIN.", "Tanpa PIN": "No PIN", "Perlu PIN": "PIN required", "Peran sekarang": "Current role", "Hitung harga dan surat penawaran. Laba, HPP, gaji, dan piutang tidak terlihat.": "Pricing and quotations. Profit, cost, payroll, and receivables are hidden.", "Order, PO, surat jalan, invoice, timeline, packing list, dan gaji. Laba dan margin tidak terlihat.": "Orders, POs, delivery notes, invoices, timeline, packing lists, and payroll. Profit and margin are hidden.", "Semua, termasuk laba, HPP, katalog harga, dan pengaturan.": "Everything, including profit, cost, price catalog, and settings.", "Masuk": "Sign in", "PIN salah.": "Wrong PIN.", "PIN Admin belum diatur. Pakai PIN Owner.": "Admin PIN not set. Use the Owner PIN.", "Ganti peran": "Change role", "← Kembali": "← Back", "Bahasa": "Language", "Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.": "The screens follow the role. Marketing does not see profit, cost, payroll, or receivables.", "Keluar": "Sign out", "Ganti usaha": "Switch business", "Hitung harga, catat order, produksi, dan gaji dalam satu tempat.": "Pricing, orders, production, and payroll in one place.", "Hitung harga": "Price a product", "Order baru, FOB atau CMT": "New order, FOB or CMT", "Pilih kain dari kita (FOB) atau kain dari brand (CMT) di dalam order. Bisa diganti kapan saja.": "Fabric from us (FOB) or from the brand (CMT), chosen inside the order. You can change it any time.", "Order tersimpan": "Saved orders", "Ketuk Hitung harga di atas untuk order baru. Ketuk order di bawah untuk melanjutkan.": "Tap Price a product above for a new order. Tap an order below to continue.", "Tanpa brand": "No brand", "Cadangan data": "Data backup", "Simpan cadangan": "Save backup", "Pulihkan dari cadangan": "Restore from backup", "Semua order, vendor, tanda tangan, rekening, dan lampiran tersimpan di HP ini saja. Simpan cadangan ke Google Drive secara rutin, misalnya seminggu sekali.": "All orders, vendors, signatures, bank details, and attachments are stored on this phone only. Save a backup to Google Drive regularly, for example once a week.", "← Daftar order": "← Orders", "Per kartu": "One card", "Tampilkan semua": "Show all", "Kain dari kita": "Fabric from us", "Kain dari brand": "Fabric from brand", "Kain dibeli konveksi. Isi bahan, rib, jasa, dan biaya lain.": "We buy the fabric. Fill in fabric, rib, labor, and other costs.", "Kain dari brand, jadi kartu Bahan dan Rib tidak dipakai. Isi jasa dan biaya lain.": "The brand supplies the fabric, so the Fabric and Rib cards are not used.", "Menghitung...": "Calculating...", "Harga jual": "Selling price", "Harga masih dihitung karena marker sedang disusun. Tunggu sebentar.": "Still calculating: the marker is being laid out. Please wait a moment.", "Pilih toko dan jenis bahan dulu. Harga ini belum memakai bahan order ini.": "Choose a store and fabric first. This price does not use this order's fabric yet.", "← Sebelumnya": "← Previous", "Berikutnya →": "Next →", "Selesai": "Done", "Order": "Order", "Nama produk": "Product name", "Untuk brand (opsional)": "Brand (optional)", "U.p. (nama kontak di brand)": "Attn. (contact person at the brand)", "Alamat brand (untuk surat jalan dan invoice)": "Brand address (for delivery notes and invoices)", "Jumlah order (pcs)": "Order quantity (pcs)", "Otomatis dari rincian ukuran kalau diisi.": "Filled from the size breakdown when it is used.", "Produk lain di dokumen yang sama": "Other products in the same document", "Belum ada. Hitung produk lain sebagai order terpisah, lalu tautkan di sini supaya masuk satu quotation dan invoice.": "None yet. Price other products as separate orders, then link them here to put them in one quotation and invoice.", "+ Tautkan produk dari order lain": "+ Link a product from another order", "Lampiran: tech pack dan desain": "Attachments: tech pack and design", "Foto atau PDF dari brand. Foto dan PDF dari brand digabung sebagai halaman tambahan di akhir PDF saat Bagikan PDF.": "Photos or PDFs from the brand. They are added as extra pages at the end of the PDF when you share it.", "Belum ada lampiran.": "No attachments yet.", "+ Tambah lampiran": "+ Add attachment", "Lampirkan ke Quotation": "Attach to quotation", "Lampirkan ke PO subcon": "Attach to subcon PO", "Lampiran tersimpan per order di HP ini, dan ikut tersimpan saat Simpan cadangan ke Google Drive.": "Attachments are stored per order on this phone and included in the Google Drive backup.", "Ukuran dan warna": "Sizes and colors", "Jumlah per warna dan ukuran. Totalnya otomatis jadi jumlah order.": "Quantity per color and size. The total becomes the order quantity.", "Daftar ukuran (pisahkan dengan koma)": "Sizes (separated by commas)", "Kelompok harga kain...": "Fabric price group...", "+ Tambah warna": "+ Add color", "Total semua": "Grand total", "Belum ada rincian. Jumlah order memakai angka di kartu Order.": "No breakdown yet. The order quantity comes from the Order card.", "Bahan": "Fabric", "Pilih toko dan jenis bahan. Kebutuhan kain dihitung dari size chart memakai pola Pattern Maker.": "Choose the store and fabric. Fabric use is calculated from the size chart with Pattern Maker patterns.", "1.1 Toko": "1.1 Store", "Pilih toko": "Choose store", "1.2 Jenis bahan": "1.2 Fabric", "Pilih jenis bahan": "Choose fabric", "Warna / kelompok harga": "Color / price group", "Putih": "White", "Muda": "Light", "Sedang": "Medium", "Tua": "Dark", "1.3 Gramasi (gsm)": "1.3 Weight (gsm)", "Lebar kain (cm)": "Fabric width (cm)", "Kain tubular (lebar terbuka = lebar x 2)": "Tubular fabric (open width = width x 2)", "1.4 Consumption dari size chart": "1.4 Consumption from size chart", "Model pola (Pattern Maker)": "Pattern model (Pattern Maker)", "Ambil size chart dari Pattern Maker": "Load size chart from Pattern Maker", "Ukuran jadi (flat) dalam cm, sama seperti di Pattern Maker. Rasio 0 untuk ukuran yang tidak dipakai.": "Finished (flat) measurements in cm, as in Pattern Maker. Ratio 0 for sizes not used.", "Ukuran": "Size", "Lebar dada": "Chest width", "Panjang badan": "Body length", "Lebar bahu": "Shoulder width", "Panjang lengan": "Sleeve length", "Lebar ujung lengan": "Sleeve opening", "Rasio": "Ratio", "Kain/pcs": "Fabric/pcs", "Cara hitung kebutuhan kain": "Fabric use method", "Marker otomatis (seperti plotter)": "Automatic marker (like a plotter)", "Perkiraan dari luas pola dan efisiensi": "Estimate from pattern area and efficiency", "Panjang meja potong (m)": "Cutting table length (m)", "Marker tidak dibuat lebih panjang dari ini. Kalau tidak muat, ukuran dibagi ke beberapa marker. Isi 0 kalau bebas.": "Markers are kept shorter than this. If they do not fit, sizes are split over several markers. 0 means no limit.", "Berat satu roll kain (kg)": "Weight of one fabric roll (kg)", "Kaos Oblong": "T-shirt", "Kaos Oversize (drop shoulder)": "Oversized T-shirt (drop shoulder)", "Kemeja Lengan Panjang": "Long-sleeve shirt", "Celana Pinggang Karet": "Elastic-waist pants", "Rok A-Line": "A-line skirt", "Kaos (FreeSewing Teagan)": "T-shirt (FreeSewing Teagan)", "Kemeja (FreeSewing Simon)": "Shirt (FreeSewing Simon)", "Celana Chino (FreeSewing Charlie)": "Chino pants (FreeSewing Charlie)", "Celana Karet (FreeSewing Paco)": "Elastic pants (FreeSewing Paco)", "Rok Pensil (FreeSewing Penelope)": "Pencil skirt (FreeSewing Penelope)", "Rok Lingkar (FreeSewing Sandy)": "Circle skirt (FreeSewing Sandy)", "Embellishment": "Embellishment", "Sablon, bordir, dan dekorasi lain. Satu baris untuk tiap titik desain. Harga per pcs dihitung otomatis dari ukuran dan daftar harga.": "Printing, embroidery, and other decoration. One row per design placement. The price per pcs comes from the size and the price list.", "Belum ada sablon atau bordir. Tambah satu titik untuk tiap posisi desain.": "No printing or embroidery yet. Add one placement per design position.", "+ Tambah titik": "+ Add placement", "Posisi": "Position", "Teknik": "Technique", "Ukuran desain": "Design size", "Jumlah warna": "Number of colors", "Ukuran cm (desain kecil)": "Size in cm (small design)", "Lebar x tinggi (cm)": "Width x height (cm)", "Pilih teknik.": "Choose a technique.", "Harga sudah ada di daftar harga.": "The price is in the price list.", "Surat penawaran belum bisa dibuat. Minta Owner mengisi daftar harganya.": "The quotation cannot be made yet. Ask the Owner to fill in the price list.", "Sablon plastisol": "Plastisol print", "Sablon rubber": "Rubber print", "Sablon discharge": "Discharge print", "Sablon pigmen / water base": "Pigment / water-based print", "Sablon high density": "High-density print", "Sablon puff / timbul": "Puff print", "Sablon glitter": "Glitter print", "Sablon foil": "Foil print", "Sablon reflective": "Reflective print", "Sablon glow in the dark": "Glow-in-the-dark print", "Sablon DTF": "DTF print", "Sablon DTG": "DTG print", "Sublimasi": "Sublimation", "Bordir komputer": "Computer embroidery", "Bordir timbul 3D": "3D puff embroidery", "Bordir handuk / chenille": "Chenille embroidery", "Patch / emblem bordir": "Embroidered patch", "Patch rubber (PVC)": "Rubber patch (PVC)", "Surat penawaran": "Quotation", "Kop surat dan syarat diambil dari default usaha. Kepada dan u.p. dari kartu Order, spesifikasi dari kartu Bahan dan ukuran.": "Letterhead and terms come from the business defaults. Recipient from the Order card, specification from the Fabric and Sizes cards.", "Nomor surat (kosongkan untuk otomatis)": "Quotation number (empty for automatic)", "Kepada": "To", "(isi brand di kartu Order)": "(fill in the brand on the Order card)", "Spesifikasi otomatis": "Automatic specification", "Spesifikasi tambahan (opsional)": "Extra specification (optional)", "Ditambahkan di bawah spesifikasi otomatis.": "Added below the automatic specification.", "Bahasa surat": "Document language", "Ikuti bahasa aplikasi": "Same as app language", "Syarat khusus order ini": "Terms for this order only", "Kosongkan untuk memakai syarat default. Isi hanya kalau order ini beda.": "Leave empty to use the default terms. Fill in only if this order is different.", "Masa berlaku penawaran (hari)": "Quotation valid for (days)", "Harga sudah termasuk": "Price includes", "Harga belum termasuk": "Price excludes", "Syarat pembayaran": "Payment terms", "Pengiriman dan waktu produksi": "Delivery and production time", "Ketentuan lain": "Other terms", "Hasil": "Result", "Per pcs": "Per pcs", "Total satu order": "Order total", "Jumlah": "Quantity", "Total harga": "Total price", "PDF dan cetak": "PDF and print", "Bagikan hasilnya ke brand atau simpan sebagai PDF.": "Share with the brand or save as PDF.", "Isi PDF": "PDF content", "Quotation": "Quotation", "Lihat preview": "Preview", "Bagikan PDF": "Share PDF", "Simpan ke File": "Save to Files", "Cetak": "Print", "Simpan": "Save", "Tutup": "Close"};
+  var EN_RE = [[/^Masuk (.+)$/, "Sign in to $1"],[/^Peran: Marketing$/, "Role: Marketing"],[/^Peran: Admin$/, "Role: Admin"],[/^Peran: Owner$/, "Role: Owner"],[/^Masukkan PIN (.+)$/, "Enter $1 PIN"],[/^Diubah (.+)$/, "Edited $1"],[/^Harga jual (FOB|CMT)$/, "Selling price $1"],[/^Total (Rp [\d.]+) untuk ([\d.]+) pcs$/, "Total $1 for $2 pcs"],[/^(\d)\. Bahan$/, "$1. Fabric"],[/^Titik (\d+)$/, "Placement $1"],[/^Harga sablon\/bordir titik ([\d, ]+) belum ada di daftar harga, jadi harga ini belum termasuk sablon\/bordir\. Isi dulu Daftar harga embellishment\.$/, "No print/embroidery price for placement $1 yet, so this price does not include it. Fill in the embellishment price list first."],[/^Harga (.+) ukuran (.+) belum ada\.$/, "No price yet for $1, size $2."],[/^Total warna ini:$/, "Total for this color:"],[/^Total (.+):$/, "Total $1:"],[/^(.+) · tanpa brand$/, "$1 · no brand"],[/^Kain \((\d+) g\)$/, "Fabric ($1 g)"],[/^Nama tanda tangan pihak kedua: (.+?)( \(pihak brand\))?$/, "Second signatory: $1"]];
+  function trStr(t) {
+    var k = String(t || '').trim(); if (!k) return null;
+    var v = Object.prototype.hasOwnProperty.call(EN, k) ? EN[k] : null;
+    for (var i = 0; v === null && i < EN_RE.length; i++) if (EN_RE[i][0].test(k)) v = k.replace(EN_RE[i][0], EN_RE[i][1]);
+    return v === null || v === k ? null : t.replace(k, v);
+  }
+  function trTree(root) {
+    if (LANG !== 'en' || !root) return;
+    if (root.nodeType === 3) { var p = root.parentElement; if (p && !p.closest('#sheet, #pv-holder, script, style')) { var v = trStr(root.nodeValue); if (v !== null) root.nodeValue = v; } return; }
+    if (root.nodeType !== 1 || root.closest('#sheet, #pv-holder, script, style')) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nd, list = [];
+    while ((nd = w.nextNode())) list.push(nd);
+    list.forEach(trTree);
+    var ph = root.querySelectorAll ? root.querySelectorAll('[placeholder]') : [];
+    for (var i = 0; i < ph.length; i++) { var pv = trStr(ph[i].placeholder); if (pv !== null) ph[i].placeholder = pv; }
+  }
+  function setLang(l) { try { localStorage.setItem('pandera-lang', l); } catch (e) {} location.reload(); }
+  if (LANG === 'en') {
+    trTree(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') trTree(m.target); else for (var i = 0; i < m.addedNodes.length; i++) trTree(m.addedNodes[i]); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
   /* ---------- Peran: Marketing, Admin, Owner ---------- */
   // Disimpan per HP, berlaku untuk semua usaha. PIN hanya menyembunyikan tampilan, bukan pengamanan data.
   var ROLES = [['mkt', 'Marketing', 'Hitung harga dan surat penawaran. Laba, HPP, gaji, dan piutang tidak terlihat.'],
@@ -483,7 +514,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     ['bordir', 'Bordir komputer', 'Bordir', 0], ['bordir3d', 'Bordir timbul 3D', 'Bordir', 0], ['chenille', 'Bordir handuk / chenille', 'Bordir', 0], ['patch', 'Patch / emblem bordir', 'Bordir', 0], ['pvc', 'Patch rubber (PVC)', 'Lainnya', 0]]
     .map(function (x) { return { id: x[0], n: x[1], g: x[2], warna: !!x[3], A6: 0, A5: 0, A4: 0, A3: 0, A2: 0, cm2: 0 }; });
   var DEF = {
-    nama: 'Plain T-shirt, combed 24s', brand: '',
+    nama: 'Plain T-shirt, combed 24s', brand: '', qLang: '',
     usaha: 'Pandera Garmenindo', alamat: 'Jl. Katapang Andir, Kec. Baleendah, Andir, Kec. Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40258', telp: '0813-1122-5222', nomor: '', up: '', spek: '', berlaku: 0,
     termasuk: '', belum: '', bayar: '', kirim: '', ketentuan: '', termsMig: false,
     tBerlaku: 14, tTermasuk: '', tBelum: 'Labels and hangtags (supplied by buyer), shipping cost.',
@@ -1179,9 +1210,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function fieldHTML(f) {
     var key = f[0], label = f[1], kind = f[2], hint = f[3];
-    var h = '<div class="field' + (kind === 'area' || kind === 'pdf' || kind === 'ttbsel' || kind === 'kwsel' || kind === 'kmode' || kind === 'satuan' || kind === 'vendor' || kind === 'povendor' || kind === 'bsrc' || kind === 'toko' || kind === 'bahansel' || kind === 'warna' || kind === 'pmmodel' || kind === 'cmode' || kind === 'dlvsel' || key === 'sizes' ? ' full' : '') + '"><label for="f-' + key + '">' + esc(label) + '</label>';
+    var h = '<div class="field' + (kind === 'area' || kind === 'pdf' || kind === 'qlang' || kind === 'ttbsel' || kind === 'kwsel' || kind === 'kmode' || kind === 'satuan' || kind === 'vendor' || kind === 'povendor' || kind === 'bsrc' || kind === 'toko' || kind === 'bahansel' || kind === 'warna' || kind === 'pmmodel' || kind === 'cmode' || kind === 'dlvsel' || key === 'sizes' ? ' full' : '') + '"><label for="f-' + key + '">' + esc(label) + '</label>';
     if (kind === 'mode') h += selectHTML(key, MODES);
     else if (kind === 'pdf') h += selectHTML(key, pdfModesFor(ROLE, PDFMODES));
+    else if (kind === 'qlang') h += selectHTML(key, [['', 'Ikuti bahasa aplikasi'], ['id', 'Bahasa Indonesia'], ['en', 'English']]);
     else if (kind === 'check') return '<label class="chk"><input type="checkbox" id="f-' + key + '" data-k="' + key + '"' + (state[key] ? ' checked' : '') + '> ' + esc(label) + '</label>';
     else if (kind === 'dlvsel') h += '<select id="f-' + key + '" data-k="' + key + '"></select>';
     else if (kind === 'ttbsel' || kind === 'kwsel') h += '<select id="f-' + key + '" data-k="' + key + '"></select>';
@@ -1228,9 +1260,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function embTekById(id) { var r = null; (state.embTek || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
   function embUkText(t) { return t.uk === 'cm' ? fmtIn(t.w || 0) + ' x ' + fmtIn(t.h || 0) + ' cm' : t.uk; }
-  function embLabel(t) {
+  function embLabel(t, lang) {
     var tk = embTekById(t.tek); if (!tk) return 'Embellishment';
-    return tk.n + ' ' + embUkText(t) + (tk.warna && (t.warna || 1) > 1 ? ' ' + Math.round(t.warna) + ' warna' : '') + (t.pos ? ', ' + t.pos : '');
+    var nm = lang === 'en' && EN[tk.n] ? EN[tk.n] : tk.n;
+    return nm + ' ' + embUkText(t) + (tk.warna && (t.warna || 1) > 1 ? ' ' + Math.round(t.warna) + (lang === 'en' ? ' colors' : ' warna') : '') + (t.pos ? ', ' + t.pos : '');
   }
   function embTekOptions(sel) {
     var g = {}, order = [];
@@ -2222,7 +2255,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         fieldHTML(['consMode', 'Cara hitung kebutuhan kain', 'cmode']) +
         '<div id="efis-box">' + fieldHTML(['efis', 'Efisiensi marker (%)', null, 'Bagian kain yang jadi potongan. 80% berarti sisa potong 20%. Lihat angka efisiensi di Marker Puzzle.']) + '</div>' +
         '<div id="mkmax-box">' + fieldHTML(['mkMax', 'Panjang meja potong (m)', null, 'Marker tidak dibuat lebih panjang dari ini. Kalau tidak muat, ukuran dibagi ke beberapa marker. Isi 0 kalau bebas.']) + '</div>' +
-        '<div id="kat-marker"></div>' +
+        '<div id="kat-marker" class="r-staff"></div>' +
         fieldHTML(['rol', 'Berat satu roll kain (kg)']) +
         '<div id="kat-sum" class="r-staff"></div></div>' +
         '<div id="bahan-man" class="r-staff">' + fieldHTML(['satuan', 'Kain dibeli per', 'satuan']) +
@@ -2281,7 +2314,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       ['targetPct', 'Target laba bersih (%)', null, 'Untuk CMT, persen dihitung dari biaya pengerjaan saja, jadi labanya kecil. Untuk CMT lebih aman pakai Rupiah per pcs.']
     ], '', 'c-target');
     h += card('Surat penawaran', 'Kop surat dan syarat diambil dari default usaha. Kepada dan u.p. dari kartu Order, spesifikasi dari kartu Bahan dan ukuran.', [
-      ['nomor', 'Nomor surat (kosongkan untuk otomatis)', 'text']
+      ['nomor', 'Nomor surat (kosongkan untuk otomatis)', 'text'], ['qLang', 'Bahasa surat', 'qlang']
     ], '<div class="field full"><label>Kepada</label><div class="hint" id="q-to"></div></div>' +
       '<div class="field full"><label>Spesifikasi otomatis</label><div class="hint" id="q-spek" style="white-space:pre-line"></div></div>' +
       fieldHTML(['spek', 'Spesifikasi tambahan (opsional)', 'area', 'Ditambahkan di bawah spesifikasi otomatis.', 'Misal: sablon DTF depan A4, label leher, packing per pcs']) +
@@ -2636,27 +2669,36 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   // Semua produk di dokumen: order ini + order yang ditautkan.
   // Spesifikasi untuk dokumen: bahan dari kartu Bahan, warna dan ukuran dari rincian, lalu tambahan dari kartu Surat penawaran.
-  function spekText(sep) {
+  function spekText(sep, lang) {
+    var L = DOCL[lang || 'en'];
     var out = [], b = scheme === 'FOB' && state.bahanSrc === 'katalog' ? bahanById(state.bahanSel) : null;
-    if (b) out.push('Fabric: ' + b.n + (state.gsm > 0 ? ', ' + state.gsm + ' gsm' : ''));
+    if (b) out.push(L.fab + ': ' + b.n + (state.gsm > 0 ? ', ' + state.gsm + ' gsm' : ''));
     var w = (state.grid || []).map(function (r) { return String(r.w || '').trim(); }).filter(Boolean);
-    if (w.length) out.push('Colors: ' + w.join(', '));
-    var sz = sizeList(); if (sz.length) out.push('Sizes: ' + sz.join(', '));
-    var em = (state.emb || []).filter(function (t) { return embTekById(t.tek); }).map(embLabel);
-    if (em.length) out.push('Embellishment: ' + em.join('; '));
+    if (w.length) out.push(L.colors + ': ' + w.join(', '));
+    var sz = sizeList(); if (sz.length) out.push(L.sz + ': ' + sz.join(', '));
+    var em = (state.emb || []).filter(function (t) { return embTekById(t.tek); }).map(function (t) { return embLabel(t, lang || 'en'); });
+    if (em.length) out.push(L.emb + ': ' + em.join('; '));
     var ex = String(state.spek || '').trim(); if (ex && ex !== 'Combed 24s, sizes S-XXL') out.push(ex);
     return out.join(sep || '\n');
   }
-  function termOf(k, tk) { var v = state[k]; return v && String(v).trim() ? v : state[tk]; }
+  function termOf(k, tk, lang) {
+    var v = state[k]; if (v && String(v).trim()) return v;
+    // Syarat default bawaan (Inggris) diganti versi Indonesia kalau surat berbahasa Indonesia.
+    return lang === 'id' && state[tk] === DEF[tk] && ID_TERMS[tk] ? ID_TERMS[tk] : state[tk];
+  }
+  var DOCL = {"en": {"title": "QUOTATION", "no": "No.", "date": "Date", "valid": "Valid until", "to": "To", "attn": "Attn: ", "subject": "Subject", "subj": "Price quotation for ", "product": "Product", "spec": "Specification", "qty": "Quantity", "unit": "Unit price", "total": "Total", "grand": "Grand total", "tq": "Total quantity", "avg": "Average price / pcs", "sizes": "Size breakdown", "color": "Color", "inc": "Price includes", "exc": "Price excludes", "pay": "Payment terms", "dlv": "Delivery and production time", "other": "Other terms", "sinc": "Sincerely,", "appr": "Approved by,", "name": "(Name and date)", "tel": "Tel/WhatsApp", "loc": "en-GB", "num": "en-US", "fab": "Fabric", "colors": "Colors", "sz": "Sizes", "emb": "Embellishment", "warna": " colors", "incFob": "Fabric, rib, cutting, making, trimming, and packaging plastic.", "incCmt": "Cutting, making, and trimming services and packaging plastic. Fabric is supplied by the buyer."}, "id": {"title": "SURAT PENAWARAN HARGA", "no": "No.", "date": "Tanggal", "valid": "Berlaku sampai", "to": "Kepada", "attn": "u.p. ", "subject": "Perihal", "subj": "Penawaran harga ", "product": "Produk", "spec": "Spesifikasi", "qty": "Jumlah", "unit": "Harga satuan", "total": "Total", "grand": "Total keseluruhan", "tq": "Jumlah total", "avg": "Harga rata-rata / pcs", "sizes": "Rincian ukuran", "color": "Warna", "inc": "Harga sudah termasuk", "exc": "Harga belum termasuk", "pay": "Syarat pembayaran", "dlv": "Pengiriman dan waktu produksi", "other": "Ketentuan lain", "sinc": "Hormat kami,", "appr": "Disetujui oleh,", "name": "(Nama dan tanggal)", "tel": "Telp/WhatsApp", "loc": "id-ID", "num": "id-ID", "fab": "Bahan", "colors": "Warna", "sz": "Ukuran", "emb": "Sablon/bordir", "warna": " warna", "incFob": "Kain, rib, potong, jahit, finishing, dan plastik kemasan.", "incCmt": "Jasa potong, jahit, dan finishing serta plastik kemasan. Kain disediakan oleh pemesan."}};
+  var ID_TERMS = {"tBelum": "Label dan hangtag (dari pemesan), ongkos kirim.", "tBayar": "Pembayaran tiap pengiriman, transfer paling lambat hari Sabtu.", "tKirim": "Pengiriman tiap hari Jumat. Waktu produksi disepakati setelah PO diterima dan bahan siap.", "tKetentuan": "Toleransi jumlah +/- 3%. Order yang dibatalkan setelah kain dibeli, biaya kain ditanggung pemesan. Perubahan warna, ukuran, atau jumlah disepakati tertulis sebelum produksi."};
+  // Bahasa surat penawaran: pilihan per order, atau ikut bahasa aplikasi.
+  function docLang() { return state.qLang === 'id' || state.qLang === 'en' ? state.qLang : LANG; }
   function renderQuoteBox() {
     var to = document.getElementById('q-to'), sp = document.getElementById('q-spek');
     if (to) to.textContent = (state.brand || '(isi brand di kartu Order)') + (state.up ? ', u.p. ' + state.up : '');
-    if (sp) { var t = spekText(); sp.textContent = t || '(belum ada: pilih bahan dan isi rincian ukuran)'; }
+    if (sp) { var t = spekText('\n', docLang()); sp.textContent = t || '(belum ada: pilih bahan dan isi rincian ukuran)'; }
   }
-  function productItems(en) {
+  function productItems(en, lang) {
     function one() {
       var c = calc(state, scheme);
-      return { produk: state.nama || '-', spek: spekText(), qtyN: state.qty, harga: c.harga, total: c.omzet,
+      return { produk: state.nama || '-', spek: spekText('\n', lang), qtyN: state.qty, harga: c.harga, total: c.omzet,
         sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, true, en) : null };
     }
     var list = [one()];
@@ -2679,23 +2721,23 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
 
   function quoteData() {
-    var c = calc(state, scheme), fob = scheme === 'FOB', now = new Date();
-    function dt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
-    function en(x) { return isFinite(x) ? Math.round(x).toLocaleString('en-US') : '-'; }
+    var c = calc(state, scheme), fob = scheme === 'FOB', now = new Date(), lg = docLang(), L = DOCL[lg];
+    function dt(d) { return d.toLocaleDateString(L.loc, { day: 'numeric', month: 'long', year: 'numeric' }); }
+    function en(x) { return isFinite(x) ? Math.round(x).toLocaleString(L.num) : '-'; }
     function pad(x) { return (x < 10 ? '0' : '') + x; }
     var berlaku = state.berlaku > 0 ? state.berlaku : (state.tBerlaku || 0);
     var until = new Date(now.getTime() + berlaku * 86400000);
-    var termasuk = termOf('termasuk', 'tTermasuk') || (fob ? 'Fabric, rib, cutting, making, trimming, and packaging plastic.' : 'Cutting, making, and trimming services and packaging plastic. Fabric is supplied by the buyer.');
-    return {
+    var termasuk = termOf('termasuk', 'tTermasuk', lg) || (fob ? L.incFob : L.incCmt);
+    return { L: L,
       usaha: state.usaha, alamat: state.alamat, telp: state.telp,
       nomor: state.nomor || ('QT-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate())),
       tanggal: dt(now), berlaku: berlaku > 0 ? dt(until) : '',
       kepada: state.brand || '-', up: state.up,
-      perihal: 'Price quotation for ' + productItems(en).map(function (x) { return x.produk; }).join(', ') + ' (' + scheme + ')',
-      items: productItems(en).map(function (x) { return { produk: x.produk, spek: x.spek, qtyN: x.qtyN, qty: en(x.qtyN) + ' pcs', harga: 'Rp ' + en(x.harga), total: 'Rp ' + en(x.total), totalN: x.total, sizes: x.sizes }; }),
-      produk: state.nama || '-', spek: spekText(), qty: en(state.qty) + ' pcs', harga: 'Rp ' + en(c.harga), total: 'Rp ' + en(c.omzet),
-      notes: [['Price includes', termasuk], ['Price excludes', termOf('belum', 'tBelum')], ['Payment terms', termOf('bayar', 'tBayar')],
-        ['Delivery and production time', termOf('kirim', 'tKirim')], ['Other terms', termOf('ketentuan', 'tKetentuan')]].filter(function (x) { return x[1] && String(x[1]).trim(); }),
+      perihal: L.subj + productItems(en, lg).map(function (x) { return x.produk; }).join(', ') + ' (' + scheme + ')',
+      items: productItems(en, lg).map(function (x) { return { produk: x.produk, spek: x.spek, qtyN: x.qtyN, qty: en(x.qtyN) + ' pcs', harga: 'Rp ' + en(x.harga), total: 'Rp ' + en(x.total), totalN: x.total, sizes: x.sizes }; }),
+      produk: state.nama || '-', spek: spekText('\n', lg), qty: en(state.qty) + ' pcs', harga: 'Rp ' + en(c.harga), total: 'Rp ' + en(c.omzet),
+      notes: [[L.inc, termasuk], [L.exc, termOf('belum', 'tBelum', lg)], [L.pay, termOf('bayar', 'tBayar', lg)],
+        [L.dlv, termOf('kirim', 'tKirim', lg)], [L.other, termOf('ketentuan', 'tKetentuan', lg)]].filter(function (x) { return x[1] && String(x[1]).trim(); }),
       ttd: state.ttd || state.usaha, ttdImg: state.ttdImg, sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, true, en) : null
     };
   }
@@ -3529,16 +3571,17 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     doc.text(q.usaha || '', kx, ky); ky += 5.5;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(60);
     if (q.alamat) { var al = doc.splitTextToSize(q.alamat, R - kx); doc.text(al, kx, ky); ky += al.length * 4.6; }
-    if (q.telp) { doc.text('Tel/WhatsApp: ' + q.telp, kx, ky); ky += 4.6; }
+    var Q = q.L || DOCL.en;
+    if (q.telp) { doc.text(Q.tel + ': ' + q.telp, kx, ky); ky += 4.6; }
     y = Math.max(y + lh, ky) + 4;
     doc.setDrawColor(B[0], B[1], B[2]); doc.setLineWidth(1); doc.line(L, y, R, y); y += 11;
 
     doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(0);
-    doc.text('QUOTATION', L, y); y += 8;
-    var meta = [['No.', q.nomor], ['Date', q.tanggal]];
-    if (q.berlaku) meta.push(['Valid until', q.berlaku]);
-    meta.push(['To', q.kepada + (q.up ? ' (Attn: ' + q.up + ')' : '')]);
-    meta.push(['Subject', q.perihal]);
+    doc.text(Q.title, L, y); y += 8;
+    var meta = [[Q.no, q.nomor], [Q.date, q.tanggal]];
+    if (q.berlaku) meta.push([Q.valid, q.berlaku]);
+    meta.push([Q.to, q.kepada + (q.up ? ' (' + Q.attn + q.up + ')' : '')]);
+    meta.push([Q.subject, q.perihal]);
     doc.setFontSize(10);
     meta.forEach(function (m) {
       doc.setFont('helvetica', 'normal'); doc.setTextColor(110); doc.text(m[0], L, y);
@@ -3550,8 +3593,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
 
     doc.setFillColor(B[0], B[1], B[2]); doc.rect(L, y - 5, W, 8, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(255);
-    doc.text('Product', L + 2, y); doc.text('Specification', L + 46, y);
-    doc.text('Quantity', L + 108, y, { align: 'right' }); doc.text('Unit price', L + 138, y, { align: 'right' }); doc.text('Total', L + 172, y, { align: 'right' });
+    doc.text(Q.product, L + 2, y); doc.text(Q.spec, L + 46, y);
+    doc.text(Q.qty, L + 108, y, { align: 'right' }); doc.text(Q.unit, L + 138, y, { align: 'right' }); doc.text(Q.total, L + 172, y, { align: 'right' });
     y += 8;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(0);
     q.items.forEach(function (it) {
@@ -3565,21 +3608,21 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     });
     if (q.items.length > 1) {
       var gt = q.items.reduce(function (a, it) { return a + it.totalN; }, 0);
-      doc.setFont('helvetica', 'bold'); doc.text('Grand total', L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt).toLocaleString('en-US'), L + 172, y, { align: 'right' }); y += 5.5;
+      doc.setFont('helvetica', 'bold'); doc.text(Q.grand, L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt).toLocaleString(Q.num), L + 172, y, { align: 'right' }); y += 5.5;
       var tq = q.items.reduce(function (a, it) { return a + (it.qtyN || 0); }, 0);
       if (tq > 0) {
         doc.setFont('helvetica', 'normal'); doc.setTextColor(60);
-        doc.text('Total quantity', L + 138, y, { align: 'right' }); doc.text(Math.round(tq).toLocaleString('en-US') + ' pcs', L + 172, y, { align: 'right' }); y += 5.5;
+        doc.text(Q.tq, L + 138, y, { align: 'right' }); doc.text(Math.round(tq).toLocaleString(Q.num) + ' pcs', L + 172, y, { align: 'right' }); y += 5.5;
         doc.setFont('helvetica', 'bold'); doc.setTextColor(0);
-        doc.text('Average price / pcs', L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt / tq).toLocaleString('en-US'), L + 172, y, { align: 'right' }); y += 4;
+        doc.text(Q.avg, L + 138, y, { align: 'right' }); doc.text('Rp ' + Math.round(gt / tq).toLocaleString(Q.num), L + 172, y, { align: 'right' }); y += 4;
       }
     }
     y += 4;
     q.items.forEach(function (it) {
       if (!it.sizes) return;
       doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(0);
-      doc.text('Size breakdown' + (q.items.length > 1 ? ': ' + it.produk : ''), L, y); y += 7;
-      y = tablePdf(doc, it.sizes, y, L, R, ['Color'].concat(it.sizes.head.slice(1))) + 2;
+      doc.text(Q.sizes + (q.items.length > 1 ? ': ' + it.produk : ''), L, y); y += 7;
+      y = tablePdf(doc, it.sizes, y, L, R, [Q.color].concat(it.sizes.head.slice(1))) + 2;
     });
 
     q.notes.forEach(function (nt) {
@@ -3592,7 +3635,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
 
     if (y > 232) { doc.addPage(); y = 22; }
     y += 6; doc.setTextColor(0); doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-    doc.text('Sincerely,', L, y); doc.text('Approved by,', R - 60, y);
+    doc.text(Q.sinc, L, y); doc.text(Q.appr, R - 60, y);
     if (q.ttdImg) {
       try {
         var tp = doc.getImageProperties(q.ttdImg), tw = 45, th = tw * tp.height / tp.width;
@@ -3603,29 +3646,30 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     y += 26; doc.setDrawColor(0); doc.setLineWidth(0.3);
     doc.line(L, y - 5, L + 55, y - 5); doc.line(R - 60, y - 5, R, y - 5);
     doc.setFont('helvetica', 'bold'); doc.text(q.ttd || '', L, y);
-    doc.setFont('helvetica', 'normal'); doc.text(T2('brand', '(Name and date)'), R - 60, y);
+    doc.setFont('helvetica', 'normal'); doc.text(T2('brand', Q.name), R - 60, y);
     return doc;
   }
 
   function quoteHTML(q) {
+    var Q = q.L || DOCL.en;
     function br(t) { return esc(t || '').replace(/\n/g, '<br>'); }
     var h = '<div class="kop">' + kopImg() + '<div class="a"><b>' + esc(q.usaha || '') + '</b>' +
-      (q.alamat ? '<br>' + br(q.alamat) : '') + (q.telp ? '<br>Tel/WhatsApp: ' + esc(q.telp) : '') + '</div></div>';
-    h += '<h1>QUOTATION</h1>';
-    h += '<div class="m"><b>No.</b>' + esc(q.nomor) + '</div><div class="m"><b>Date</b>' + esc(q.tanggal) + '</div>';
-    if (q.berlaku) h += '<div class="m"><b>Valid until</b>' + esc(q.berlaku) + '</div>';
-    h += '<div class="m"><b>To</b>' + esc(q.kepada + (q.up ? ' (Attn: ' + q.up + ')' : '')) + '</div>';
-    h += '<div class="m"><b>Subject</b>' + esc(q.perihal) + '</div>';
-    h += '<table class="q"><thead><tr><th>Product</th><th>Specification</th><th style="text-align:right">Quantity</th><th style="text-align:right">Unit price</th><th style="text-align:right">Total</th></tr></thead><tbody>' +
+      (q.alamat ? '<br>' + br(q.alamat) : '') + (q.telp ? '<br>' + esc(Q.tel) + ': ' + esc(q.telp) : '') + '</div></div>';
+    h += '<h1>' + esc(Q.title) + '</h1>';
+    h += '<div class="m"><b>' + esc(Q.no) + '</b>' + esc(q.nomor) + '</div><div class="m"><b>' + esc(Q.date) + '</b>' + esc(q.tanggal) + '</div>';
+    if (q.berlaku) h += '<div class="m"><b>' + esc(Q.valid) + '</b>' + esc(q.berlaku) + '</div>';
+    h += '<div class="m"><b>' + esc(Q.to) + '</b>' + esc(q.kepada + (q.up ? ' (' + Q.attn + q.up + ')' : '')) + '</div>';
+    h += '<div class="m"><b>' + esc(Q.subject) + '</b>' + esc(q.perihal) + '</div>';
+    h += '<table class="q"><thead><tr><th>' + esc(Q.product) + '</th><th>' + esc(Q.spec) + '</th><th style="text-align:right">' + esc(Q.qty) + '</th><th style="text-align:right">' + esc(Q.unit) + '</th><th style="text-align:right">' + esc(Q.total) + '</th></tr></thead><tbody>' +
       q.items.map(function (it) { return '<tr><td>' + esc(it.produk) + '</td><td>' + br(it.spek || '-') + '</td><td style="text-align:right">' + esc(it.qty) + '</td><td style="text-align:right">' + esc(it.harga) + '</td><td style="text-align:right"><b>' + esc(it.total) + '</b></td></tr>'; }).join('') +
-      (q.items.length > 1 ? '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Grand total</b></td><td style="text-align:right"><b>Rp ' + Math.round(q.items.reduce(function (a, it) { return a + it.totalN; }, 0)).toLocaleString('en-US') + '</b></td></tr>' + (function () {
+      (q.items.length > 1 ? '<tr><td></td><td></td><td></td><td style="text-align:right"><b>' + esc(Q.grand) + '</b></td><td style="text-align:right"><b>Rp ' + Math.round(q.items.reduce(function (a, it) { return a + it.totalN; }, 0)).toLocaleString(Q.num) + '</b></td></tr>' + (function () {
         var gt = q.items.reduce(function (a, it) { return a + it.totalN; }, 0), tq = q.items.reduce(function (a, it) { return a + (it.qtyN || 0); }, 0);
-        return tq > 0 ? '<tr><td></td><td></td><td></td><td style="text-align:right">Total quantity</td><td style="text-align:right">' + Math.round(tq).toLocaleString('en-US') + ' pcs</td></tr>' +
-          '<tr><td></td><td></td><td></td><td style="text-align:right"><b>Average price / pcs</b></td><td style="text-align:right"><b>Rp ' + Math.round(gt / tq).toLocaleString('en-US') + '</b></td></tr>' : '';
+        return tq > 0 ? '<tr><td></td><td></td><td></td><td style="text-align:right">' + esc(Q.tq) + '</td><td style="text-align:right">' + Math.round(tq).toLocaleString(Q.num) + ' pcs</td></tr>' +
+          '<tr><td></td><td></td><td></td><td style="text-align:right"><b>' + esc(Q.avg) + '</b></td><td style="text-align:right"><b>Rp ' + Math.round(gt / tq).toLocaleString(Q.num) + '</b></td></tr>' : '';
       })() : '') + '</tbody></table>';
-    q.items.forEach(function (it) { if (it.sizes) h += '<div class="nt"><b>Size breakdown' + (q.items.length > 1 ? ': ' + esc(it.produk) : '') + '</b></div>' + tableHTML(it.sizes, ['Color'].concat(it.sizes.head.slice(1))); });
+    q.items.forEach(function (it) { if (it.sizes) h += '<div class="nt"><b>' + esc(Q.sizes) + (q.items.length > 1 ? ': ' + esc(it.produk) : '') + '</b></div>' + tableHTML(it.sizes, [Q.color].concat(it.sizes.head.slice(1))); });
     q.notes.forEach(function (nt) { h += '<div class="nt"><b>' + esc(nt[0]) + '</b>' + br(nt[1]) + '</div>'; });
-    h += '<div class="ttd"><div>Sincerely,<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>Approved by,<div class="sp"></div>' + esc(T2('brand', '(Name and date)')) + '</div></div>';
+    h += '<div class="ttd"><div>' + esc(Q.sinc) + '<div class="sp">' + (q.ttdImg ? '<img src="' + q.ttdImg + '" alt="" style="max-height:60px;max-width:180px">' : '') + '</div><b>' + esc(q.ttd || '') + '</b></div><div>' + esc(Q.appr) + '<div class="sp"></div>' + esc(T2('brand', Q.name)) + '</div></div>';
     return h;
   }
 
@@ -3858,6 +3902,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var ps = pins();
     document.getElementById('role-top').hidden = loginMode;
     document.getElementById('role-logo').hidden = !loginMode;
+    document.getElementById('role-lang').hidden = !loginMode;
+    var lb = document.querySelectorAll('#role-lang [data-lang]'); for (var li0 = 0; li0 < lb.length; li0++) lb[li0].setAttribute('aria-pressed', lb[li0].getAttribute('data-lang') === LANG ? 'true' : 'false');
     if (loginMode) { var li = document.getElementById('role-logo-img'); if (li) li.src = LOGOW(); }
     document.getElementById('role-h').textContent = loginMode ? 'Masuk ' + WSLIST[WS] : 'Ganti peran';
     document.getElementById('role-lead').textContent = loginMode ? 'Pilih peran Anda. Admin dan Owner memakai PIN.' : 'Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.';
@@ -4104,6 +4150,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (!t || !t.closest) return;
     if (curView === 'gj' && gjClick(t)) return;
     var wsb = t.closest('[data-ws]'); if (wsb) { pickWs(wsb.getAttribute('data-ws')); return; }
+    var lgb = t.closest('button[data-lang]'); if (lgb) { if (lgb.getAttribute('data-lang') !== LANG) setLang(lgb.getAttribute('data-lang')); return; }
     var rb = t.closest('button[data-role]');
     if (rb) { pickRole(rb.getAttribute('data-role')); return; }
     var ch = t.closest('[data-scheme]');
