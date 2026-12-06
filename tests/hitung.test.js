@@ -21,8 +21,8 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp', 'labaRekap'];
-var ctx = {};
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode'];
+var ctx = { atob: atob, DAY: 864e5 };
 vm.createContext(ctx);
 vm.runInContext(NAMA.map(ambil).join('\n') + '\nthis.F = {' + NAMA.map(function (x) { return x + ':' + x; }).join(',') + '};', ctx);
 var F = ctx.F;
@@ -165,6 +165,60 @@ tes('rekap bulanan: invoice, PO, dan gaji menurut tanggal', function () {
   var kosong = F.labaRekap(list, weeks, '2025-01', ren, function (k) { return k.t; });
   assert.strictEqual(kosong.laba, 0);
   assert.strictEqual(kosong.orders.length, 0);
+});
+
+console.log('\nTimeline produksi');
+// Tahapan dan angka dari timeline NPLUS PO.26L-007 yang dibuat Ibu.
+var TAHAP = [
+  { id: 'a', n: 'Persiapan sablon', t: 'hari', h: 2 },
+  { id: 'b', n: 'Sablon dan pickup harian', t: 'kap', k: 300, harian: 1 },
+  { id: 'c', n: 'Jahit dan finishing', t: 'ikut', h: 5 },
+  { id: 'd', n: 'Labeling, sorting, packing', t: 'hari', h: 3 }
+];
+function ringkas(j) { return j.tahap.map(function (r) { return r.mulai.slice(5) + '/' + r.selesai.slice(5); }).join(' '); }
+tes('jadwal maju sama dengan timeline NPLUS (2 batch)', function () {
+  var r = F.tlRencana(TAHAP, [{ q: 3000 }, { q: 2580, h: { c: 7 } }], '2026-12-05', { sabtu: true, kap: 320 });
+  assert.strictEqual(ringkas(r[0]), '12-05/12-07 12-08/12-18 12-09/12-24 12-25/12-28');
+  assert.strictEqual(r[0].selesai, '2026-12-28');
+  assert.strictEqual(r[1].mulai, '2026-12-28', 'batch 2 mulai di hari terakhir batch 1');
+  assert.strictEqual(ringkas(r[1]), '12-28/12-29 12-30/01-08 12-31/01-16 01-18/01-20');
+  assert.strictEqual(r[1].selesai, '2027-01-20');
+  var h = r[1].tahap[1].harian;
+  assert.strictEqual(h.length, 9);
+  assert.strictEqual(h[8].q, 180, 'hari terakhir sisa 180 pcs');
+});
+tes('Sabtu libur dan Minggu dilewati', function () {
+  var r = F.tlBatchJadwal([{ id: 'a', t: 'hari', h: 2 }], { q: 10 }, '2026-12-05', { sabtu: false });
+  assert.strictEqual(r.tahap[0].mulai + '/' + r.tahap[0].selesai, '2026-12-07/2026-12-08');
+});
+tes('kapasitas dari jumlah penjahit kalau tahap tidak punya kapasitas sendiri', function () {
+  assert.strictEqual(F.tlHari({ t: 'kap', k: 0 }, 5580, 320), 18);
+  assert.strictEqual(F.tlHari({ t: 'kap', k: 300 }, 2580, 320), 9);
+  assert.strictEqual(F.tlHari({ t: 'hari', h: 3 }, 5580, 320), 3);
+});
+tes('target harian dibagi Oversize dulu baru Regular', function () {
+  var per = F.tlBagi([{ n: 'Oversize', q: 4890 }, { n: 'Regular', q: 690 }], [3000, 2580]);
+  assert.strictEqual(per[0].Oversize + '/' + per[0].Regular, '3000/0');
+  assert.strictEqual(per[1].Oversize + '/' + per[1].Regular, '1890/690');
+  var hari = F.tlBagi([{ n: 'Oversize', q: 1890 }, { n: 'Regular', q: 690 }], [300, 300, 300, 300, 300, 300, 300, 300, 180]);
+  assert.strictEqual(hari[6].Oversize + '/' + hari[6].Regular, '90/210', 'sama dengan 6 Januari di file Ibu');
+});
+tes('status tahap dan selisih hari kerja', function () {
+  var r = { mulai: '2026-12-08', selesai: '2026-12-18' };
+  assert.strictEqual(F.tlSt('2026-12-18', r, '2026-12-20'), 'selesai');
+  assert.strictEqual(F.tlSt(undefined, r, '2026-12-20'), 'telat');
+  assert.strictEqual(F.tlSt(undefined, r, '2026-12-10'), 'jalan');
+  assert.strictEqual(F.tlSt(undefined, r, '2026-12-01'), '');
+  assert.strictEqual(F.tlSelisih('2026-12-25', '2026-12-28', true), 2);
+  assert.strictEqual(F.tlSelisih('2026-12-25', '2026-12-28', false), 1);
+});
+tes('kode PO dari Claude terbaca', function () {
+  var data = { brand: 'NPLUS', po: 'PO.26L-007', sizes: ['M', 'L'], grid: [{ w: 'Oversize Black', q: { M: 528, L: 1125 } }] };
+  var kode = 'PANDERA-PO:' + Buffer.from(JSON.stringify(data), 'utf8').toString('base64');
+  assert.strictEqual(JSON.stringify(F.tlDecode(kode)), JSON.stringify(data));
+  assert.strictEqual(JSON.stringify(F.tlDecode(kode.slice(0, 30) + '\n ' + kode.slice(30))), JSON.stringify(data), 'spasi dan baris baru diabaikan');
+  assert.strictEqual(F.tlDecode('{"brand":"X"}').brand, 'X');
+  assert.strictEqual(F.tlDecode('ngawur'), null);
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');

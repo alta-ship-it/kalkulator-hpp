@@ -453,6 +453,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     pokVendor: '', pokNomor: '', pokItems: [], pokBayar: 'Pembayaran 30 hari setelah barang diterima, transfer bank.', pokKirim: '', pokCatatan: 'Warna dan kualitas sesuai sampel yang disetujui. Barang yang tidak sesuai dikembalikan.',
     ttb: [], ttbSel: '', kwSel: '', kwNos: {}, kwFrom: '', kwAmount: 0, kwFor: '', kwKota: 'Bandung',
     samples: [],
+    tl: [], tlPo: '', tlKirim: '', tlMulai: '', tlBatch: [], tlH: {}, tlDone: {}, tlTpl: [], tlOrang: 4, tlPcs: 80, tlSabtu: true,
     pls: [], plSel: '',
     gaji: null, ttd2: {}, logo: '', logoRatio: 0,
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
@@ -485,7 +486,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var s = {}, k;
     for (k in DEF) s[k] = DEF[k];
     s.custom = DEF.custom.map(function (c) { return { n: c.n, v: c.v, by: c.by }; });
-    s.vendors = []; s.tokos = []; s.bahans = []; s.pmChart = {}; s.pmParams = {}; s.rasio = {}; s.grid = []; s.dlv = []; s.poNos = {}; s.seq = { QT: 0, INV: 0, PO: 0, SJ: 0 };
+    s.vendors = []; s.tokos = []; s.bahans = []; s.pmChart = {}; s.pmParams = {}; s.rasio = {}; s.grid = []; s.dlv = []; s.tl = []; s.tlTpl = []; s.tlBatch = []; s.tlH = {}; s.tlDone = {}; s.poNos = {}; s.seq = { QT: 0, INV: 0, PO: 0, SJ: 0 };
     return s;
   }
   function raw0() { try { return !!localStorage.getItem(STORE); } catch (e) { return false; } }
@@ -521,7 +522,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['mkMax', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -634,7 +635,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     ['brand', 'up', 'brandAlamat', 'nomor', 'invNo', 'invPoRef', 'poNomor', 'sjSel', 'invDlv', 'poVendor', 'spek', 'termasuk', 'belum', 'bayar', 'kirim', 'ketentuan'].forEach(function (k) { keep[k] = ''; });
     keep.berlaku = 0;
     keep.invQty = 0; keep.invDP = 0; keep.hargaFix = 0; keep.dlv = []; keep.poNos = {}; keep.qty = DEF.qty;
-    keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
+    keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.tl = []; keep.tlPo = ''; keep.tlKirim = ''; keep.tlMulai = ''; keep.tlBatch = []; keep.tlH = {}; keep.tlDone = {}; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
     if (sch === 'FOB') keep.bahanSrc = 'katalog';
     for (var k in keep) state[k] = keep[k];
     orders.list.unshift({ id: state.orderId, upd: Date.now(), d: perOrder(state) });
@@ -823,6 +824,17 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     r.readAsText(f);
   }
 
+  function tlBadge(d, q, sent) {
+    var plan = tlPlan(d); if (!plan) return d.tlKirim ? '<span>Kirim ' + esc(tlFmt(d.tlKirim)) + '</span><br>' : '';
+    var last = plan[plan.length - 1].selesai, h = '<span>Packing selesai ' + esc(tlFmt(last));
+    if (d.tlKirim) h += last > d.tlKirim ? ' · <span class="bad">lewat tanggal kirim ' + esc(tlFmt(d.tlKirim)) + '</span>' : ' · kirim ' + esc(tlFmt(d.tlKirim));
+    if (sent < q) {
+      var bs = tlBatches(d), tl = (d.tl || []).map(tlNorm), today = todayIso(), late = 0;
+      plan.forEach(function (p, i) { p.tahap.forEach(function (r) { if (tlSt((bs[i].done || {})[r.id], r, today) === 'telat') late++; }); });
+      if (late) h += ' · <span class="bad">' + n(late) + ' tahap telat</span>';
+    }
+    return h + '</span><br>';
+  }
   function renderOrders() {
     var box = document.getElementById('order-list');
     if (!box) return;
@@ -833,6 +845,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       return '<div class="orow' + (o.id === state.orderId ? ' cur' : '') + '"><button type="button" class="oopen" data-oopen="' + esc(o.id) + '">' +
         '<b>' + esc(d.brand || 'Tanpa brand') + '</b> <span class="badge sm">' + esc(d.scheme || '-') + '</span><br>' +
         '<span>' + esc(d.nama || '-') + ' · ' + n(q) + ' pcs' + (sent ? ' · terkirim ' + n(sent) : '') + '</span><br>' +
+        tlBadge(d, q, sent) +
         '<small>Diubah ' + new Date(o.upd).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + '</small></button>' +
         '<button type="button" class="x" data-odel="' + esc(o.id) + '" aria-label="Hapus order">&times;</button></div>';
     }).join('');
@@ -1666,6 +1679,214 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     }).catch(function () {});
   }
 
+  /* ---------- Timeline produksi ---------- */
+  // Jenis tahap: 'hari' = lama tetap; 'kap' = jumlah pcs dibagi kapasitas per hari (k; 0 = jumlah penjahit x pcs per orang);
+  // 'ikut' = jalan bareng tahap sebelumnya (mulai sehari setelahnya, selesai h hari kerja setelah tahap sebelumnya selesai).
+  var TL_DEF = [
+    { n: 'Persiapan sablon dan cutting', t: 'hari', h: 2 },
+    { n: 'Sablon dan pickup harian', t: 'kap', k: 300, harian: 1 },
+    { n: 'Jahit dan finishing (bertahap)', t: 'ikut', h: 5 },
+    { n: 'Labeling, sorting, packing', t: 'hari', h: 3 }
+  ];
+  var DAY = 864e5;
+  function tlD(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? Date.UTC(+p[0], +p[1] - 1, +p[2]) : NaN; }
+  function tlIso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function tlKerja(t, sabtu) { var d = new Date(t).getUTCDay(); return d !== 0 && (sabtu || d !== 6); }
+  function tlMaju1(t, sabtu) { t += DAY; while (!tlKerja(t, sabtu)) t += DAY; return t; }
+  // Tanggal selesai kalau tahap mulai di t (hari kerja) dan butuh h hari kerja.
+  function tlTambah(t, h, sabtu) { for (var k = 1; k < h; k++) t = tlMaju1(t, sabtu); return t; }
+  function tlHari(s, q, kap) {
+    if (s.t === 'kap') return Math.max(1, Math.ceil((+q || 0) / Math.max(1, +s.k || +kap || 1)));
+    return Math.max(0, Math.round(+s.h || 0));
+  }
+  // Jadwal maju satu batch. stages: tahapan order; b: { q, mulai, h: { id: lama khusus batch } }; mulai: tanggal ISO.
+  function tlBatchJadwal(stages, b, mulai, o) {
+    var t = tlD(mulai), out = [], prev = null;
+    if (isNaN(t)) return null;
+    while (!tlKerja(t, o.sabtu)) t += DAY;
+    var cur = t;
+    stages.forEach(function (s) {
+      var ov = b.h && b.h[s.id], h = ov != null && ov !== '' ? Math.max(0, Math.round(+ov)) : tlHari(s, b.q, o.kap), a, z;
+      if (s.t === 'ikut' && prev) {
+        a = prev.h ? tlMaju1(prev.a, o.sabtu) : prev.a; if (a > prev.z) a = prev.z;
+        z = h ? tlTambah(tlMaju1(prev.z, o.sabtu), h, o.sabtu) : prev.z;
+      } else if (!h) { a = z = prev ? prev.z : cur; }
+      else { a = cur; z = tlTambah(cur, h, o.sabtu); }
+      var r = { id: s.id, h: h, a: a, z: z, mulai: tlIso(a), selesai: tlIso(z) };
+      if (s.harian && h) {
+        var k = s.t === 'kap' ? Math.max(1, +s.k || +o.kap || 1) : Math.ceil((+b.q || 0) / h), sisa = +b.q || 0, d = a, list = [];
+        while (sisa > 0) { var x = Math.min(k, sisa); list.push({ tgl: tlIso(d), q: x }); sisa -= x; d = tlMaju1(d, o.sabtu); }
+        r.harian = list;
+      }
+      out.push(r);
+      if (h) cur = tlMaju1(z, o.sabtu);
+      prev = r;
+    });
+    var end = out.reduce(function (m, r) { return r.z > m ? r.z : m; }, t);
+    return { tahap: out, mulai: tlIso(t), selesai: tlIso(end) };
+  }
+  // Semua batch berurutan. Batch tanpa tanggal mulai mulai di hari terakhir batch sebelumnya.
+  function tlRencana(stages, batches, mulai, o) {
+    var res = [], prev = null;
+    for (var i = 0; i < batches.length; i++) {
+      var b = batches[i], m = b.mulai || (prev ? prev.selesai : mulai), j = tlBatchJadwal(stages, b, m, o);
+      if (!j) return null;
+      res.push(j); prev = j;
+    }
+    return res;
+  }
+  // Bagi jumlah per kelompok (mis. Oversize, Regular) ke batch secara berurutan, lalu ke target harian.
+  function tlBagi(groups, sizes) {
+    var gi = 0, left = groups.length ? groups[0].q : 0;
+    return sizes.map(function (sz) {
+      var row = {}, need = sz;
+      groups.forEach(function (g) { row[g.n] = 0; });
+      while (need > 0 && gi < groups.length) {
+        var x = Math.min(need, left); row[groups[gi].n] += x; need -= x; left -= x;
+        if (left <= 0) { gi++; left = gi < groups.length ? groups[gi].q : 0; }
+      }
+      return row;
+    });
+  }
+  function tlSelisih(a, b, sabtu) {
+    var x = tlD(a), y = tlD(b), c = 0;
+    if (isNaN(x) || isNaN(y)) return 0;
+    for (x += DAY; x <= y; x += DAY) if (tlKerja(x, sabtu)) c++;
+    return c;
+  }
+  function tlSt(done, r, today) { return done ? 'selesai' : r.selesai < today ? 'telat' : r.mulai <= today ? 'jalan' : ''; }
+  // Kode impor PO dari Claude: "PANDERA-PO:" + base64 dari JSON (UTF-8). JSON biasa juga diterima.
+  function tlDecode(code) {
+    var s = String(code || '').trim(), j = null;
+    if (s.charAt(0) === '{') { try { j = JSON.parse(s); } catch (e) { j = null; } return j && typeof j === 'object' ? j : null; }
+    s = s.replace(/^PANDERA-PO:?/i, '').replace(/[^A-Za-z0-9+/=_-]/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    try { j = JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { j = null; }
+    return j && typeof j === 'object' ? j : null;
+  }
+  function tlId() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function tlNorm(s) {
+    var t = s.t || (s.auto ? 'kap' : 'hari');
+    return { id: s.id || tlId(), n: String(s.n || ''), t: t, h: +s.h || 0, k: +s.k || 0, harian: s.harian ? 1 : 0, by: s.by || '' };
+  }
+  function tlTpl() { return (state.tlTpl && state.tlTpl.length ? state.tlTpl : TL_DEF).map(function (s) { var x = tlNorm(s); x.id = tlId(); return x; }); }
+  function tlKap() { return Math.max(1, (+state.tlOrang || 0) * (+state.tlPcs || 0)); }
+  function tlQty(d) { return gridTotal(d.grid) || d.qty || 0; }
+  function tlBatches(d) { var b = d.tlBatch || []; return b.length ? b : [{ q: tlQty(d), mulai: '', h: d.tlH || {}, done: d.tlDone || {} }]; }
+  function tlPlan(d) {
+    var tl = (d.tl || []).map(tlNorm), mulai = d.tlMulai || d.tlPo;
+    if (!tl.length || !mulai) return null;
+    return tlRencana(tl, tlBatches(d), mulai, { sabtu: state.tlSabtu !== false, kap: tlKap() });
+  }
+  function todayIso() { var d = new Date(); return tlIso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); }
+  function tlFmt(iso) { var t = tlD(iso); return isNaN(t) ? '-' : new Date(t).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+  function tlFmtL(iso) { var t = tlD(iso); return isNaN(t) ? '-' : new Date(t).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+  function tlGroups() {
+    var g = [], idx = {};
+    state.grid.forEach(function (r) { var nm = String(r.w || '').trim().split(/\s+/)[0] || 'Semua'; nm = nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase(); if (!(nm in idx)) { idx[nm] = g.length; g.push({ n: nm, q: 0 }); } g[idx[nm]].q += rowTotal(r); });
+    return g;
+  }
+  function tlImport(code) {
+    var j = tlDecode(code);
+    if (!j) { alert('Kode tidak terbaca. Salin ulang seluruh kode dari Claude, mulai dari PANDERA-PO.'); return false; }
+    if ((state.brand || gridTotal(state.grid)) && !confirm('Isi order ini dengan data PO ' + (j.po || '') + '? Brand, produk, ukuran, dan tanggal di order ini diganti. Untuk order baru, kembali ke beranda dan pilih FOB atau CMT dulu.')) return false;
+    var str = function (v) { return v == null ? '' : String(v); };
+    if (j.brand) state.brand = str(j.brand);
+    if (j.nama) state.nama = str(j.nama);
+    if (j.up) state.up = str(j.up);
+    if (j.alamat) state.brandAlamat = str(j.alamat);
+    if (j.po) state.invPoRef = str(j.po);
+    if (j.spek) state.spek = str(j.spek);
+    if (j.tglPo) state.tlPo = str(j.tglPo);
+    state.tlMulai = str(j.mulai || j.tglPo || state.tlMulai);
+    if (j.kirim) state.tlKirim = str(j.kirim);
+    if (Array.isArray(j.sizes) && j.sizes.length) state.sizes = j.sizes.map(str).join(', ');
+    if (Array.isArray(j.grid)) state.grid = j.grid.map(function (r, i) {
+      var q = {}, k; for (k in (r.q || {})) q[k] = parseNum(r.q[k]) || 0;
+      return { id: 'g' + Date.now().toString(36) + i, w: str(r.w), q: q };
+    });
+    syncQty();
+    var tl = tlTpl();
+    (Array.isArray(j.tahap) ? j.tahap : []).forEach(function (x) {
+      if (!x || !x.n) return;
+      var at = -1; tl.forEach(function (s, i) { if (x.after && s.n.toLowerCase().indexOf(String(x.after).toLowerCase()) === 0) at = i; });
+      var ns = tlNorm(x); tl.splice(at >= 0 ? at + 1 : tl.length, 0, ns);
+    });
+    if (!state.tl.length || confirm('Ganti tahapan timeline dengan tahapan default untuk PO ini?')) state.tl = tl;
+    // lama khusus per batch, ditulis dengan awal nama tahap, mis. { "Jahit": 7 }
+    if (Array.isArray(j.batch)) state.tlBatch = j.batch.map(function (b) {
+      var h = {};
+      Object.keys(b.lama || {}).forEach(function (nm) { state.tl.forEach(function (st) { if (st.n.toLowerCase().indexOf(nm.toLowerCase()) === 0) h[st.id] = +b.lama[nm] || 0; }); });
+      return { q: parseNum(b.q) || 0, mulai: str(b.mulai), h: h, done: {} };
+    });
+    save();
+    return true;
+  }
+  function renderTl() {
+    var box = document.getElementById('tl-rows'), sm = document.getElementById('tl-sum'), sb = document.getElementById('tl-stages'), bb = document.getElementById('tl-batches');
+    if (!box || !sm) return;
+    var kp = document.getElementById('tl-kap'); if (kp) kp.innerHTML = 'Kapasitas jahit: ' + n(state.tlOrang) + ' penjahit &times; ' + n(state.tlPcs) + ' pcs = <b>' + n(tlKap()) + ' pcs per hari</b>.';
+    var ae = document.activeElement, busy = function (el) { return el && ae && el.contains(ae) && ae.tagName !== 'BUTTON'; };
+    state.tl = state.tl.map(tlNorm);
+    var total = tlQty(state), bs = tlBatches(state), plan = tlPlan(state), today = todayIso();
+    // Tahapan
+    if (sb && !busy(sb)) sb.innerHTML = state.tl.map(function (s, i) {
+      var cap = s.t === 'kap' ? '<div class="field"><label>Kapasitas (pcs per hari)</label><input type="text" class="num" inputmode="numeric" data-tsi="' + i + '" data-tsf="k" value="' + fmtIn(s.k || 0) + '"></div>' +
+        (!s.k ? '<p class="note">0 = pakai kapasitas jahit (' + n(tlKap()) + ' pcs/hari).</p>' : '') : '';
+      var lama = s.t === 'kap' ? '' : '<div class="field"><label>' + (s.t === 'ikut' ? 'Selesai berapa hari kerja setelah tahap sebelumnya selesai' : 'Lama (hari kerja)') + '</label><input type="text" class="num" inputmode="numeric" data-tsi="' + i + '" data-tsf="h" value="' + fmtIn(s.h || 0) + '"></div>';
+      return '<div class="grow"><div class="ghead"><input type="text" class="txt" placeholder="Nama tahap" data-tsi="' + i + '" data-tsf="n" value="' + esc(s.n) + '">' +
+        '<button type="button" class="x" data-tsdel="' + i + '" aria-label="Hapus tahap">&times;</button></div>' +
+        '<div class="field full"><label>Cara hitung</label><select data-tsi="' + i + '" data-tsf="t">' + [['hari', 'Lama tetap (hari kerja)'], ['kap', 'Dari jumlah pcs dan kapasitas per hari'], ['ikut', 'Jalan bareng tahap sebelumnya (pickup harian)']].map(function (o) { return '<option value="' + o[0] + '"' + (s.t === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+        lama + cap +
+        '<div class="field"><label>Dikerjakan oleh</label><select data-tsi="' + i + '" data-tsf="by">' + vendorOptions(s.by) + '</select></div>' +
+        '<label class="chk"><input type="checkbox" data-tsi="' + i + '" data-tsf="harian"' + (s.harian ? ' checked' : '') + '> Tampilkan target per hari</label>' +
+        (i > 0 ? '<div class="actions" style="margin-top:4px"><button type="button" data-tsup="' + i + '">&uarr; Naik</button></div>' : '') + '</div>';
+    }).join('') || '<p class="note">Belum ada tahapan.</p>';
+    // Batch
+    var bsum = (state.tlBatch || []).reduce(function (a, b) { return a + (+b.q || 0); }, 0);
+    if (bb && !busy(bb)) bb.innerHTML = (state.tlBatch || []).map(function (b, i) {
+      return '<div class="grow"><div class="ghead"><b>Batch ' + (i + 1) + '</b><button type="button" class="x" data-tbdel="' + i + '" aria-label="Hapus batch">&times;</button></div>' +
+        '<div class="field"><label>Jumlah (pcs)</label><input type="text" class="num" inputmode="numeric" data-tbi="' + i + '" data-tbf="q" value="' + fmtIn(b.q || 0) + '"></div>' +
+        '<div class="field"><label>Mulai' + (i ? ' (kosong: hari terakhir batch ' + i + ')' : ' (kosong: tanggal mulai produksi)') + '</label><input type="date" class="txt" data-tbi="' + i + '" data-tbf="mulai" value="' + esc(b.mulai || '') + '"></div></div>';
+    }).join('') + ((state.tlBatch || []).length ? '<p class="note' + (bsum !== total ? ' bad' : '') + '">Total batch ' + n(bsum) + ' dari ' + n(total) + ' pcs.' + (bsum !== total ? ' Belum sama dengan jumlah order.' : '') + '</p>' : '<p class="note">Satu batch untuk semua ' + n(total) + ' pcs. Tambah batch kalau dikerjakan bertahap.</p>');
+    // Ringkasan
+    if (!state.tl.length) sm.innerHTML = '<p class="note">Belum ada tahapan. Tekan "Buat tahapan".</p>';
+    else if (!plan) sm.innerHTML = '<p class="note">Isi tanggal mulai produksi. Jadwal tiap tahap dihitung maju dari tanggal itu.</p>';
+    else {
+      var last = plan[plan.length - 1].selesai, h = '<p>';
+      h += plan.map(function (p, i) { return (plan.length > 1 ? 'Batch ' + (i + 1) + ' (' + n(bs[i].q) + ' pcs)' : 'Semua ' + n(bs[0].q) + ' pcs') + ': selesai packing <b>' + esc(tlFmtL(p.selesai)) + '</b>'; }).join('<br>') + '<br>';
+      if (state.tlKirim) {
+        if (last > state.tlKirim) h += '<span class="bad">Terlambat ' + n(tlSelisih(state.tlKirim, last, state.tlSabtu !== false)) + ' hari kerja</span> dari tanggal kirim ' + esc(tlFmtL(state.tlKirim)) + '. Tambah kapasitas, pecah batch, atau minta mundur tanggal kirim.';
+        else h += '<span class="ok">Aman.</span> Selesai ' + n(tlSelisih(last, state.tlKirim, state.tlSabtu !== false)) + ' hari kerja sebelum tanggal kirim ' + esc(tlFmtL(state.tlKirim)) + '.';
+      }
+      var telat = [];
+      plan.forEach(function (p, i) { p.tahap.forEach(function (r, j) { if (tlSt((bs[i].done || {})[r.id], r, today) === 'telat') telat.push((plan.length > 1 ? 'Batch ' + (i + 1) + ': ' : '') + (state.tl[j].n || 'tahap ' + (j + 1))); }); });
+      if (telat.length) h += '<br><span class="bad">Lewat jadwal, belum dicentang:</span> ' + esc(telat.join(', '));
+      sm.innerHTML = h + '</p>';
+    }
+    if (busy(box)) return;
+    var LBL = { selesai: ['ok', 'Selesai'], telat: ['bad', 'Telat'], jalan: ['warn', 'Sedang berjalan'] }, groups = tlGroups();
+    var split = tlBagi(groups, bs.map(function (b) { return +b.q || 0; }));
+    box.innerHTML = !plan ? '' : plan.map(function (p, bi) {
+      var b = bs[bi];
+      var rows = p.tahap.map(function (r, j) {
+        var s = state.tl[j], dn = (b.done || {})[s.id], lb = LBL[tlSt(dn, r, today)], ov = b.h && b.h[s.id];
+        var dates = r.h ? esc(tlFmt(r.mulai)) + (r.mulai !== r.selesai ? ' sampai ' + esc(tlFmt(r.selesai)) : '') : 'Tanpa waktu';
+        var tbl = '';
+        if (r.harian) {
+          var gq = split[bi] || {}, gl = groups.filter(function (g) { return gq[g.n]; });
+          var per = tlBagi(gl.map(function (g) { return { n: g.n, q: gq[g.n] }; }), r.harian.map(function (x) { return x.q; }));
+          tbl = '<details><summary>Target per hari (' + r.harian.length + ' hari)</summary><div class="tablewrap" style="overflow-x:auto"><table class="q"><thead><tr><th>Tanggal</th>' + gl.map(function (g) { return '<th style="text-align:right">' + esc(g.n) + '</th>'; }).join('') + '<th style="text-align:right">Total</th></tr></thead><tbody>' +
+            r.harian.map(function (x, k) { return '<tr><td>' + esc(tlFmt(x.tgl)) + '</td>' + gl.map(function (g) { return '<td style="text-align:right">' + n(per[k][g.n] || 0) + '</td>'; }).join('') + '<td style="text-align:right;font-weight:700">' + n(x.q) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+        }
+        return '<div class="grow"><div class="gsum"><b>' + esc(s.n || 'Tahap ' + (j + 1)) + '</b>' + (s.by ? ' · ' + esc(vendorName(vendorById(s.by), state.vendors.indexOf(vendorById(s.by)))) : '') + '<br>' + dates + ' · ' + (s.t === 'ikut' && j ? 'selesai ' + n(r.h) + ' hari kerja setelah ' + esc(state.tl[j - 1].n || 'tahap sebelumnya') : n(r.h) + ' hari') +
+          (lb ? ' · <span class="' + lb[0] + '">' + lb[1] + (dn && dn !== true ? ' ' + esc(tlFmt(dn)) : '') + '</span>' : '') + '</div>' +
+          '<div class="field"><label>Lama khusus batch ini (hari, kosong = otomatis)</label><input type="text" class="num" inputmode="numeric" placeholder="' + n(tlHari(s, b.q, tlKap())) + '" data-tbh="' + bi + '|' + esc(s.id) + '" value="' + (ov != null && ov !== '' ? fmtIn(ov) : '') + '"></div>' +
+          '<label class="chk"><input type="checkbox" data-tbd="' + bi + '|' + esc(s.id) + '"' + (dn ? ' checked' : '') + '> Sudah selesai</label>' + tbl + '</div>';
+      }).join('');
+      return '<details' + (bi === 0 || plan.length === 1 ? ' open' : '') + '><summary><b>' + (plan.length > 1 ? 'Batch ' + (bi + 1) + ' · ' : '') + n(b.q) + ' pcs</b> · ' + esc(tlFmt(p.mulai)) + ' sampai ' + esc(tlFmt(p.selesai)) + '</summary>' + rows + '</details>';
+    }).join('');
+  }
+
   function buildInputs() {
     var fob = scheme === 'FOB';
     var h = '';
@@ -1681,6 +1902,20 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       fieldHTML(['sizes', 'Daftar ukuran (pisahkan dengan koma)', 'text']) +
       '<div id="grid-rows"></div><div class="actions" style="margin-top:6px"><button type="button" id="b-gadd">+ Tambah warna</button></div>' +
       '<div class="total"><span>Total semua</span><span id="x-grid"></span></div></div>';
+    h += '<div class="card" id="c-tl"><h2>Timeline produksi</h2><p class="sub">Jadwal dihitung maju dari tanggal mulai produksi, per batch. Minggu libur' + (state.tlSabtu !== false ? '' : ', Sabtu libur') + '.</p>' +
+      '<details' + (state.tl.length ? '' : ' open') + '><summary>Isi dari PO buyer</summary><p class="sub">Kirim PO buyer (PDF atau foto) ke Claude. Claude membalas dengan kode PANDERA-PO. Tempel kodenya di sini: brand, no. PO, ukuran dan warna, batch, serta tanggal langsung terisi.</p>' +
+      '<div class="field full"><textarea class="txt" id="f-tlcode" rows="3" placeholder="PANDERA-PO:..."></textarea></div><div class="actions"><button type="button" id="b-tlimp">Pakai kode PO</button></div></details>' +
+      '<div class="field"><label for="f-tlpono">No. PO buyer</label><input type="text" class="txt" id="f-tlpono" data-k="invPoRef" value="' + esc(state.invPoRef || '') + '"></div>' +
+      '<div class="field"><label for="f-tlPo">Tanggal PO diterima</label><input type="date" class="txt" id="f-tlPo" data-k="tlPo" value="' + esc(state.tlPo || '') + '"></div>' +
+      '<div class="field"><label for="f-tlMulai">Mulai produksi</label><input type="date" class="txt" id="f-tlMulai" data-k="tlMulai" value="' + esc(state.tlMulai || '') + '"></div>' +
+      '<div class="field"><label for="f-tlKirim">Tanggal kirim ke buyer (untuk cek telat)</label><input type="date" class="txt" id="f-tlKirim" data-k="tlKirim" value="' + esc(state.tlKirim || '') + '"></div>' +
+      '<div id="tl-sum"></div><div id="tl-rows"></div>' +
+      '<details><summary>Batch</summary><div id="tl-batches"></div><div class="actions"><button type="button" id="b-tbadd">+ Batch</button></div></details>' +
+      '<details><summary>Atur tahapan dan kapasitas</summary>' +
+      fieldHTML(['tlOrang', 'Jumlah penjahit', null, 'Gabungan penjahit sendiri dan subcon yang mengerjakan order.']) + fieldHTML(['tlPcs', 'Hasil jahit per penjahit (pcs per hari)']) +
+      '<p class="note" id="tl-kap"></p>' + fieldHTML(['tlSabtu', 'Sabtu hari kerja', 'check']) +
+      '<div id="tl-stages"></div>' +
+      '<div class="actions" style="margin-top:6px"><button type="button" id="b-tsadd">+ Tahap</button><button type="button" id="b-tlnew">' + (state.tl.length ? 'Ulang dari tahapan default' : 'Buat tahapan') + '</button><button type="button" id="b-tlsave">Jadikan tahapan default</button></div></details></div>';
     if (fob) {
       h += '<div class="card" id="c-bahan"><h2>1. Bahan</h2><p class="sub">Pilih toko dan jenis bahan. Kebutuhan kain dihitung dari size chart memakai pola Pattern Maker.</p>' +
         fieldHTML(['bahanSrc', 'Cara isi bahan', 'bsrc']) +
@@ -1778,7 +2013,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     more.push(['bulat', 'Pembulatan harga jual (Rp)', null, 'Harga jual dibulatkan ke atas']);
     h += '<div class="card"><details><summary>Pengaturan tambahan</summary>' + more.map(fieldHTML).join('') + '</details></div>';
     document.getElementById('col-inputs').innerHTML = h;
-    renderCustom(); renderVendors(); renderKatalog(); renderSc(); renderAtt(); renderGrid(); renderDlv(); renderLinks(); renderPay(); renderPok(); renderTtb(); refreshKwSel(); renderSamples();
+    renderCustom(); renderVendors(); renderKatalog(); renderSc(); renderAtt(); renderGrid(); renderDlv(); renderLinks(); renderPay(); renderPok(); renderTtb(); refreshKwSel(); renderSamples(); renderTl();
 
     document.getElementById('col-pdf').innerHTML =
       '<h2>PDF dan cetak</h2><p class="sub">Bagikan hasilnya ke brand atau simpan sebagai PDF.</p>' +
@@ -1848,7 +2083,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
 
   function render() {
-    showTtd(); showLogo();
+    showTtd(); showLogo(); renderTl();
     applyKatalog(); renderQuoteBox();
     var c = calc(state, scheme);
     var bkat = document.getElementById('bahan-kat');
@@ -3319,7 +3554,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (el.id === 'f-lkadd') { if (e.type === 'change' && el.value) { state.links = (state.links || []).concat([el.value]); save(); renderLinks(); render(); } return; }
     if (el.id === 'f-restore') { if (e.type === 'change') { restore(el.files && el.files[0]); el.value = ''; } return; }
     if (el.id === 'f-attfile') { if (e.type === 'change') { addAttFiles(el.files); el.value = ''; } return; }
-    if (el.type === 'checkbox' && el.getAttribute('data-k')) { state[el.getAttribute('data-k')] = el.checked; save(); if (el.getAttribute('data-k') === 'tubular') render(); return; }
+    if (el.type === 'checkbox' && el.getAttribute('data-k')) { state[el.getAttribute('data-k')] = el.checked; save(); if (el.getAttribute('data-k') === 'tubular' || el.getAttribute('data-k') === 'tlSabtu') render(); return; }
     if (el.id === 'f-logofile') { if (e.type === 'change') { loadLogo(el.files && el.files[0]); el.value = ''; } return; }
     if (el.id === 'f-ttdfile') { if (e.type === 'change') { loadTtd(el.files && el.files[0]); el.value = ''; } return; }
     var itp = el.getAttribute('data-it');
@@ -3327,6 +3562,33 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       var lst = itemList(itp), it = lst && lst[+el.getAttribute('data-ii')]; if (!it) return;
       var f = el.getAttribute('data-if'); it[f] = (f === 'q' || f === 'h') ? (parseNum(el.value) || 0) : el.value;
       save(); var tt = document.getElementById('pok-total'); if (tt && itp === 'pok') tt.textContent = rp(state.pokItems.reduce(function (a, x) { return a + (x.q || 0) * (x.h || 0); }, 0));
+      return;
+    }
+    var tsi = el.getAttribute('data-tsi');
+    if (tsi !== null) {
+      var ts = state.tl[+tsi]; if (!ts) return;
+      var tf = el.getAttribute('data-tsf');
+      if (tf === 'harian') ts.harian = el.checked ? 1 : 0;
+      else if (tf === 'h' || tf === 'k') ts[tf] = parseNum(el.value) || 0;
+      else ts[tf] = el.value;
+      save(); if (e.type === 'change') { el.blur(); renderTl(); }
+      return;
+    }
+    var tbi = el.getAttribute('data-tbi');
+    if (tbi !== null) {
+      var tb = state.tlBatch[+tbi]; if (!tb) return;
+      var tbf = el.getAttribute('data-tbf'); tb[tbf] = tbf === 'q' ? parseNum(el.value) || 0 : el.value;
+      save(); if (e.type === 'change') { el.blur(); renderTl(); }
+      return;
+    }
+    var tbx = el.getAttribute('data-tbh') || el.getAttribute('data-tbd');
+    if (tbx) {
+      var tp = tbx.split('|'), tbb = state.tlBatch.length ? state.tlBatch[+tp[0]] : null;
+      if (!tbb) { if (!state.tlH || typeof state.tlH !== 'object') state.tlH = {}; if (!state.tlDone || typeof state.tlDone !== 'object') state.tlDone = {}; tbb = { h: state.tlH, done: state.tlDone }; }
+      tbb.h = tbb.h || {}; tbb.done = tbb.done || {};
+      if (el.getAttribute('data-tbd')) { if (el.checked) tbb.done[tp[1]] = todayIso(); else delete tbb.done[tp[1]]; }
+      else if (String(el.value).trim() === '') delete tbb.h[tp[1]]; else tbb.h[tp[1]] = parseNum(el.value) || 0;
+      save(); if (e.type === 'change') { el.blur(); renderTl(); }
       return;
     }
     var si = el.getAttribute('data-si');
@@ -3422,6 +3684,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var wsb = t.closest('[data-ws]'); if (wsb) { pickWs(wsb.getAttribute('data-ws')); return; }
     var ch = t.closest('[data-scheme]');
     if (ch) { newOrder(ch.getAttribute('data-scheme')); return; }
+    var tsd = t.closest('[data-tsdel]'); if (tsd) { var tdi = +tsd.getAttribute('data-tsdel'); if (confirm('Hapus tahap ' + ((state.tl[tdi] || {}).n || '') + '?')) { state.tl.splice(tdi, 1); save(); renderTl(); } return; }
+    var tsu = t.closest('[data-tsup]'); if (tsu) { var tui = +tsu.getAttribute('data-tsup'); var tmp = state.tl[tui]; state.tl[tui] = state.tl[tui - 1]; state.tl[tui - 1] = tmp; save(); renderTl(); return; }
+    var tbdl = t.closest('[data-tbdel]'); if (tbdl) { if (confirm('Hapus batch ini?')) { state.tlBatch.splice(+tbdl.getAttribute('data-tbdel'), 1); save(); renderTl(); } return; }
     var sdl = t.closest('[data-sdel]'); if (sdl) { state.samples.splice(+sdl.getAttribute('data-sdel'), 1); save(); renderSamples(); return; }
     var ia = t.closest('[data-itadd]');
     if (ia) { var ip = ia.getAttribute('data-itadd'), la = itemList(ip); la.push({ d: '', k: '', q: ip === 'pl' ? 1 : 0, u: ip === 'pl' ? 'pcs' : (state.satuan === 'meter' ? 'meter' : 'kg'), h: 0 }); save(); if (ip === 'pok') renderPok(); else if (ip === 'pl') renderPl(); else renderTtb(); return; }
@@ -3508,6 +3773,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (id === 'b-pl-share') sharePdf();
     else if (id === 'b-pl-save') savePdf();
     else if (id === 'b-pl-print') printSheet();
+    else if (id === 'b-tlimp') { var tc = document.getElementById('f-tlcode'); if (tlImport(tc && tc.value)) { enter(state.scheme || scheme || 'FOB'); var ct = document.getElementById('c-tl'); if (ct) { slideCur = ct; renderSlides(); ct.scrollIntoView(); } } }
+    else if (id === 'b-tsadd') { state.tl.push(tlNorm({ n: '', t: 'hari', h: 1 })); save(); renderTl(); var tins = document.querySelectorAll('#tl-stages input[data-tsf="n"]'); if (tins.length) tins[tins.length - 1].focus(); }
+    else if (id === 'b-tbadd') { state.tlBatch = state.tlBatch || []; if (!state.tlBatch.length) state.tlBatch.push({ q: tlQty(state), mulai: '', h: state.tlH || {}, done: state.tlDone || {} }); state.tlBatch.push({ q: 0, mulai: '', h: {}, done: {} }); state.tlH = {}; state.tlDone = {}; save(); renderTl(); }
+    else if (id === 'b-tlnew') { if (state.tl.length && !confirm('Ganti semua tahapan order ini dengan tahapan default? Centang selesai ikut hilang.')) return; state.tl = tlTpl(); save(); renderTl(); btn.textContent = 'Ulang dari tahapan default'; }
+    else if (id === 'b-tlsave') { if (!state.tl.length) return; if (!confirm('Pakai tahapan order ini sebagai default untuk order berikutnya?')) return; state.tlTpl = state.tl.map(function (x) { return { n: x.n, t: x.t, h: x.h || 0, k: x.k || 0, harian: x.harian ? 1 : 0 }; }); save(); alert('Tahapan default disimpan.'); }
     else if (id === 'b-sadd') { state.samples.push({ tahap: '', tgl: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), status: 'menunggu', cat: '' }); save(); renderSamples(); }
     else if (id === 'b-pokfill') { if (state.pokItems.length && !confirm('Ganti daftar barang dengan perkiraan kebutuhan order?')) return; fillPok(); }
     else if (id === 'b-tadd') { var tn = { id: 't' + Date.now().toString(36), no: nextNo('TTB'), tgl: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), dari: state.brand || '', cat: '', items: [] }; state.ttb.push(tn); state.ttbSel = tn.id; save(); renderTtb(); }
