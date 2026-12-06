@@ -435,6 +435,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function LOGOR() { return (state && state.logo) ? (state.logoRatio || 0.4) : (WS === 'needlework' ? LOGO_NW_RATIO : LOGO_RATIO); }
   function kopImg() { var l = LOGOW(); return l ? '<img src="' + l + '" alt="">' : ''; }
 
+  var EMB_UK = [['A6', 'A6 (10,5 x 14,8 cm)'], ['A5', 'A5 (14,8 x 21 cm)'], ['A4', 'A4 (21 x 29,7 cm)'], ['A3', 'A3 (29,7 x 42 cm)'], ['A2', 'A2 (42 x 59,4 cm)'], ['cm', 'Ukuran cm (desain kecil)']];
+  var EMB_DEF = [['plastisol', 'Sablon plastisol', 'Sablon', 1], ['rubber', 'Sablon rubber', 'Sablon', 1], ['discharge', 'Sablon discharge', 'Sablon', 1], ['pigmen', 'Sablon pigmen / water base', 'Sablon', 1],
+    ['hd', 'Sablon high density', 'Sablon', 1], ['puff', 'Sablon puff / timbul', 'Sablon', 1], ['glitter', 'Sablon glitter', 'Sablon', 1], ['foil', 'Sablon foil', 'Sablon', 1], ['reflective', 'Sablon reflective', 'Sablon', 1], ['glow', 'Sablon glow in the dark', 'Sablon', 1],
+    ['flex', 'Polyflex / vinyl', 'Sablon', 1], ['dtf', 'Sablon DTF', 'Digital', 0], ['dtg', 'Sablon DTG', 'Digital', 0], ['sublim', 'Sublimasi', 'Digital', 0],
+    ['bordir', 'Bordir komputer', 'Bordir', 0], ['bordir3d', 'Bordir timbul 3D', 'Bordir', 0], ['chenille', 'Bordir handuk / chenille', 'Bordir', 0], ['patch', 'Patch / emblem bordir', 'Bordir', 0], ['pvc', 'Patch rubber (PVC)', 'Lainnya', 0]]
+    .map(function (x) { return { id: x[0], n: x[1], g: x[2], warna: !!x[3], A6: 0, A5: 0, A4: 0, A3: 0, A2: 0, cm2: 0 }; });
   var DEF = {
     nama: 'Plain T-shirt, combed 24s', brand: '',
     usaha: 'Pandera Garmenindo', alamat: 'Jl. Katapang Andir, Kec. Baleendah, Andir, Kec. Dayeuhkolot, Kabupaten Bandung, Jawa Barat 40258', telp: '0813-1122-5222', nomor: '', up: '', spek: '', berlaku: 0,
@@ -459,6 +465,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
     slideMode: true, tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', warnaK: '', katVer: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
     mkMax: 5, pmModel: 'kaos', pmFor: '', pmChart: {}, pmParams: {}, rasio: {}, efis: 80, consMode: 'marker',
+    emb: [], embWarnaPct: 15, embTek: EMB_DEF,
     vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '', fobSub: 0, byFob: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
     poVendor: '', poNomor: '', poKirim: '', poBayar: 'Pembayaran 14 hari setelah barang diterima dan dicek, transfer bank.', poCatatan: 'Barang yang cacat atau tidak sesuai spesifikasi dikembalikan untuk diperbaiki tanpa biaya tambahan.',
@@ -486,7 +493,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var s = {}, k;
     for (k in DEF) s[k] = DEF[k];
     s.custom = DEF.custom.map(function (c) { return { n: c.n, v: c.v, by: c.by }; });
-    s.vendors = []; s.tokos = []; s.bahans = []; s.pmChart = {}; s.pmParams = {}; s.rasio = {}; s.grid = []; s.dlv = []; s.tl = []; s.tlTpl = []; s.tlBatch = []; s.tlH = {}; s.tlDone = {}; s.poNos = {}; s.seq = { QT: 0, INV: 0, PO: 0, SJ: 0 };
+    s.emb = []; s.embTek = JSON.parse(JSON.stringify(DEF.embTek)); s.vendors = []; s.tokos = []; s.bahans = []; s.pmChart = {}; s.pmParams = {}; s.rasio = {}; s.grid = []; s.dlv = []; s.tl = []; s.tlTpl = []; s.tlBatch = []; s.tlH = {}; s.tlDone = {}; s.poNos = {}; s.seq = { QT: 0, INV: 0, PO: 0, SJ: 0 };
     return s;
   }
   function raw0() { try { return !!localStorage.getItem(STORE); } catch (e) { return false; } }
@@ -522,7 +529,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['embTek', 'embWarnaPct', 'mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -635,7 +642,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     ['brand', 'up', 'brandAlamat', 'nomor', 'invNo', 'invPoRef', 'poNomor', 'sjSel', 'invDlv', 'poVendor', 'spek', 'termasuk', 'belum', 'bayar', 'kirim', 'ketentuan'].forEach(function (k) { keep[k] = ''; });
     keep.berlaku = 0;
     keep.invQty = 0; keep.invDP = 0; keep.hargaFix = 0; keep.dlv = []; keep.poNos = {}; keep.qty = DEF.qty;
-    keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.tl = []; keep.tlPo = ''; keep.tlKirim = ''; keep.tlMulai = ''; keep.tlBatch = []; keep.tlH = {}; keep.tlDone = {}; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
+    keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.tl = []; keep.tlPo = ''; keep.tlKirim = ''; keep.tlMulai = ''; keep.tlBatch = []; keep.tlH = {}; keep.tlDone = {}; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.emb = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
     if (sch === 'FOB') keep.bahanSrc = 'katalog';
     for (var k in keep) state[k] = keep[k];
     orders.list.unshift({ id: state.orderId, upd: Date.now(), d: perOrder(state) });
@@ -1072,8 +1079,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     c.rib = fob && !meter ? (s.kain + s.ribSel) * s.ribRol / (s.rol * y) * sus : 0;
     c.kerja = c.fobSub ? (s.fobSub || 0) : s.kerjaMode === 'borongan' ? (s.cmtSub || 0) : s.cutting + s.making + s.trimming;
     c.custom = s.custom.reduce(function (a, x) { return a + x.v; }, 0);
-    c.reject = (c.kain + c.rib + c.kerja) * s.reject / 100;
-    c.hpp = c.kain + c.rib + c.kerja + c.custom + c.reject;
+    c.emb = (s.emb || []).reduce(function (a, t) { return a + embHarga(t, s.embTek, s.embWarnaPct); }, 0);
+    c.reject = (c.kain + c.rib + c.kerja + c.emb) * s.reject / 100;
+    c.hpp = c.kain + c.rib + c.kerja + c.emb + c.custom + c.reject;
     c.target = labaFor(c.hpp, s.mode === 'rp' ? s.target : s.targetPct, s.mode);
     c.hargaAuto = roundUp(c.hpp + c.target, s.bulat);
     c.harga = s.hargaFix > 0 ? s.hargaFix : c.hargaAuto;
@@ -1083,6 +1091,18 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     c.omzet = c.harga * s.qty;
     c.labaTotal = c.laba * s.qty;
     return c;
+  }
+
+  // Harga satu titik embellishment per pcs: harga ukuran A6-A2 dari daftar harga, atau luas cm2 x harga per cm2.
+  // Teknik yang dihitung per warna (sablon screen) naik pct% untuk tiap warna setelah warna pertama.
+  function embHarga(t, list, pct) {
+    if (!t) return 0;
+    var tk = null;
+    (list || []).forEach(function (x) { if (x.id === t.tek) tk = x; });
+    if (!tk) return 0;
+    var base = t.uk === 'cm' ? (t.w || 0) * (t.h || 0) * (tk.cm2 || 0) : (tk[t.uk] || 0);
+    var w = tk.warna ? Math.max(1, Math.round(t.warna || 1)) : 1;
+    return Math.round(base * (1 + (w - 1) * (pct || 0) / 100));
   }
 
   /* ---------- Isian ---------- */
@@ -1136,13 +1156,65 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var w = (state.kerjaMode === 'fob' && scheme === 'FOB') ? [['Produk jadi FOB (bahan, cutting, making, trimming)', state.fobSub, state.byFob]] :
       state.kerjaMode === 'borongan' ? [['Jasa jahit borongan (cutting, making, trimming)', state.cmtSub, state.byCmt]] :
       [['Cutting', state.cutting, state.byCutting], ['Making (jahit)', state.making, state.byMaking], ['Trimming', state.trimming, state.byTrimming]];
+    (state.emb || []).forEach(function (t) { var tk = embTekById(t.tek); if (tk) w.push([embLabel(t), embHarga(t, state.embTek, state.embWarnaPct), t.by || '', 1]); });
     state.custom.forEach(function (x) { if (x.v > 0 || x.n) w.push([x.n || 'Biaya lain', x.v, x.by || '']); });
-    return w.map(function (x) { return { l: x[0], v: x[1], by: vendorById(x[2]) ? x[2] : '' }; });
+    return w.map(function (x) { return { l: x[0], v: x[1], by: vendorById(x[2]) ? x[2] : '', e: x[3] || 0 }; });
+  }
+  function embTekById(id) { var r = null; (state.embTek || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function embUkText(t) { return t.uk === 'cm' ? fmtIn(t.w || 0) + ' x ' + fmtIn(t.h || 0) + ' cm' : t.uk; }
+  function embLabel(t) {
+    var tk = embTekById(t.tek); if (!tk) return 'Embellishment';
+    return tk.n + ' ' + embUkText(t) + (tk.warna && (t.warna || 1) > 1 ? ' ' + Math.round(t.warna) + ' warna' : '') + (t.pos ? ', ' + t.pos : '');
+  }
+  function embTekOptions(sel) {
+    var g = {}, order = [];
+    (state.embTek || []).forEach(function (x) { var k = x.g || 'Lainnya'; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(x); });
+    return order.map(function (k) { return '<optgroup label="' + esc(k) + '">' + g[k].map(function (x) { return '<option value="' + esc(x.id) + '"' + (sel === x.id ? ' selected' : '') + '>' + esc(x.n || 'Teknik') + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  }
+  function renderEmb() {
+    var box = document.getElementById('emb-rows');
+    if (!box) return;
+    box.innerHTML = (state.emb || []).map(function (t, i) {
+      var tk = embTekById(t.tek) || {};
+      var harga = embHarga(t, state.embTek, state.embWarnaPct);
+      var bisaCm = t.uk === 'cm';
+      return '<div class="erow" style="border:1px solid var(--line,#ddd);border-radius:10px;padding:10px;margin-bottom:10px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Titik ' + (i + 1) + '</b>' +
+        '<button type="button" class="x" data-edel="' + i + '" aria-label="Hapus titik ' + (i + 1) + '">&times;</button></div>' +
+        '<div class="field"><label>Posisi</label><input type="text" class="txt" list="emb-pos" data-ei="' + i + '" data-ef="pos" placeholder="Misal: dada depan" value="' + esc(t.pos || '') + '"></div>' +
+        '<div class="field"><label>Teknik</label><select data-ei="' + i + '" data-ef="tek">' + embTekOptions(t.tek) + '</select></div>' +
+        '<div class="field"><label>Ukuran desain</label><select data-ei="' + i + '" data-ef="uk">' + EMB_UK.map(function (u) { return '<option value="' + u[0] + '"' + (t.uk === u[0] ? ' selected' : '') + '>' + u[1] + '</option>'; }).join('') + '</select></div>' +
+        (bisaCm ? '<div class="field"><label>Lebar x tinggi (cm)</label><div style="display:flex;gap:6px;align-items:center"><input type="text" class="num" inputmode="decimal" autocomplete="off" data-ei="' + i + '" data-ef="w" aria-label="Lebar cm" value="' + fmtIn(t.w || 0) + '"><span>x</span><input type="text" class="num" inputmode="decimal" autocomplete="off" data-ei="' + i + '" data-ef="h" aria-label="Tinggi cm" value="' + fmtIn(t.h || 0) + '"></div></div>' : '') +
+        (tk.warna ? '<div class="field"><label>Jumlah warna</label><input type="text" class="num" inputmode="numeric" autocomplete="off" data-ei="' + i + '" data-ef="warna" value="' + fmtIn(t.warna || 1) + '"></div>' : '') +
+        '<div class="field full"><label>Dikerjakan oleh</label><select class="vsel" data-ei="' + i + '" data-ef="by">' + vendorOptions(t.by) + '</select></div>' +
+        '<div class="hint" data-eprice="' + i + '">' + embPriceNote(t, tk, harga) + '</div></div>';
+    }).join('') || '<p class="note">Belum ada sablon atau bordir. Tambah satu titik untuk tiap posisi desain.</p>';
+  }
+  function embPriceNote(t, tk, harga) {
+    if (!tk || !tk.id) return 'Pilih teknik.';
+    var base = t.uk === 'cm' ? tk.cm2 : tk[t.uk];
+    if (!base) return 'Harga ' + esc(tk.n) + ' ukuran ' + (t.uk === 'cm' ? 'per cm²' : t.uk) + ' belum diisi. Isi di "Daftar harga embellishment" di bawah.';
+    return '<b>' + rp(harga) + ' per pcs</b>' + (t.uk === 'cm' ? ' (' + fmtIn((t.w || 0) * (t.h || 0)) + ' cm² x ' + rp(tk.cm2) + ')' : '') +
+      (tk.warna && (t.warna || 1) > 1 ? ', sudah termasuk tambahan ' + Math.round(t.warna - 1) + ' warna x ' + fmtIn(state.embWarnaPct) + '%' : '');
+  }
+  function renderEmbTek() {
+    var box = document.getElementById('embtek-rows');
+    if (!box) return;
+    var cols = ['A6', 'A5', 'A4', 'A3', 'A2', 'cm2'];
+    box.innerHTML = '<div style="overflow-x:auto"><table class="embt" style="border-collapse:collapse;width:100%;min-width:640px;font-size:13px"><thead><tr><th style="text-align:left">Teknik</th><th title="Harga naik per tambahan warna">Per warna</th>' +
+      cols.map(function (c) { return '<th>' + (c === 'cm2' ? 'per cm²' : c) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>' +
+      (state.embTek || []).map(function (x, i) {
+        return '<tr><td><input type="text" class="txt" data-xi="' + i + '" data-xf="n" value="' + esc(x.n) + '" aria-label="Nama teknik" style="min-width:150px"></td>' +
+          '<td style="text-align:center"><input type="checkbox" data-xi="' + i + '" data-xf="warna"' + (x.warna ? ' checked' : '') + ' aria-label="Dihitung per warna"></td>' +
+          cols.map(function (c) { return '<td><input type="text" class="num" inputmode="decimal" autocomplete="off" data-xi="' + i + '" data-xf="' + c + '" value="' + fmtIn(x[c] || 0) + '" aria-label="' + esc(x.n) + ' ' + c + '" style="min-width:70px"></td>'; }).join('') +
+          '<td><button type="button" class="x" data-embdel="' + i + '" aria-label="Hapus ' + esc(x.n) + '">&times;</button></td></tr>';
+      }).join('') + '</tbody></table></div>';
   }
   function refreshVendorSelects() {
     var els = document.querySelectorAll('select.vsel');
     for (var i = 0; i < els.length; i++) {
       var el = els[i], k = el.getAttribute('data-k'), ci = el.getAttribute('data-ci'), cur;
+      if (el.getAttribute('data-ei') !== null) { el.innerHTML = vendorOptions(((state.emb || [])[+el.getAttribute('data-ei')] || {}).by); continue; }
       if (k === 'poVendor' || k === 'pokVendor') {
         cur = state[k];
         el.innerHTML = '<option value="">Pilih vendor</option>' + state.vendors.map(function (v, j) { return '<option value="' + esc(v.id) + '"' + (cur === v.id ? ' selected' : '') + '>' + esc(vendorName(v, j)) + '</option>'; }).join('');
@@ -2071,7 +2143,17 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div id="kerja-borongan">' + [['byCmt', 'Vendor subcon', 'vendor'], ['cmtSub', 'Harga borongan per pcs (Rp)', null, 'Satu harga untuk cutting, making, dan trimming.']].map(fieldHTML).join('') + '</div>' +
       '<div id="kerja-fob">' + [['byFob', 'Vendor subcon FOB', 'vendor'], ['fobSub', 'Harga FOB dari vendor per pcs (Rp)', null, 'Vendor yang membeli bahan dan menjahit sampai jadi. Kartu Bahan dan Rib tidak dipakai.']].map(fieldHTML).join('') + '</div>' +
       '<div class="total"><span>Total pengerjaan</span><span id="x-kerja"></span></div></div>';
-    h += '<div class="card" id="c-custom"><h2>' + (fob ? '3' : '2') + '. Operasional</h2>' +
+    h += '<div class="card" id="c-emb"><h2>' + (fob ? '3' : '2') + '. Embellishment</h2>' +
+      '<p class="sub">Sablon, bordir, dan dekorasi lain. Satu baris untuk tiap titik desain. Harga per pcs dihitung otomatis dari ukuran dan daftar harga.</p>' +
+      '<datalist id="emb-pos"><option value="Dada depan"><option value="Dada kiri"><option value="Dada kanan"><option value="Punggung"><option value="Tengkuk"><option value="Lengan kiri"><option value="Lengan kanan"><option value="Bawah depan"><option value="Bawah belakang"></datalist>' +
+      '<div id="emb-rows"></div>' +
+      '<div class="actions" style="margin-top:6px"><button type="button" id="b-eadd">+ Tambah titik</button></div>' +
+      '<div class="total"><span>Total embellishment per pcs</span><span id="x-emb"></span></div>' +
+      '<details style="margin-top:12px"><summary>Daftar harga embellishment</summary>' +
+      '<p class="sub">Dipakai untuk semua order. Isi harga per pcs per titik dari vendor. Kolom per cm² untuk desain yang sangat kecil. Kosong (0) berarti ukuran itu tidak dipakai.</p>' +
+      fieldHTML(['embWarnaPct', 'Kenaikan per tambahan warna (%)', null, 'Untuk teknik yang dicentang "Per warna". Harga 1 warna dipakai sebagai dasar, tiap warna berikutnya menambah persen ini.']) +
+      '<div id="embtek-rows"></div><div class="actions"><button type="button" id="b-ptadd">+ Tambah teknik</button></div></details></div>';
+    h += '<div class="card" id="c-custom"><h2>' + (fob ? '4' : '3') + '. Operasional</h2>' +
       '<p class="sub">Plastik, listrik, overhead, atau biaya apa saja per pcs. Tambah atau hapus sesuai kebutuhan.</p>' +
       '<div id="custom-rows"></div>' +
       '<div class="actions" style="margin-top:6px"><button type="button" id="b-add">+ Tambah biaya</button></div>' +
@@ -2126,7 +2208,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     more.push(['bulat', 'Pembulatan harga jual (Rp)', null, 'Harga jual dibulatkan ke atas']);
     h += '<div class="card"><details><summary>Pengaturan tambahan</summary>' + more.map(fieldHTML).join('') + '</details></div>';
     document.getElementById('col-inputs').innerHTML = h;
-    renderCustom(); renderVendors(); renderKatalog(); renderSc(); renderAtt(); renderGrid(); renderDlv(); renderLinks(); renderPay(); renderPok(); renderTtb(); refreshKwSel(); renderSamples(); renderTl();
+    renderCustom(); renderEmb(); renderEmbTek(); renderVendors(); renderKatalog(); renderSc(); renderAtt(); renderGrid(); renderDlv(); renderLinks(); renderPay(); renderPok(); renderTtb(); refreshKwSel(); renderSamples(); renderTl();
 
     document.getElementById('col-pdf').innerHTML =
       '<h2>PDF dan cetak</h2><p class="sub">Bagikan hasilnya ke brand atau simpan sebagai PDF.</p>' +
@@ -2237,6 +2319,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var el;
     el = document.getElementById('x-kerja'); if (el) el.textContent = rp(c.kerja);
     el = document.getElementById('x-custom'); if (el) el.textContent = rp(c.custom);
+    el = document.getElementById('x-emb'); if (el) el.textContent = rp(c.emb);
     el = document.getElementById('f-target'); if (el) el.parentNode.hidden = state.mode !== 'rp';
     el = document.getElementById('f-targetPct'); if (el) el.parentNode.hidden = state.mode === 'rp';
 
@@ -2445,6 +2528,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var w = (state.grid || []).map(function (r) { return String(r.w || '').trim(); }).filter(Boolean);
     if (w.length) out.push('Colors: ' + w.join(', '));
     var sz = sizeList(); if (sz.length) out.push('Sizes: ' + sz.join(', '));
+    var em = (state.emb || []).filter(function (t) { return embTekById(t.tek); }).map(embLabel);
+    if (em.length) out.push('Embellishment: ' + em.join('; '));
     var ex = String(state.spek || '').trim(); if (ex && ex !== 'Combed 24s, sizes S-XXL') out.push(ex);
     return out.join(sep || '\n');
   }
@@ -3211,6 +3296,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var inc = state.poInclude, exc = state.poExclude;
     if (fobPo && inc === DEF.poInclude) inc = 'Bahan, cutting, making, trimming, dan packing per pcs sesuai sampel yang disetujui.';
     if (fobPo && exc === DEF.poExclude) exc = 'Label dan hangtag (dari kami), ongkos kirim.';
+    var embPo = its.every(function (w) { return w.e; });
+    if (embPo && inc === DEF.poInclude) inc = 'Pengerjaan sablon/bordir per titik sesuai desain dan sampel yang disetujui.';
+    if (embPo && exc === DEF.poExclude) exc = 'Potongan kain atau kaos disediakan oleh kami. Ongkos kirim.';
     var notes = [['Harga sudah termasuk', inc], ['Harga belum termasuk', exc], ['Syarat pembayaran', state.poBayar], ['Pengiriman dan waktu produksi', state.poKirim], ['Ketentuan lain', state.poCatatan]]
       .filter(function (x) { return x[1] && String(x[1]).trim(); });
     return {
@@ -3218,7 +3306,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       nomor: state.poNomor || ('PO-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + (state.vendors.indexOf(v) + 1)),
       tanggal: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
       vendor: vendorName(v, state.vendors.indexOf(v)), valamat: v.a, vtelp: v.t,
-      totN: tot, vendorId: v.id, produk: state.nama || '-', perihal: 'Pesanan jasa jahit ' + (state.nama || 'produk'), rows: rows, total: rp(tot), notes: notes,
+      totN: tot, vendorId: v.id, produk: state.nama || '-', perihal: (embPo ? 'Pesanan sablon/bordir ' : 'Pesanan jasa jahit ') + (state.nama || 'produk'), rows: rows, total: rp(tot), notes: notes,
       ttd: state.ttd || state.usaha, ttdImg: state.ttdImg, sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }) : null
     };
   }
@@ -3732,6 +3820,27 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       var qs = qcSum(), qe2 = document.getElementById('qc-sum'); if (qe2) qe2.textContent = qs.sent ? 'QC: ' + n(qs.rej) + ' pcs reject dari ' + n(qs.sent) + ' pcs terkirim (' + fmtIn(Math.round(qs.pct * 10) / 10) + '%).' : '';
       return;
     }
+    var ei = el.getAttribute('data-ei');
+    if (ei !== null) {
+      var et = (state.emb || [])[+ei]; if (!et) return;
+      var ef = el.getAttribute('data-ef');
+      if (ef === 'pos' || ef === 'by' || ef === 'tek' || ef === 'uk') et[ef] = el.value;
+      else et[ef] = parseNum(el.value);
+      save(); render();
+      if ((ef === 'tek' || ef === 'uk') && e.type === 'change') { renderEmb(); return; }
+      var ep = document.querySelector('[data-eprice="' + ei + '"]'); if (ep) ep.innerHTML = embPriceNote(et, embTekById(et.tek), embHarga(et, state.embTek, state.embWarnaPct));
+      return;
+    }
+    var pi = el.getAttribute('data-xi');
+    if (pi !== null) {
+      var pt = (state.embTek || [])[+pi]; if (!pt) return;
+      var pf = el.getAttribute('data-xf');
+      if (pf === 'n') pt.n = el.value; else if (pf === 'warna') pt.warna = el.checked; else pt[pf] = parseNum(el.value);
+      save(); render();
+      if (e.type === 'change' && (pf === 'n' || pf === 'warna')) renderEmb();
+      else (state.emb || []).forEach(function (t, j) { var ep2 = document.querySelector('[data-eprice="' + j + '"]'); if (ep2) ep2.innerHTML = embPriceNote(t, embTekById(t.tek), embHarga(t, state.embTek, state.embWarnaPct)); });
+      return;
+    }
     var vi = el.getAttribute('data-vi');
     if (vi !== null) {
       var vd = state.vendors[+vi];
@@ -3766,6 +3875,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (k === 'sizes' && e.type === 'change') { renderGrid(); renderDlv(); }
     if (k === 'tokoSel' || k === 'bahanSel' || k === 'warnaK') pickKatalog(k);
     if (k === 'pmModel') { state.pmChart = {}; state.rasio = {}; pmEnsureChart(); renderSc(); }
+    if (k === 'embWarnaPct') (state.emb || []).forEach(function (t, j) { var ep3 = document.querySelector('[data-eprice="' + j + '"]'); if (ep3) ep3.innerHTML = embPriceNote(t, embTekById(t.tek), embHarga(t, state.embTek, state.embWarnaPct)); });
     save(); render(); pendingFile = null;
   }
 
@@ -3857,9 +3967,20 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       if (gone) {
         ['byCutting', 'byMaking', 'byTrimming', 'poVendor'].forEach(function (k) { if (state[k] === gone.id) state[k] = ''; });
         state.custom.forEach(function (c) { if (c.by === gone.id) c.by = ''; });
+        (state.emb || []).forEach(function (t) { if (t.by === gone.id) t.by = ''; });
       }
-      save(); renderVendors(); renderCustom(); refreshVendorSelects(); render();
+      save(); renderVendors(); renderCustom(); renderEmb(); refreshVendorSelects(); render();
       return;
+    }
+    var edel = t.closest('[data-edel]');
+    if (edel) { state.emb.splice(+edel.getAttribute('data-edel'), 1); save(); renderEmb(); render(); return; }
+    var pdel = t.closest('[data-embdel]');
+    if (pdel) {
+      var px = state.embTek[+pdel.getAttribute('data-embdel')];
+      if (!px) return;
+      if ((state.emb || []).some(function (t) { return t.tek === px.id; })) { alert(px.n + ' masih dipakai di titik order ini. Ganti tekniknya dulu.'); return; }
+      if (!confirm('Hapus ' + (px.n || 'teknik ini') + ' dari daftar harga?')) return;
+      state.embTek.splice(+pdel.getAttribute('data-embdel'), 1); save(); renderEmbTek(); renderEmb(); render(); return;
     }
     var del = t.closest('[data-del]');
     if (del) {
@@ -3910,10 +4031,18 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (id === 'b-pmload') { var sv = lsGet('pola:' + state.pmModel); if (!sv || !sv.chart || !Object.keys(sv.chart).length) { alert('Belum ada size chart untuk model ini di Pattern Maker. Buka Pattern Maker, pilih model yang sama, dan isi size chart-nya dulu.'); return; } state.pmFor = ''; state.pmChart = {}; pmEnsureChart(); save(); renderSc(); render(); }
     else if (id === 'b-vadd') {
       state.vendors.push({ id: 'v' + Date.now().toString(36), n: '', a: '', t: '' });
-      save(); renderVendors(); renderCustom(); refreshVendorSelects(); render();
+      save(); renderVendors(); renderCustom(); renderEmb(); refreshVendorSelects(); render();
       var vr = document.querySelectorAll('#vendor-rows input[data-vf="n"]');
       if (vr.length) vr[vr.length - 1].focus();
     }
+    else if (id === 'b-eadd') {
+      state.emb = state.emb || [];
+      var last = state.emb[state.emb.length - 1];
+      state.emb.push({ pos: '', tek: last ? last.tek : ((state.embTek[0] || {}).id || ''), uk: last ? last.uk : 'A4', w: 0, h: 0, warna: 1, by: last ? last.by : '' });
+      save(); renderEmb(); render();
+      var ep4 = document.querySelectorAll('#emb-rows input[data-ef="pos"]'); if (ep4.length) ep4[ep4.length - 1].focus();
+    }
+    else if (id === 'b-ptadd') { state.embTek.push({ id: 'e' + Date.now().toString(36), n: '', g: 'Lainnya', warna: false, A6: 0, A5: 0, A4: 0, A3: 0, A2: 0, cm2: 0 }); save(); renderEmbTek(); renderEmb(); var pn = document.querySelectorAll('#embtek-rows input[data-xf="n"]'); if (pn.length) pn[pn.length - 1].focus(); }
     else if (id === 'b-add') {
       state.custom.push({ n: '', v: 0, by: '' });
       save(); renderCustom(); render();
