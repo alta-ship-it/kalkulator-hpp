@@ -1,7 +1,7 @@
 {
-  "name": "Pandera",
+  "name": "Pandera Production Hub",
   "short_name": "Pandera",
-  "description": "Hitung harga jual konveksi ke brand: FOB dan CMT",
+  "description": "Hitung harga FOB dan CMT, order, produksi, dan gaji konveksi",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",
