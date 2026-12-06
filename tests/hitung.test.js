@@ -107,6 +107,13 @@ tes('kain dari brand: kain tidak masuk HPP', function () {
   dekat(c.hpp, 9000);
   dekat(c.harga, 12000);
 });
+tes('margin minimum: FOB dan CMT punya batas sendiri', function () {
+  var s = isian({ cutting: 1500, making: 6000, trimming: 1500, reject: 0, target: 0, bulat: 500, minMargin: 20, minMarginCmt: 15 });
+  dekat(F.calc(s, 'CMT').hargaMin, 11000);
+  dekat(F.calc(s, 'CMT').harga, 11000);
+  s.hargaFix = 10000;
+  dekat(F.calc(s, 'CMT').harga, 10000);
+});
 tes('subcon borongan: satu harga per pcs', function () {
   var c = F.calc(isian({ kerjaMode: 'borongan', cmtSub: 8500, cutting: 999, target: 2000 }), 'CMT');
   dekat(c.kerja, 8500);
