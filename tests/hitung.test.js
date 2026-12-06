@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -290,6 +290,26 @@ tes('PO dari PDF: no. PO, tanggal, brand, fit + warna, jumlah per ukuran', funct
   assert.strictEqual(JSON.stringify(r.grid[0].q), '{"M":120,"L":1200,"XL":80}', 'kolom TOTAL tidak ikut');
   assert.strictEqual(JSON.stringify(r.grid[2].q), '{"M":7,"L":8,"XL":9}');
   assert.strictEqual(r.grand, 1459);
+});
+tes('PO dari teks tempelan (tabel Excel / WhatsApp)', function () {
+  var r = F.poParseText('PURCHASE ORDER\nNo. PO: PO.27A-010\nTanggal: 12/01/2027\nBrand: CONTOH\nProduk: Coach Jacket\n\nWarna\tM\tL\tXL\tTotal\nOVERSIZE\nBlack\t120\t1.200\t80\t1.400\nWhite\t10\t20\t5\t35\nSubtotal 1.435\nREGULAR\nNavy  7  8  9  24\nGrand total 1.459 pcs');
+  assert.strictEqual(r.po, 'PO.27A-010');
+  assert.strictEqual(r.tglPo, '2027-01-12');
+  assert.strictEqual(r.brand, 'CONTOH');
+  assert.strictEqual(r.prod, 'Coach Jacket');
+  assert.strictEqual(r.sizes.join(','), 'M,L,XL');
+  assert.strictEqual(r.grid.map(function (g) { return g.w; }).join(','), 'Oversize Black,Oversize White,Regular Navy');
+  assert.strictEqual(JSON.stringify(r.grid[0].q), '{"M":120,"L":1200,"XL":80}', 'kolom Total tidak ikut');
+  assert.strictEqual(r.grand, 1459);
+});
+tes('PO dari chat: "Black M 50 L 100"', function () {
+  var r = F.poParseText('Order coach jacket ya kak\nBlack: M 50, L 100, XL 40\nNavy - S 10 M 20 2XL 5');
+  assert.strictEqual(r.grid.length, 2);
+  assert.strictEqual(r.grid[0].w, 'Black');
+  assert.strictEqual(JSON.stringify(r.grid[0].q), '{"M":50,"L":100,"XL":40}');
+  assert.strictEqual(JSON.stringify(r.grid[1].q), '{"S":10,"M":20,"2XL":5}');
+  assert.strictEqual(r.sizes.join(','), 'S,M,L,XL,2XL');
+  assert.strictEqual(F.poParseText('halo kak, apa kabar').grid.length, 0);
 });
 tes('PDF tanpa tabel ukuran tidak mengisi apa-apa', function () {
   assert.strictEqual(F.poParse([t('Surat', 10, 10), t('biasa', 50, 10)]).grid.length, 0);
