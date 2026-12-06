@@ -538,7 +538,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     satuan: 'kg', kainM: 0, pakaiM: 0, furingM: 0, pakaiFuring: 0,
     slideMode: true, tokos: [], bahans: [], bahanSrc: 'manual', tokoSel: '', bahanSel: '', warnaK: '', katVer: '', hargaK: 0, satuanK: 'kg', gsm: 0, lebarK: 0, tubular: false,
     mkMax: 5, pmModel: 'kaos', pmFor: '', pmChart: {}, pmParams: {}, rasio: {}, efis: 80, consMode: 'marker',
-    emb: [], embWarnaPct: 15, minMargin: 20, embTek: EMB_DEF,
+    emb: [], embWarnaPct: 15, minMargin: 20, minMarginCmt: 15, embTek: EMB_DEF,
     vendors: [], byCutting: '', byMaking: '', byTrimming: '', kerjaMode: 'rinci', cmtSub: 0, byCmt: '', fobSub: 0, byFob: '',
     poInclude: 'Jasa cutting, making, trimming, dan packing per pcs.', poExclude: 'Kain, rib, dan aksesoris (label, hangtag) disediakan oleh kami. Ongkos kirim.',
     poVendor: '', poNomor: '', poKirim: '', poBayar: 'Pembayaran 14 hari setelah barang diterima dan dicek, transfer bank.', poCatatan: 'Barang yang cacat atau tidak sesuai spesifikasi dikembalikan untuk diperbaiki tanpa biaya tambahan.',
@@ -602,7 +602,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return s;
   }
   var ORD = 'pandera-orders-v1' + SFX;
-  var GLOBAL = ['embTek', 'embWarnaPct', 'minMargin', 'mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
+  var GLOBAL = ['embTek', 'embWarnaPct', 'minMargin', 'minMarginCmt', 'mkMax', 'tlTpl', 'tlOrang', 'tlPcs', 'tlSabtu', 'tBerlaku', 'tTermasuk', 'tBelum', 'tBayar', 'tKirim', 'tKetentuan', 'termsMig', 'logo', 'logoRatio', 'gaji', 'pls', 'plSel', 'invAttSj', 'invAttPo', 'usaha', 'alamat', 'telp', 'ttd', 'ttdImg', 'bank', 'rek', 'atasNama', 'vendors', 'tokos', 'bahans', 'katVer', 'slideMode', 'seq', 'attQuote', 'attPo', 'pdfMode', 'bulat', 'invCatatan', 'poBayar', 'poCatatan'];
   var orders = { list: [] };
   function perOrder(s) { var o = {}, k; for (k in s) if (GLOBAL.indexOf(k) < 0) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); }
   function loadOrders() {
@@ -1168,7 +1168,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     c.hpp = c.kain + c.rib + c.kerja + c.emb + c.custom + c.reject;
     c.target = labaFor(c.hpp, s.mode === 'rp' ? s.target : s.targetPct, s.mode);
     c.hargaAuto = roundUp(c.hpp + c.target, s.bulat);
-    c.hargaMin = s.minMargin > 0 ? hargaMin(c.hpp, s.minMargin, s.bulat) : 0;
+    var mm = sch === 'FOB' ? s.minMargin : (s.minMarginCmt != null ? s.minMarginCmt : s.minMargin);
+    c.hargaMin = mm > 0 ? hargaMin(c.hpp, mm, s.bulat) : 0;
     if (c.hargaMin > c.hargaAuto) c.hargaAuto = c.hargaMin;
     c.harga = s.hargaFix > 0 ? s.hargaFix : c.hargaAuto;
     c.laba = c.harga - c.hpp;
@@ -2325,7 +2326,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     h += card('Target laba', null, [
       ['mode', 'Target laba dihitung dari', 'mode'],
       ['target', 'Target laba bersih (Rp per pcs)'],
-      ['minMargin', 'Margin minimum harga kesepakatan (%)', null, 'Untuk semua order. Harga jual hitungan tidak pernah di bawah margin ini, dan Marketing tidak bisa membuat surat penawaran dengan harga kesepakatan di bawahnya.'],
+      ['minMargin', 'Margin minimum FOB (%)', null, 'Untuk semua order FOB. Harga jual hitungan tidak pernah di bawah margin ini, dan Marketing tidak bisa membuat surat penawaran dengan harga kesepakatan di bawahnya.'],
+      ['minMarginCmt', 'Margin minimum CMT (%)', null, 'Sama seperti di atas, untuk order CMT (kain dari brand).'],
       ['targetPct', 'Target laba bersih (%)', null, 'Untuk CMT, persen dihitung dari biaya pengerjaan saja, jadi labanya kecil. Untuk CMT lebih aman pakai Rupiah per pcs.']
     ], '', 'c-target');
     h += card('Surat penawaran', 'Kop surat dan syarat diambil dari default usaha. Kepada dan u.p. dari kartu Order, spesifikasi dari kartu Bahan dan ukuran.', [
