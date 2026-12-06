@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -288,6 +288,31 @@ tes('PDF tanpa tabel ukuran tidak mengisi apa-apa', function () {
   assert.strictEqual(F.poParse([t('Surat', 10, 10), t('biasa', 50, 10)]).grid.length, 0);
   assert.strictEqual(F.poNum('3.375'), 3375);
   assert.ok(isNaN(F.poNum('BLACK')));
+});
+
+tes('Peran: Marketing hanya lihat kartu umum, Admin tanpa kartu Owner', function () {
+  assert.strictEqual(F.bolehLihat('mkt', 'card'), true);
+  assert.strictEqual(F.bolehLihat('mkt', 'card r-staff'), false);
+  assert.strictEqual(F.bolehLihat('mkt', 'card r-own'), false);
+  assert.strictEqual(F.bolehLihat('admin', 'card r-staff'), true);
+  assert.strictEqual(F.bolehLihat('admin', 'card r-own'), false);
+  assert.strictEqual(F.bolehLihat('owner', 'card r-own'), true);
+  assert.strictEqual(F.bolehLihat('mkt', 'card r-ownership'), true, 'harus kelas utuh');
+});
+tes('Peran: isi PDF yang boleh dibuat', function () {
+  var L = [['brand'], ['sj'], ['invoice'], ['po'], ['internal']];
+  function ids(r) { return F.pdfModesFor(r, L).map(function (m) { return m[0]; }).join(','); }
+  assert.strictEqual(ids('mkt'), 'brand');
+  assert.strictEqual(ids('admin'), 'brand,sj,invoice,po');
+  assert.strictEqual(ids('owner'), 'brand,sj,invoice,po,internal');
+});
+tes('Surat penawaran ditahan kalau sablon Rp0 atau marker belum selesai', function () {
+  var TEK = [{ id: 'p', warna: false, A4: 5000, A3: 0 }];
+  assert.strictEqual(F.cekPenawaran([], TEK, 15, false, 0), '');
+  assert.strictEqual(F.cekPenawaran([{ tek: 'p', uk: 'A4' }], TEK, 15, false, 0), '');
+  assert.ok(/titik 2/.test(F.cekPenawaran([{ tek: 'p', uk: 'A4' }, { tek: 'p', uk: 'A3' }], TEK, 15, false, 0)));
+  assert.strictEqual(F.cekPenawaran([{ tek: 'p', uk: 'A3' }], TEK, 15, false, 40000), '', 'harga kesepakatan dianggap sudah termasuk');
+  assert.ok(/marker/.test(F.cekPenawaran([], TEK, 15, true, 0)));
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');

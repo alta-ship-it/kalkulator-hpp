@@ -134,6 +134,11 @@ h1 { font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); line-h
 .tile .k { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .tile .v { font-family: var(--font-display); font-size: clamp(28px, 7vw, 42px); font-weight: 700; line-height: 1.1; margin: 4px 0; overflow-wrap: anywhere; }
 .tile .s { font-size: 13px; color: var(--muted); }
+.tile.warn { border-top-color: #c62828; }
+.tile.warn .s { color: #c62828; font-weight: 700; }
+/* Peran: Marketing tidak melihat .r-staff dan .r-own; Admin tidak melihat .r-own. */
+body[data-role="mkt"] .r-staff, body[data-role="mkt"] .r-own, body[data-role="admin"] .r-own { display: none !important; }
+.rolebar { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (min-width: 860px) {
@@ -314,8 +319,19 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     <div class="choices" id="ws-choices"></div>
   </div>
 
+  <div id="v-role" hidden>
+    <div class="topbar"><button type="button" id="b-roleback">&larr; Kembali</button></div>
+    <h1 style="margin-top:12px">Pilih peran</h1>
+    <p class="lead">Tampilan menyesuaikan peran. Marketing tidak melihat laba, HPP, gaji, dan piutang.</p>
+    <div class="choices" id="role-choices"></div>
+    <div class="card" id="role-pin" hidden style="margin-top:16px"><h2 id="role-pin-t"></h2>
+      <div class="field full"><label for="f-rolepin">PIN</label><input type="password" class="txt" inputmode="numeric" autocomplete="off" id="f-rolepin"></div>
+      <div class="actions"><button type="button" class="primary" id="b-rolepin">Masuk</button></div>
+      <p class="note" id="role-note"></p></div>
+  </div>
+
   <div id="v-home">
-    <div class="topbar" style="justify-content:space-between"><span class="badge" id="ws-badge"></span><button type="button" id="b-ws">Ganti usaha</button></div>
+    <div class="topbar" style="justify-content:space-between"><span class="badge" id="ws-badge"></span><span class="rolebar"><button type="button" id="b-role">Peran</button><button type="button" id="b-ws">Ganti usaha</button></span></div>
     <div class="logobox"><img id="logo" alt=""></div>
     <h1>Pandera Production Hub</h1>
     <p class="lead">Hitung harga, catat order, produksi, dan gaji dalam satu tempat.</p>
@@ -325,23 +341,30 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         <div class="what">Order baru, FOB atau CMT</div>
         <div class="desc">Pilih kain dari kita (FOB) atau kain dari brand (CMT) di dalam order. Bisa diganti kapan saja.</div>
       </button>
-      <button type="button" class="choice pl" id="b-openpl">
+      <button type="button" class="choice pl r-staff" id="b-openpl">
         <div class="big">Packing list</div>
         <div class="what">Daftar barang yang dikirim</div>
         <div class="desc">Untuk kirim sampel, katalog, atau barang lain. Format bahasa Inggris dengan kop Pandera.</div>
       </button>
-      <button type="button" class="choice gj" id="b-opengj">
+      <button type="button" class="choice gj r-staff" id="b-opengj">
         <div class="big">Penggajian</div>
         <div class="what">Gaji pegawai per minggu</div>
         <div class="desc">Borongan (jumlah x tarif) dan harian (hari x upah), plus tambahan dan potongan. Rekap dan slip gaji PDF.</div>
       </button>
     </div>
-    <div class="card" style="margin-top:22px"><h2>Ringkasan pembayaran</h2><div id="pay-sum"></div></div>
-    <div class="card" style="margin-top:16px"><h2>Laporan laba</h2><p class="sub">Dihitung dari invoice, PO, dan gaji yang tercatat di aplikasi ini.</p><div class="field full"><label for="f-lbm">Bulan</label><select id="f-lbm"></select></div><div id="laba-sum"></div></div>
+    <div class="card r-staff" style="margin-top:22px"><h2>Ringkasan pembayaran</h2><div id="pay-sum"></div></div>
+    <div class="card r-own" style="margin-top:16px"><h2>Laporan laba</h2><p class="sub">Dihitung dari invoice, PO, dan gaji yang tercatat di aplikasi ini.</p><div class="field full"><label for="f-lbm">Bulan</label><select id="f-lbm"></select></div><div id="laba-sum"></div></div>
     <h2 style="margin-top:28px">Order tersimpan</h2>
     <p class="note">Ketuk Hitung harga di atas untuk order baru. Ketuk order di bawah untuk melanjutkan.</p>
     <div id="order-list"></div>
-    <div class="card" style="margin-top:20px"><h2>Sinkron antar perangkat</h2>
+    <div class="card r-own" style="margin-top:20px" id="c-role"><h2>Peran dan PIN</h2>
+      <p class="sub">Pilih peran lewat tombol Peran di atas. Marketing hanya melihat hitung harga dan surat penawaran, tanpa laba, HPP, gaji, dan piutang. Admin melihat order, PO, surat jalan, invoice, timeline, packing list, dan gaji, tanpa laba. Owner melihat semuanya.</p>
+      <div class="field full"><label for="f-pinown">PIN Owner (4 sampai 6 angka)</label><input type="password" class="txt" inputmode="numeric" autocomplete="new-password" id="f-pinown"></div>
+      <div class="field full"><label for="f-pinadm">PIN Admin (4 sampai 6 angka)</label><input type="password" class="txt" inputmode="numeric" autocomplete="new-password" id="f-pinadm"></div>
+      <div class="actions"><button type="button" class="primary" id="b-pinsave">Simpan PIN</button><button type="button" id="b-pinclear">Hapus semua PIN</button></div>
+      <p class="note" id="pin-note"></p>
+      <p class="note">PIN hanya menyembunyikan tampilan di HP ini, bukan pengamanan data. Data tetap tersimpan di HP ini.</p></div>
+    <div class="card r-staff" style="margin-top:20px"><h2>Sinkron antar perangkat</h2>
       <p class="sub" id="sync-state"></p>
       <div class="field full"><label>Alamat sinkron (URL Web App)</label><input type="text" id="f-syncurl" placeholder="https://script.google.com/macros/s/.../exec"></div>
       <div class="field full"><label>Kunci</label><input type="text" id="f-synckey"></div>
@@ -413,7 +436,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
               <tbody id="r-total"></tbody>
             </table>
           </div>
-          <p class="note">Modal total = biaya per pcs dikali jumlah order. Margin total = laba total dibagi omzet total.</p>
+          <p class="note r-own">Modal total = biaya per pcs dikali jumlah order. Margin total = laba total dibagi omzet total.</p>
         </div>
         <div class="card" id="col-pdf"></div>
       </div>
@@ -430,6 +453,15 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   var WSLIST = { pandera: 'Pandera Garmenindo', needlework: 'Needlework Sewing House' };
   var WS = 'pandera'; try { WS = localStorage.getItem('pandera-ws') || 'pandera'; } catch (e) {}
   if (!WSLIST[WS]) WS = 'pandera';
+
+  /* ---------- Peran: Marketing, Admin, Owner ---------- */
+  // Disimpan per HP, berlaku untuk semua usaha. PIN hanya menyembunyikan tampilan, bukan pengamanan data.
+  var ROLES = [['mkt', 'Marketing', 'Hitung harga dan surat penawaran. Laba, HPP, gaji, dan piutang tidak terlihat.'],
+    ['admin', 'Admin', 'Order, PO, surat jalan, invoice, timeline, packing list, dan gaji. Laba dan margin tidak terlihat.'],
+    ['owner', 'Owner', 'Semua, termasuk laba, HPP, katalog harga, dan pengaturan.']];
+  var ROLE = 'owner'; try { ROLE = localStorage.getItem('pandera-role') || 'owner'; } catch (e) {}
+  if (['mkt', 'admin', 'owner'].indexOf(ROLE) < 0) ROLE = 'owner';
+  document.body.setAttribute('data-role', ROLE);
   var SFX = WS === 'pandera' ? '' : '-' + WS;
   var ACC = WS === 'needlework' ? [168, 93, 68] : [3, 87, 166];
   if (WS === 'needlework') document.documentElement.style.setProperty('--kop', '#a85d44');
@@ -489,7 +521,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   };
 
   var MODES = [['rp', 'Rupiah per pcs'], ['markup', 'Persen dari biaya (HPP)'], ['margin', 'Persen dari harga jual']];
-  var PDFMODES = [['brand', 'Quotation'], ['sj', 'Surat jalan'], ['invoice', 'Invoice'], ['kw', 'Kwitansi'], ['po', 'PO ke subcon'], ['pok', 'PO kain ke supplier'], ['ttb', 'Tanda terima bahan dari brand'], ['internal', 'Rincian internal']];
+  var PDFMODES = [['brand', 'Quotation'], ['sj', 'Surat jalan'], ['invoice', 'Invoice'], ['kw', 'Kwitansi'], ['po', 'PO ke subcon'], ['pok', 'PO kain ke supplier'], ['ttb', 'Tanda terima bahan dari brand'], ['internal', 'Rincian internal (jangan dikirim ke klien)']];
 
   var scheme = null;
   var state = load();
@@ -639,6 +671,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var d = JSON.parse(JSON.stringify(o.d)), k;
     for (k in DEF) if (GLOBAL.indexOf(k) < 0) state[k] = d[k] !== undefined ? d[k] : JSON.parse(JSON.stringify(DEF[k]));
     state.orderId = id;
+    state.pdfMode = 'brand';
     save(); renderAtt();
     enter(state.scheme || 'FOB');
   }
@@ -651,6 +684,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     keep.links = []; keep.ttd2 = {}; keep.pokItems = []; keep.pokVendor = ''; keep.pokNomor = ''; keep.ttb = []; keep.ttbSel = ''; keep.kwSel = ''; keep.kwNos = {}; keep.kwFrom = ''; keep.kwAmount = 0; keep.kwFor = ''; keep.samples = []; keep.tl = []; keep.tlPo = ''; keep.tlKirim = ''; keep.tlMulai = ''; keep.tlBatch = []; keep.tlH = {}; keep.tlDone = {}; keep.invNos = {}; keep.piutang = []; keep.utang = []; keep.grid = []; keep.emb = []; keep.orderId = 'o' + Date.now().toString(36); keep.scheme = sch;
     if (sch === 'FOB') keep.bahanSrc = 'katalog';
     for (var k in keep) state[k] = keep[k];
+    state.pdfMode = 'brand';
     orders.list.unshift({ id: state.orderId, upd: Date.now(), d: perOrder(state) });
     save(); renderAtt();
     enter(sch);
@@ -946,7 +980,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       var gs = state.bahanSrc === 'katalog' && scheme === 'FOB' ? katGroups() : [], rg = gs.length ? rowGroup(r, gs) : null;
       return '<div class="grow"><div class="ghead"><input type="text" class="txt" data-gi="' + i + '" data-gf="w" placeholder="Warna" value="' + esc(r.w || '') + '">' +
         '<button type="button" class="x" data-gdel="' + i + '" aria-label="Hapus warna">&times;</button></div>' +
-        (gs.length ? '<select data-gi="' + i + '" data-gf="k" style="width:100%;margin:6px 0" aria-label="Kelompok harga kain"><option value="">Kelompok harga kain...</option>' + gs.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + (rg === e ? ' selected' : '') + '>' + esc((e.w || 'Harga') + ' · ' + rp(e.h) + '/' + satLabel(e.u)) + '</option>'; }).join('') + '</select>' : '') +
+        (gs.length ? '<select data-gi="' + i + '" data-gf="k" style="width:100%;margin:6px 0" aria-label="Kelompok harga kain"><option value="">Kelompok harga kain...</option>' + gs.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + (rg === e ? ' selected' : '') + '>' + esc((e.w || 'Harga') + (ROLE !== 'mkt' ? ' · ' + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>'; }).join('') + '</select>' : '') +
         '<div class="gcells">' +
         sz.map(function (s) { return '<label><span>' + esc(s) + '</span><input type="text" class="num" inputmode="numeric" data-gi="' + i + '" data-gs="' + esc(s) + '" value="' + fmtIn(+(r.q || {})[s] || 0) + '"></label>'; }).join('') +
         '</div><div class="gsum">Total ' + esc(r.w || 'warna ini') + ': <b>' + n(rowTotal(r)) + '</b> pcs</div></div>';
@@ -1114,6 +1148,26 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return Math.round(base * (1 + (w - 1) * (pct || 0) / 100));
   }
 
+  // Elemen berkelas r-staff hanya untuk Admin dan Owner, r-own hanya untuk Owner.
+  function bolehLihat(role, cls) {
+    cls = ' ' + (cls || '') + ' ';
+    if (cls.indexOf(' r-own ') >= 0) return role === 'owner';
+    if (cls.indexOf(' r-staff ') >= 0) return role !== 'mkt';
+    return true;
+  }
+  // Isi PDF yang boleh dibuat tiap peran: Marketing hanya Quotation, Admin semua kecuali Rincian internal.
+  function pdfModesFor(role, list) {
+    return list.filter(function (m) { return role === 'owner' || (role === 'admin' ? m[0] !== 'internal' : m[0] === 'brand'); });
+  }
+  // Alasan surat penawaran belum boleh dibuat, atau '' kalau aman. Harga kesepakatan (hargaFix) dianggap sudah termasuk sablon/bordir.
+  function cekPenawaran(emb, tek, pct, sibuk, hargaFix) {
+    if (sibuk) return 'Harga masih dihitung karena marker sedang disusun. Tunggu sebentar.';
+    if (hargaFix > 0) return '';
+    var kosong = (emb || []).map(function (t, i) { return embHarga(t, tek, pct) > 0 ? 0 : i + 1; }).filter(function (x) { return x; });
+    if (!kosong.length) return '';
+    return 'Harga sablon/bordir titik ' + kosong.join(', ') + ' belum ada di daftar harga, jadi harga ini belum termasuk sablon/bordir. Isi dulu Daftar harga embellishment.';
+  }
+
   /* ---------- Isian ---------- */
   function selectHTML(key, list) {
     var h = '<select id="f-' + key + '" data-k="' + key + '">';
@@ -1124,7 +1178,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var key = f[0], label = f[1], kind = f[2], hint = f[3];
     var h = '<div class="field' + (kind === 'area' || kind === 'pdf' || kind === 'ttbsel' || kind === 'kwsel' || kind === 'kmode' || kind === 'satuan' || kind === 'vendor' || kind === 'povendor' || kind === 'bsrc' || kind === 'toko' || kind === 'bahansel' || kind === 'warna' || kind === 'pmmodel' || kind === 'cmode' || kind === 'dlvsel' || key === 'sizes' ? ' full' : '') + '"><label for="f-' + key + '">' + esc(label) + '</label>';
     if (kind === 'mode') h += selectHTML(key, MODES);
-    else if (kind === 'pdf') h += selectHTML(key, PDFMODES);
+    else if (kind === 'pdf') h += selectHTML(key, pdfModesFor(ROLE, PDFMODES));
     else if (kind === 'check') return '<label class="chk"><input type="checkbox" id="f-' + key + '" data-k="' + key + '"' + (state[key] ? ' checked' : '') + '> ' + esc(label) + '</label>';
     else if (kind === 'dlvsel') h += '<select id="f-' + key + '" data-k="' + key + '"></select>';
     else if (kind === 'ttbsel' || kind === 'kwsel') h += '<select id="f-' + key + '" data-k="' + key + '"></select>';
@@ -1195,14 +1249,15 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         '<div class="field"><label>Ukuran desain</label><select data-ei="' + i + '" data-ef="uk">' + EMB_UK.map(function (u) { return '<option value="' + u[0] + '"' + (t.uk === u[0] ? ' selected' : '') + '>' + u[1] + '</option>'; }).join('') + '</select></div>' +
         (bisaCm ? '<div class="field"><label>Lebar x tinggi (cm)</label><div style="display:flex;gap:6px;align-items:center"><input type="text" class="num" inputmode="decimal" autocomplete="off" data-ei="' + i + '" data-ef="w" aria-label="Lebar cm" value="' + fmtIn(t.w || 0) + '"><span>x</span><input type="text" class="num" inputmode="decimal" autocomplete="off" data-ei="' + i + '" data-ef="h" aria-label="Tinggi cm" value="' + fmtIn(t.h || 0) + '"></div></div>' : '') +
         (tk.warna ? '<div class="field"><label>Jumlah warna</label><input type="text" class="num" inputmode="numeric" autocomplete="off" data-ei="' + i + '" data-ef="warna" value="' + fmtIn(t.warna || 1) + '"></div>' : '') +
-        '<div class="field full"><label>Dikerjakan oleh</label><select class="vsel" data-ei="' + i + '" data-ef="by">' + vendorOptions(t.by) + '</select></div>' +
+        '<div class="field full r-staff"><label>Dikerjakan oleh</label><select class="vsel" data-ei="' + i + '" data-ef="by">' + vendorOptions(t.by) + '</select></div>' +
         '<div class="hint" data-eprice="' + i + '">' + embPriceNote(t, tk, harga) + '</div></div>';
     }).join('') || '<p class="note">Belum ada sablon atau bordir. Tambah satu titik untuk tiap posisi desain.</p>';
   }
   function embPriceNote(t, tk, harga) {
     if (!tk || !tk.id) return 'Pilih teknik.';
     var base = t.uk === 'cm' ? tk.cm2 : tk[t.uk];
-    if (!base) return 'Harga ' + esc(tk.n) + ' ukuran ' + (t.uk === 'cm' ? 'per cm²' : t.uk) + ' belum diisi. Isi di "Daftar harga embellishment" di bawah.';
+    if (!base) return '<b style="color:#c62828">Harga ' + esc(tk.n) + ' ukuran ' + (t.uk === 'cm' ? 'per cm²' : t.uk) + ' belum ada.</b> ' + (ROLE === 'mkt' ? 'Surat penawaran belum bisa dibuat. Minta Owner mengisi daftar harganya.' : 'Isi di "Daftar harga embellishment" di bawah.');
+    if (ROLE === 'mkt') return 'Harga sudah ada di daftar harga.';
     return '<b>' + rp(harga) + ' per pcs</b>' + (t.uk === 'cm' ? ' (' + fmtIn((t.w || 0) * (t.h || 0)) + ' cm² x ' + rp(tk.cm2) + ')' : '') +
       (tk.warna && (t.warna || 1) > 1 ? ', sudah termasuk tambahan ' + Math.round(t.warna - 1) + ' warna x ' + fmtIn(state.embWarnaPct) + '%' : '');
   }
@@ -1600,6 +1655,19 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var h = byQ ? rows.reduce(function (a, x) { return a + x.g.h * x.q; }, 0) / tq : rows.reduce(function (a, x) { return a + x.g.h; }, 0) / rows.length;
     return { h: Math.round(h), u: u, byQ: byQ, rows: rows };
   }
+  // Marker masih disusun (atau pola masih dimuat): harga kain belum final.
+  function markerSibuk() {
+    if (scheme !== 'FOB' || state.bahanSrc !== 'katalog' || state.kerjaMode === 'fob' || state.consMode === 'efis' || !state.bahanSel) return false;
+    if (pmState === 1) return true;
+    var kc = katCalc(); return !!(kc && kc.markerFail === 'Menyusun marker...');
+  }
+  // Alasan harga belum boleh dipakai untuk surat penawaran ('' kalau aman).
+  function alasanTahan() {
+    var w = cekPenawaran(state.emb, state.embTek, state.embWarnaPct, markerSibuk(), state.hargaFix);
+    if (w) return w;
+    if (scheme === 'FOB' && state.bahanSrc === 'katalog' && state.kerjaMode !== 'fob' && !state.bahanSel && !(state.hargaFix > 0)) return 'Pilih toko dan jenis bahan dulu. Harga ini belum memakai bahan order ini.';
+    return '';
+  }
   function applyKatalog() {
     if (state.bahanSrc !== 'katalog') return;
     var av = katAvg(); if (av) { state.hargaK = av.h; state.satuanK = av.u; }
@@ -1625,14 +1693,14 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return '<option value="">' + (list.length ? 'Pilih jenis bahan' : (state.tokoSel ? 'Belum ada bahan dari toko ini' : 'Belum ada katalog bahan')) + '</option>' +
       list.map(function (b) {
         var es = (b.harga || []).filter(function (x) { return (!state.tokoSel || x.t === state.tokoSel) && x.h > 0; }).sort(function (x, y) { return x.h - y.h; }), e = es[0];
-        return '<option value="' + esc(b.id) + '"' + (state.bahanSel === b.id ? ' selected' : '') + '>' + esc((b.n || 'Bahan') + (b.gsm ? ' · ' + fmtIn(b.gsm) + ' gsm' : '') + (e ? ' · ' + (es.length > 1 ? 'mulai ' : '') + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>';
+        return '<option value="' + esc(b.id) + '"' + (state.bahanSel === b.id ? ' selected' : '') + '>' + esc((b.n || 'Bahan') + (b.gsm ? ' · ' + fmtIn(b.gsm) + ' gsm' : '') + (e && ROLE !== 'mkt' ? ' · ' + (es.length > 1 ? 'mulai ' : '') + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>';
       }).join('');
   }
   // Pilihan warna / kelompok harga untuk bahan ini di toko yang dipilih.
   function warnaOptions() {
     var b = bahanById(state.bahanSel), es = b ? (b.harga || []).filter(function (x) { return x.t === state.tokoSel; }) : [];
     if (!es.length) return '<option value="">-</option>';
-    return es.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + ((e.w || '') === state.warnaK ? ' selected' : '') + '>' + esc((e.w || 'Harga') + ' · ' + rp(e.h) + '/' + satLabel(e.u)) + '</option>'; }).join('');
+    return es.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + ((e.w || '') === state.warnaK ? ' selected' : '') + '>' + esc((e.w || 'Harga') + (ROLE !== 'mkt' ? ' · ' + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>'; }).join('');
   }
   function refreshKatSelects() {
     var w = document.getElementById('f-warnaK'); if (w) w.innerHTML = warnaOptions();
@@ -2139,10 +2207,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div class="actions" style="margin-top:6px"><button type="button" id="b-tsadd">+ Tahap</button><button type="button" id="b-tlnew">' + (state.tl.length ? 'Ulang dari tahapan default' : 'Buat tahapan') + '</button><button type="button" id="b-tlsave">Jadikan tahapan default</button></div></details></div>';
     if (fob) {
       h += '<div class="card" id="c-bahan"><h2>1. Bahan</h2><p class="sub">Pilih toko dan jenis bahan. Kebutuhan kain dihitung dari size chart memakai pola Pattern Maker.</p>' +
-        fieldHTML(['bahanSrc', 'Cara isi bahan', 'bsrc']) +
+        '<div class="r-staff">' + fieldHTML(['bahanSrc', 'Cara isi bahan', 'bsrc']) + '</div>' +
         '<div id="bahan-kat">' + fieldHTML(['tokoSel', '1.1 Toko', 'toko']) + fieldHTML(['bahanSel', '1.2 Jenis bahan', 'bahansel']) + fieldHTML(['warnaK', 'Warna / kelompok harga', 'warna']) +
-        '<p class="note" id="kat-cheap"></p>' +
-        fieldHTML(['hargaK', 'Harga bahan di toko ini (Rp)']) + fieldHTML(['satuanK', 'Harga per', 'satk']) + '<p class="note" id="kat-hkg"></p>' +
+        '<div class="r-staff"><p class="note" id="kat-cheap"></p>' +
+        fieldHTML(['hargaK', 'Harga bahan di toko ini (Rp)']) + fieldHTML(['satuanK', 'Harga per', 'satk']) + '<p class="note" id="kat-hkg"></p></div>' +
         fieldHTML(['gsm', '1.3 Gramasi (gsm)']) + fieldHTML(['lebarK', 'Lebar kain (cm)']) + fieldHTML(['tubular', 'Kain tubular (lebar terbuka = lebar x 2)', 'check']) +
         '<h3 style="margin:14px 0 4px;font-size:15px">1.4 Consumption dari size chart</h3>' +
         fieldHTML(['pmModel', 'Model pola (Pattern Maker)', 'pmmodel']) +
@@ -2153,13 +2221,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         '<div id="mkmax-box">' + fieldHTML(['mkMax', 'Panjang meja potong (m)', null, 'Marker tidak dibuat lebih panjang dari ini. Kalau tidak muat, ukuran dibagi ke beberapa marker. Isi 0 kalau bebas.']) + '</div>' +
         '<div id="kat-marker"></div>' +
         fieldHTML(['rol', 'Berat satu roll kain (kg)']) +
-        '<div id="kat-sum"></div></div>' +
-        '<div id="bahan-man">' + fieldHTML(['satuan', 'Kain dibeli per', 'satuan']) +
+        '<div id="kat-sum" class="r-staff"></div></div>' +
+        '<div id="bahan-man" class="r-staff">' + fieldHTML(['satuan', 'Kain dibeli per', 'satuan']) +
         '<div id="bahan-kg">' + [['kain', 'Harga kain per kg (Rp)'], ['hasil', 'Hasil kain (pcs per kg)', null, 'Rata-rata semua ukuran. Untuk ukuran L sekitar 3,0.']].map(fieldHTML).join('') + '</div>' +
         '<div id="bahan-m">' + [['kainM', 'Harga kain utama per meter (Rp)'], ['pakaiM', 'Pemakaian kain utama per pcs (meter)', null, 'Contoh: coach jacket sekitar 1,6 m, blazer sekitar 1,8 m. Cek dari marker.'],
           ['furingM', 'Harga furing per meter (Rp)', null, 'Isi 0 kalau tanpa furing.'], ['pakaiFuring', 'Pemakaian furing per pcs (meter)']].map(fieldHTML).join('') +
         '<div class="hint">Kancing, resleting, kain keras, label, dan aksesoris lain masukkan di kartu Operasional.</div></div></div>' +
-        '<div class="total"><span>Biaya bahan per pcs</span><span id="x-bahan"></span></div></div>';
+        '<div class="total r-staff"><span>Biaya bahan per pcs</span><span id="x-bahan"></span></div></div>';
       h += '<div class="card" id="c-katalog"><details><summary>Daftar toko kain dan katalog bahan</summary>' +
         '<p class="sub">Dipakai untuk semua order. Harga dari toko bisa per kg, per meter, atau per yard.</p>' +
         '<h3 style="margin:10px 0 6px;font-size:15px">Toko kain</h3><div id="toko-rows"></div><div class="actions"><button type="button" id="b-kadd">+ Tambah toko</button></div>' +
@@ -2179,13 +2247,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div id="kerja-borongan">' + [['byCmt', 'Vendor subcon', 'vendor'], ['cmtSub', 'Harga borongan per pcs (Rp)', null, 'Satu harga untuk cutting, making, dan trimming.']].map(fieldHTML).join('') + '</div>' +
       '<div id="kerja-fob">' + [['byFob', 'Vendor subcon FOB', 'vendor'], ['fobSub', 'Harga FOB dari vendor per pcs (Rp)', null, 'Vendor yang membeli bahan dan menjahit sampai jadi. Kartu Bahan dan Rib tidak dipakai.']].map(fieldHTML).join('') + '</div>' +
       '<div class="total"><span>Total pengerjaan</span><span id="x-kerja"></span></div></div>';
-    h += '<div class="card" id="c-emb"><h2>' + (fob ? '3' : '2') + '. Embellishment</h2>' +
+    h += '<div class="card" id="c-emb"><h2>' + ((fob ? 3 : 2) - (ROLE === 'mkt' ? 1 : 0)) + '. Embellishment</h2>' +
       '<p class="sub">Sablon, bordir, dan dekorasi lain. Satu baris untuk tiap titik desain. Harga per pcs dihitung otomatis dari ukuran dan daftar harga.</p>' +
       '<datalist id="emb-pos"><option value="Dada depan"><option value="Dada kiri"><option value="Dada kanan"><option value="Punggung"><option value="Tengkuk"><option value="Lengan kiri"><option value="Lengan kanan"><option value="Bawah depan"><option value="Bawah belakang"></datalist>' +
       '<div id="emb-rows"></div>' +
       '<div class="actions" style="margin-top:6px"><button type="button" id="b-eadd">+ Tambah titik</button></div>' +
-      '<div class="total"><span>Total embellishment per pcs</span><span id="x-emb"></span></div>' +
-      '<details style="margin-top:12px"><summary>Daftar harga embellishment</summary>' +
+      '<div class="total r-staff"><span>Total embellishment per pcs</span><span id="x-emb"></span></div>' +
+      '<details class="r-staff" style="margin-top:12px"><summary>Daftar harga embellishment</summary>' +
       '<p class="sub">Dipakai untuk semua order. Isi harga per pcs per titik dari vendor. Kolom per cm² untuk desain yang sangat kecil. Kosong (0) berarti ukuran itu tidak dipakai.</p>' +
       fieldHTML(['embWarnaPct', 'Kenaikan per tambahan warna (%)', null, 'Untuk teknik yang dicentang "Per warna". Harga 1 warna dipakai sebagai dasar, tiap warna berikutnya menambah persen ini.']) +
       '<div id="embtek-rows"></div><div class="actions"><button type="button" id="b-ptadd">+ Tambah teknik</button></div></details></div>';
@@ -2208,7 +2276,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       ['target', 'Target laba bersih (Rp per pcs)'],
       ['hargaFix', 'Harga jual sesuai kesepakatan (Rp per pcs)', null, 'Isi kalau harga sudah disepakati dengan brand. Laba, margin, dan surat penawaran ikut berubah. Isi 0 untuk memakai harga hasil hitungan.'],
       ['targetPct', 'Target laba bersih (%)', null, 'Untuk CMT, persen dihitung dari biaya pengerjaan saja, jadi labanya kecil. Untuk CMT lebih aman pakai Rupiah per pcs.']
-    ]);
+    ], '', 'c-target');
     h += card('Surat penawaran', 'Kop surat dan syarat diambil dari default usaha. Kepada dan u.p. dari kartu Order, spesifikasi dari kartu Bahan dan ukuran.', [
       ['nomor', 'Nomor surat (kosongkan untuk otomatis)', 'text']
     ], '<div class="field full"><label>Kepada</label><div class="hint" id="q-to"></div></div>' +
@@ -2242,7 +2310,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (fob) more.push(['susut', 'Cadangan susut kain (%)', null, 'Tambah 1-3% kalau ada sisa potongan']);
     more.push(['reject', 'Cadangan reject (%)', null, 'Persen dari biaya kain dan pengerjaan untuk barang cacat']);
     more.push(['bulat', 'Pembulatan harga jual (Rp)', null, 'Harga jual dibulatkan ke atas']);
-    h += '<div class="card"><details><summary>Pengaturan tambahan</summary>' + more.map(fieldHTML).join('') + '</details></div>';
+    h += '<div class="card r-own"><details><summary>Pengaturan tambahan</summary>' + more.map(fieldHTML).join('') + '</details></div>';
+    // Kartu produksi dan biaya hanya untuk Admin/Owner; target laba hanya Owner.
+    var RC = { 'c-tl': 'r-staff', 'c-katalog': 'r-staff', 'c-rib': 'r-staff', 'c-kerja': 'r-staff', 'c-custom': 'r-staff', 'c-vendor': 'r-staff',
+      'c-sample': 'r-staff', 'c-ttb': 'r-staff', 'c-pay': 'r-staff', 'c-dlv': 'r-staff', 'c-kop': 'r-staff', 'c-target': 'r-own' };
+    Object.keys(RC).forEach(function (id) { h = h.replace('class="card" id="' + id + '"', 'class="card ' + RC[id] + '" id="' + id + '"'); });
     document.getElementById('col-inputs').innerHTML = h;
     renderCustom(); renderEmb(); renderEmbTek(); renderVendors(); renderKatalog(); renderSc(); renderAtt(); renderGrid(); renderDlv(); renderLinks(); renderPay(); renderPok(); renderTtb(); refreshKwSel(); renderSamples(); renderTl();
 
@@ -2277,7 +2349,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<div class="hint" id="po-info"></div></div>' +
       '<div class="actions"><button type="button" id="b-preview">Lihat preview</button><button type="button" class="primary" id="b-share">Bagikan PDF</button><button type="button" id="b-save">Simpan ke File</button><button type="button" id="b-print">Cetak</button></div>' +
       '<p class="note" id="pdf-note"></p>' +
-      '<div class="actions"><button type="button" id="b-reset">Kembalikan ke contoh</button></div>';
+      '<div class="actions r-own"><button type="button" id="b-reset">Kembalikan ke contoh</button></div>';
   }
 
   function renderCustom() {
@@ -2359,23 +2431,26 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     el = document.getElementById('f-target'); if (el) el.parentNode.hidden = state.mode !== 'rp';
     el = document.getElementById('f-targetPct'); if (el) el.parentNode.hidden = state.mode === 'rp';
 
-    document.getElementById('t-v').textContent = rp(c.harga);
-    document.getElementById('t-s').textContent = 'Laba ' + rp(c.laba) + ' per pcs, margin ' + pct(c.margin);
+    // Harga belum final selama marker disusun; peringatan merah kalau sablon/bordir belum ada harganya.
+    var sibuk = markerSibuk(), why = alasanTahan();
+    document.getElementById('t-v').textContent = sibuk ? 'Menghitung...' : rp(c.harga);
+    document.getElementById('t-s').textContent = why || (ROLE === 'owner' ? 'Laba ' + rp(c.laba) + ' per pcs, margin ' + pct(c.margin) : 'Total ' + rp(c.omzet) + ' untuk ' + n(state.qty) + ' pcs');
+    document.getElementById('tile').classList.toggle('warn', !!why);
     document.getElementById('r-sub').textContent = (state.nama ? state.nama + ', ' : '') + n(state.qty) + ' pcs';
 
-    var h = parts(c).map(function (p) { return row(p[0], n(p[1])); }).join('');
-    h += row('Total biaya per pcs', n(c.hpp), 'strong sep') +
-      row(targetLabel(), n(c.target)) +
-      row('Harga jual', n(c.harga), 'hl') +
-      row('Laba per pcs', n(c.laba)) +
-      row('Margin', pct(c.margin));
+    var h = '';
+    if (ROLE !== 'mkt') h += parts(c).map(function (p) { return row(p[0], n(p[1])); }).join('') + row('Total biaya per pcs', n(c.hpp), 'strong sep');
+    if (ROLE === 'owner') h += row(targetLabel(), n(c.target));
+    h += row('Harga jual', sibuk ? '...' : n(c.harga), 'hl');
+    if (ROLE === 'owner') h += row('Laba per pcs', n(c.laba)) + row('Margin', pct(c.margin));
     document.getElementById('r-body').innerHTML = h;
 
-    document.getElementById('r-total').innerHTML =
+    document.getElementById('r-total').innerHTML = ROLE === 'owner' ?
       row('Modal total', rp(c.modal), 'strong') +
       row('Omzet total', rp(c.omzet)) +
       row('Laba total', rp(c.labaTotal), 'hl') +
-      row('Margin total', pct(c.margin));
+      row('Margin total', pct(c.margin)) :
+      (ROLE === 'admin' ? row('Modal total', rp(c.modal), 'strong') : '') + row('Jumlah', n(state.qty) + ' pcs') + row('Total harga', sibuk ? '...' : rp(c.omzet), 'hl');
     renderSlides();
   }
 
@@ -2383,7 +2458,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   // Satu kartu tampil sekali waktu. Pindah dengan tombol, chip di atas, atau geser layar ke kiri/kanan.
   var slideCur = null, slideIdx = 0;
   function slideCards() {
-    return Array.prototype.slice.call(document.querySelectorAll('#v-calc .layout > .stack > .card')).filter(function (c) { return !c.hidden; });
+    return Array.prototype.slice.call(document.querySelectorAll('#v-calc .layout > .stack > .card')).filter(function (c) { return !c.hidden && bolehLihat(ROLE, c.className); });
   }
   function slideTitle(c) {
     var h = c.querySelector('h2') || c.querySelector('summary');
@@ -2438,8 +2513,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var skemaTxt = fob ? (state.kerjaMode === 'fob' ? 'FOB, dikerjakan vendor subcon (vendor beli bahan dan jahit)' : 'FOB (kain dari konveksi)') : 'CMT (kain dari brand)';
     var d = { meta: [['Tanggal', date], ['Untuk', state.brand || '-'], ['Dari', state.usaha || '-'], ['Produk', state.nama || '-'], ['Skema', skemaTxt]], sections: [], note: '' };
     if (state.pdfMode === 'internal') {
-      d.title = 'Rincian Hitung Harga Konveksi (Internal)';
-      d.file = 'Internal-Cost-Breakdown-' + scheme;
+      d.title = 'Rincian Internal - JANGAN DIKIRIM KE KLIEN';
+      d.file = 'INTERNAL-Jangan-Dikirim-Rincian-Harga-' + scheme;
       d.sections.push({ head: 'Biaya per pcs', rows: parts(c).map(function (p) { return { l: p[0], v: rp(p[1]) }; }).concat([{ l: 'Total biaya per pcs', v: rp(c.hpp), b: 1 }]) });
       d.sections.push({ head: 'Harga dan laba per pcs', rows: [
         { l: targetLabel(), v: rp(c.target) },
@@ -2579,7 +2654,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     function one() {
       var c = calc(state, scheme);
       return { produk: state.nama || '-', spek: spekText(), qtyN: state.qty, harga: c.harga, total: c.omzet,
-        sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, false, en) : null };
+        sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, true, en) : null };
     }
     var list = [one()];
     (state.links || []).forEach(function (id) { var it = withOrder(id, one); if (it) list.push(it); });
@@ -2618,7 +2693,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       produk: state.nama || '-', spek: spekText(), qty: en(state.qty) + ' pcs', harga: 'Rp ' + en(c.harga), total: 'Rp ' + en(c.omzet),
       notes: [['Price includes', termasuk], ['Price excludes', termOf('belum', 'tBelum')], ['Payment terms', termOf('bayar', 'tBayar')],
         ['Delivery and production time', termOf('kirim', 'tKirim')], ['Other terms', termOf('ketentuan', 'tKetentuan')]].filter(function (x) { return x[1] && String(x[1]).trim(); }),
-      ttd: state.ttd || state.usaha, ttdImg: state.ttdImg, sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, false, en) : null
+      ttd: state.ttd || state.usaha, ttdImg: state.ttdImg, sizes: state.grid.length ? sizeTable(function (r, s) { return (r.q || {})[s]; }, true, en) : null
     };
   }
 
@@ -3633,6 +3708,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (curView === 'pl' && !plData()) { setNote('Tambahkan minimal satu barang.'); return; }
     if (curView === 'gj' && !gjData()) { setNote('Belum ada pegawai di minggu ini.'); return; }
     if (pendingFile && !saveOnly) { var pf = pendingFile; pendingFile = null; shareFile(pf.file, pf.blob, pf.name, pf.title, pf.msg); return; }
+    if (curView === 'calc' && state.pdfMode === 'brand') { var why = alasanTahan(); if (why) { setNote(why); return; } }
     var d = docData();
     var doc;
     if (state.pdfMode === 'pok' && !pokData()) { setNote('Pilih supplier dan isi barang yang dipesan.'); return; }
@@ -3681,7 +3757,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       });
       return go(ih);
     }
-    if (m !== 'internal') return go(quoteHTML(quoteData()) + attPagesHTML(attFor('brand'), 'Attachment'));
+    if (m !== 'internal') {
+      var why = alasanTahan();
+      if (why) { setNote(why); return; }
+      return go(quoteHTML(quoteData()) + attPagesHTML(attFor('brand'), 'Attachment'));
+    }
     h = '<h1>' + esc(d.title) + '</h1>';
     d.meta.forEach(function (mm) { h += '<div class="m"><b>' + esc(mm[0]) + '</b>' + esc(mm[1]) + '</div>'; });
     d.sections.forEach(function (s) {
@@ -3756,6 +3836,72 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     ['v-home', 'v-calc', 'v-pl', 'v-gj'].forEach(function (v) { var el = document.getElementById(v); if (el) el.hidden = true; });
     document.getElementById('v-ws').hidden = false; window.scrollTo(0, 0);
   }
+  /* ---------- Pilih peran dan PIN ---------- */
+  function roleName(r) { var x = ROLES.filter(function (m) { return m[0] === r; })[0]; return x ? x[1] : r; }
+  function pinHash(p) { var h = 5381, t = 'pandera:' + p; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h >>> 0); }
+  function pins() { try { return JSON.parse(localStorage.getItem('pandera-pin') || '{}') || {}; } catch (e) { return {}; } }
+  function renderRoleBtn() {
+    var b = document.getElementById('b-role'); if (b) b.textContent = 'Peran: ' + roleName(ROLE);
+    var el = document.getElementById('pin-note'); if (!el) return;
+    var ps = pins();
+    el.textContent = 'PIN Owner: ' + (ps.owner ? 'sudah diatur' : 'belum diatur') + '. PIN Admin: ' + (ps.admin ? 'sudah diatur' : 'belum diatur, pakai PIN Owner') + '.' +
+      (ps.owner ? '' : ' Atur PIN Owner sebelum HP dipakai marketing atau admin, supaya mereka tidak bisa pindah ke Owner.');
+  }
+  var roleWant = null;
+  function showRoles() {
+    roleWant = null;
+    var ps = pins();
+    document.getElementById('role-choices').innerHTML = ROLES.map(function (r) {
+      var lock = r[0] !== ROLE && r[0] !== 'mkt' && ROLE !== 'owner' && (r[0] === 'owner' ? ps.owner : (ps.admin || ps.owner));
+      return '<button type="button" class="choice" data-role="' + r[0] + '"><div class="big">' + esc(r[1]) + '</div><div class="what">' + (r[0] === ROLE ? 'Peran sekarang' : lock ? 'Perlu PIN' : 'Tanpa PIN') + '</div><div class="desc">' + esc(r[2]) + '</div></button>';
+    }).join('');
+    document.getElementById('role-pin').hidden = true;
+    ['v-home', 'v-calc', 'v-pl', 'v-gj', 'v-ws'].forEach(function (v) { var el = document.getElementById(v); if (el) el.hidden = true; });
+    document.getElementById('v-role').hidden = false; window.scrollTo(0, 0);
+  }
+  // Pindah ke peran yang lebih rendah tidak perlu PIN. Owner bebas pindah. Admin bisa dibuka dengan PIN Admin atau PIN Owner.
+  function pickRole(r) {
+    var ps = pins(), need = '';
+    if (ROLE !== 'owner' && r !== ROLE) {
+      if (r === 'owner' && ps.owner) need = 'owner';
+      if (r === 'admin' && (ps.admin || ps.owner)) need = 'admin';
+    }
+    if (!need) { setRole(r); return; }
+    roleWant = r;
+    document.getElementById('role-pin-t').textContent = 'Masukkan PIN ' + roleName(r);
+    document.getElementById('role-note').textContent = r === 'admin' && !ps.admin ? 'PIN Admin belum diatur. Pakai PIN Owner.' : '';
+    document.getElementById('role-pin').hidden = false;
+    var f = document.getElementById('f-rolepin'); f.value = ''; f.focus();
+  }
+  function tryPin() {
+    var h = pinHash(document.getElementById('f-rolepin').value.trim()), ps = pins();
+    var ok = roleWant === 'owner' ? h === ps.owner : (h === ps.admin || h === ps.owner);
+    if (!ok) { document.getElementById('role-note').textContent = 'PIN salah.'; return; }
+    setRole(roleWant);
+  }
+  function setRole(r) {
+    ROLE = r; roleWant = null;
+    try { localStorage.setItem('pandera-role', r); } catch (e) {}
+    document.body.setAttribute('data-role', r);
+    home();
+  }
+  function savePins() {
+    var o = document.getElementById('f-pinown').value.trim(), a = document.getElementById('f-pinadm').value.trim(), ps = pins();
+    var el = document.getElementById('pin-note');
+    if ((o && !/^\d{4,6}$/.test(o)) || (a && !/^\d{4,6}$/.test(a))) { el.textContent = 'PIN harus 4 sampai 6 angka.'; return; }
+    if (!o && !a) { el.textContent = 'Isi PIN Owner atau PIN Admin dulu.'; return; }
+    if (o) ps.owner = pinHash(o);
+    if (a) ps.admin = pinHash(a);
+    try { localStorage.setItem('pandera-pin', JSON.stringify(ps)); } catch (e) {}
+    document.getElementById('f-pinown').value = ''; document.getElementById('f-pinadm').value = '';
+    renderRoleBtn(); el.textContent = 'PIN disimpan. ' + el.textContent;
+  }
+  function clearPins() {
+    if (!confirm('Hapus semua PIN? Setelah ini siapa saja bisa pindah ke Owner tanpa PIN.')) return;
+    try { localStorage.removeItem('pandera-pin'); } catch (e) {}
+    renderRoleBtn();
+  }
+
   function pickWs(w) {
     try { sessionStorage.setItem('ws-ok', '1'); localStorage.setItem('pandera-ws', w); } catch (e) {}
     if (w !== WS) { location.reload(); return; }
@@ -3764,6 +3910,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
 
   function home() {
     scheme = null; curView = 'home';
+    var vr = document.getElementById('v-role'); if (vr) vr.hidden = true;
+    if (ROLE !== 'owner' && !pdfModesFor(ROLE, PDFMODES).some(function (m) { return m[0] === state.pdfMode; })) { state.pdfMode = 'brand'; save(); }
+    renderRoleBtn();
     var vp = document.getElementById('v-pl'); if (vp) vp.hidden = true;
     var vg = document.getElementById('v-gj'); if (vg) vg.hidden = true;
     renderOrders(); renderPaySummary(); renderLaba();
@@ -3945,6 +4094,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (!t || !t.closest) return;
     if (curView === 'gj' && gjClick(t)) return;
     var wsb = t.closest('[data-ws]'); if (wsb) { pickWs(wsb.getAttribute('data-ws')); return; }
+    var rb = t.closest('button[data-role]');
+    if (rb) { pickRole(rb.getAttribute('data-role')); return; }
     var ch = t.closest('[data-scheme]');
     if (ch) { newOrder(ch.getAttribute('data-scheme')); return; }
     var sg = t.closest('[data-sch]'); if (sg) { var ns = sg.getAttribute('data-sch'); if (ns !== scheme) { enter(ns); save(); } return; }
@@ -4035,6 +4186,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     else if (id === 'b-smode') { state.slideMode = state.slideMode === false; save(); renderSlides(); }
     else if (id === 'b-openpl') openPl();
     else if (id === 'b-ws') showWs();
+    else if (id === 'b-role') showRoles();
+    else if (id === 'b-roleback') home();
+    else if (id === 'b-rolepin') tryPin();
+    else if (id === 'b-pinsave') savePins();
+    else if (id === 'b-pinclear') clearPins();
     else if (id === 'b-logo') document.getElementById('f-logofile').click();
     else if (id === 'b-logodel') { state.logo = ''; state.logoRatio = 0; save(); showLogo(); }
     else if (id === 'b-syncsave') { var su = document.getElementById('f-syncurl').value.trim(), sk = document.getElementById('f-synckey').value.trim(); if (!/^https:\/\/script\.google\.com\//.test(su)) { syncNote('Alamat harus diawali https://script.google.com/'); return; } setSync({ url: su, key: sk }); renderSync(); pullNow(true); }
@@ -4117,6 +4273,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   syncSetupFromHash();
   document.getElementById('ws-badge').textContent = WSLIST[WS];
   try { if (!sessionStorage.getItem('ws-ok')) showWs(); } catch (e) {}
+  renderRoleBtn();
   loadOrders(); save(); loadAtt(); renderOrders(); renderPaySummary(); renderLaba(); renderSync();
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'f-lbm') { labaBulan = e.target.value; renderLaba(); } });
   loadKatalogFile();
