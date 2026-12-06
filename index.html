@@ -937,8 +937,11 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (!box) return;
     var sz = sizeList();
     box.innerHTML = state.grid.map(function (r, i) {
+      var gs = state.bahanSrc === 'katalog' && scheme === 'FOB' ? katGroups() : [], rg = gs.length ? rowGroup(r, gs) : null;
       return '<div class="grow"><div class="ghead"><input type="text" class="txt" data-gi="' + i + '" data-gf="w" placeholder="Warna" value="' + esc(r.w || '') + '">' +
-        '<button type="button" class="x" data-gdel="' + i + '" aria-label="Hapus warna">&times;</button></div><div class="gcells">' +
+        '<button type="button" class="x" data-gdel="' + i + '" aria-label="Hapus warna">&times;</button></div>' +
+        (gs.length ? '<select data-gi="' + i + '" data-gf="k" style="width:100%;margin:6px 0" aria-label="Kelompok harga kain"><option value="">Kelompok harga kain...</option>' + gs.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + (rg === e ? ' selected' : '') + '>' + esc((e.w || 'Harga') + ' · ' + rp(e.h) + '/' + satLabel(e.u)) + '</option>'; }).join('') + '</select>' : '') +
+        '<div class="gcells">' +
         sz.map(function (s) { return '<label><span>' + esc(s) + '</span><input type="text" class="num" inputmode="numeric" data-gi="' + i + '" data-gs="' + esc(s) + '" value="' + fmtIn(+(r.q || {})[s] || 0) + '"></label>'; }).join('') +
         '</div><div class="gsum">Total ' + esc(r.w || 'warna ini') + ': <b>' + n(rowTotal(r)) + '</b> pcs</div></div>';
     }).join('') || '<p class="note">Belum ada rincian. Jumlah order memakai angka di kartu Order.</p>';
@@ -1568,8 +1571,32 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return o;
   }
   // Mode katalog mengisi harga kain per kg dan hasil pcs per kg, jadi hitungan HPP, rib, dan PO kain tetap sama.
+  // Kelompok harga bahan terpilih di toko terpilih (Putih, Muda, Tua, ...).
+  function katGroups() {
+    var b = bahanById(state.bahanSel);
+    return b ? (b.harga || []).filter(function (x) { return x.t === state.tokoSel; }) : [];
+  }
+  // Kelompok harga tiap warna di rincian: dipilih sendiri, atau nama warnanya sama dengan nama kelompok.
+  function rowGroup(r, gs) {
+    var nm = String(r.w || '').trim().toLowerCase(), g = null;
+    gs.forEach(function (e) { if (!g && r.k && (e.w || '') === r.k) g = e; });
+    gs.forEach(function (e) { if (!g && nm && String(e.w || '').trim().toLowerCase() === nm) g = e; });
+    return g;
+  }
+  // Harga kain rata-rata dari warna di kartu Ukuran dan warna, ditimbang jumlah pcs (rata-rata biasa kalau jumlah belum diisi).
+  function katAvg() {
+    if (state.bahanSrc !== 'katalog' || scheme !== 'FOB') return null;
+    var gs = katGroups(); if (!gs.length) return null;
+    var rows = []; (state.grid || []).forEach(function (r) { var g = rowGroup(r, gs); if (g && g.h > 0) rows.push({ r: r, g: g, q: rowTotal(r) }); });
+    if (!rows.length) return null;
+    var u = rows[0].g.u || 'kg'; rows = rows.filter(function (x) { return (x.g.u || 'kg') === u; });
+    var tq = rows.reduce(function (a, x) { return a + x.q; }, 0), byQ = tq > 0;
+    var h = byQ ? rows.reduce(function (a, x) { return a + x.g.h * x.q; }, 0) / tq : rows.reduce(function (a, x) { return a + x.g.h; }, 0) / rows.length;
+    return { h: Math.round(h), u: u, byQ: byQ, rows: rows };
+  }
   function applyKatalog() {
     if (state.bahanSrc !== 'katalog') return;
+    var av = katAvg(); if (av) { state.hargaK = av.h; state.satuanK = av.u; }
     state.satuan = 'kg';
     var hk = hargaPerKg(); if (hk > 0) state.kain = Math.round(hk);
     var kc = katCalc(); if (kc && kc.hasil > 0) state.hasil = Math.round(kc.hasil * 1000) / 1000;
@@ -1657,7 +1684,10 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   function renderKatSum() {
     var el = document.getElementById('kat-sum'); if (!el) return;
-    var kc = katCalc(), cn = document.getElementById('kat-cheap'); if (cn) cn.textContent = cheapNote();
+    var av = katAvg(), kc = katCalc(), cn = document.getElementById('kat-cheap');
+    if (cn) cn.textContent = av ? 'Harga dipakai: rata-rata warna di kartu Ukuran dan warna' + (av.byQ ? ' (ditimbang jumlah pcs)' : '') + ' = ' + rp(av.h) + '/' + satLabel(av.u) + '. ' + av.rows.map(function (x) { return (x.r.w || x.g.w) + (x.g.w && x.g.w !== x.r.w ? ' (' + x.g.w + ')' : '') + ' ' + rp(x.g.h) + (av.byQ ? ' × ' + n(x.q) + ' pcs' : ''); }).join('; ') + '.' : cheapNote();
+    var wk = document.getElementById('f-warnaK'); if (wk) wk.disabled = !!av;
+    if (av) { var hf = document.getElementById('f-hargaK'); if (hf && document.activeElement !== hf) { setField('hargaK'); setField('satuanK'); } }
     var hk = document.getElementById('kat-hkg'); if (hk) hk.textContent = state.satuanK === 'kg' || !state.hargaK ? '' : 'Sama dengan sekitar ' + rp(hargaPerKg()) + ' per kg (dari gramasi dan lebar).';
     var eb = document.getElementById('efis-box'); if (eb) eb.hidden = state.consMode !== 'efis';
     var mb = document.getElementById('mkmax-box'); if (mb) mb.hidden = state.consMode === 'efis';
@@ -3800,7 +3830,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var gi = el.getAttribute('data-gi');
     if (gi !== null) {
       var gr = state.grid[+gi]; if (!gr) return;
-      if (el.getAttribute('data-gf') === 'w') gr.w = el.value;
+      if (el.getAttribute('data-gf') === 'k') { if (e.type !== 'change') return; gr.k = el.value; if (!String(gr.w || '').trim()) gr.w = el.value; save(); renderGrid(); render(); return; }
+      if (el.getAttribute('data-gf') === 'w') { gr.w = el.value; if (e.type === 'change') { save(); renderGrid(); render(); return; } }
       else { gr.q = gr.q || {}; gr.q[el.getAttribute('data-gs')] = parseNum(el.value) || 0; }
       syncQty(); save(); render(); setField('qty');
       var gs = el.closest('.grow').querySelector('.gsum'); if (gs) gs.innerHTML = 'Total ' + esc(gr.w || 'warna ini') + ': <b>' + n(rowTotal(gr)) + '</b> pcs';
@@ -3873,7 +3904,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     if (k === 'poVendor') { state.poNomor = state.poNos[state.poVendor] || ''; setField('poNomor'); }
     if (k === 'poNomor' && state.poVendor) state.poNos[state.poVendor] = state.poNomor;
     if (k === 'sizes' && e.type === 'change') { renderGrid(); renderDlv(); }
-    if (k === 'tokoSel' || k === 'bahanSel' || k === 'warnaK') pickKatalog(k);
+    if (k === 'tokoSel' || k === 'bahanSel' || k === 'warnaK') { pickKatalog(k); renderGrid(); }
+    if (k === 'bahanSrc') renderGrid();
     if (k === 'pmModel') { state.pmChart = {}; state.rasio = {}; pmEnsureChart(); renderSc(); }
     if (k === 'embWarnaPct') (state.emb || []).forEach(function (t, j) { var ep3 = document.querySelector('[data-eprice="' + j + '"]'); if (ep3) ep3.innerHTML = embPriceNote(t, embTekById(t.tek), embHarga(t, state.embTek, state.embWarnaPct)); });
     save(); render(); pendingFile = null;
