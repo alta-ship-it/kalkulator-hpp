@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode'];
 var ctx = { atob: atob, DAY: 864e5 };
 vm.createContext(ctx);
 vm.runInContext(NAMA.map(ambil).join('\n') + '\nthis.F = {' + NAMA.map(function (x) { return x + ':' + x; }).join(',') + '};', ctx);
@@ -219,6 +219,39 @@ tes('kode PO dari Claude terbaca', function () {
   assert.strictEqual(JSON.stringify(F.tlDecode(kode.slice(0, 30) + '\n ' + kode.slice(30))), JSON.stringify(data), 'spasi dan baris baru diabaikan');
   assert.strictEqual(F.tlDecode('{"brand":"X"}').brand, 'X');
   assert.strictEqual(F.tlDecode('ngawur'), null);
+});
+
+console.log('\nEmbellishment (sablon dan bordir)');
+var TEK = [{ id: 'plastisol', n: 'Sablon plastisol', warna: true, A6: 3000, A5: 4000, A4: 6000, A3: 9000, A2: 14000, cm2: 40 },
+  { id: 'dtf', n: 'Sablon DTF', warna: false, A4: 8000, cm2: 50 }, { id: 'bordir', n: 'Bordir komputer', warna: false, A6: 7000, cm2: 60 }];
+tes('harga per ukuran A4', function () {
+  assert.strictEqual(F.embHarga({ tek: 'plastisol', uk: 'A4', warna: 1 }, TEK, 15), 6000);
+});
+tes('tiap tambah warna naik persen dari harga 1 warna', function () {
+  assert.strictEqual(F.embHarga({ tek: 'plastisol', uk: 'A4', warna: 3 }, TEK, 15), 7800);
+  assert.strictEqual(F.embHarga({ tek: 'plastisol', uk: 'A4', warna: 0 }, TEK, 15), 6000, 'warna kosong dianggap 1');
+});
+tes('DTF dan bordir tidak dihitung per warna', function () {
+  assert.strictEqual(F.embHarga({ tek: 'dtf', uk: 'A4', warna: 4 }, TEK, 15), 8000);
+});
+tes('desain kecil per cm2', function () {
+  assert.strictEqual(F.embHarga({ tek: 'bordir', uk: 'cm', w: 5, h: 4 }, TEK, 15), 1200);
+});
+tes('teknik tidak ada atau ukuran belum diisi = 0', function () {
+  assert.strictEqual(F.embHarga({ tek: 'x', uk: 'A4' }, TEK, 15), 0);
+  assert.strictEqual(F.embHarga({ tek: 'dtf', uk: 'A2' }, TEK, 15), 0);
+});
+tes('embellishment masuk HPP dan cadangan reject', function () {
+  var s = isian({ kerjaMode: 'borongan', cmtSub: 10000, reject: 10, embTek: TEK, embWarnaPct: 15,
+    emb: [{ tek: 'plastisol', uk: 'A4', warna: 2 }, { tek: 'bordir', uk: 'A6' }] });
+  var c = F.calc(s, 'CMT');
+  dekat(c.emb, 6900 + 7000);
+  dekat(c.reject, (10000 + 13900) * 0.1);
+  dekat(c.hpp, 10000 + 13900 + 2390);
+});
+tes('order lama tanpa embellishment tetap sama', function () {
+  var c = F.calc(isian({ kerjaMode: 'borongan', cmtSub: 10000 }), 'CMT');
+  dekat(c.emb, 0); dekat(c.hpp, 10000);
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
