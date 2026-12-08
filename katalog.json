@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-08b",
+ "ver": "2026-12-08c",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -113,7 +113,7 @@
    "n": "Bu Lilis",
    "a": "",
    "t": "",
-   "c": "Harga dari Bu Adeyanti, 8 Des 2026. Jenis bahan, gramasi, dan lebar belum diketahui."
+   "c": "Harga dari Bu Adeyanti, 8 Des 2026. Combed 24s; gramasi dan lebar memakai standar."
   }
  ],
  "bahans": [
@@ -6061,12 +6061,12 @@
    ]
   },
   {
-   "id": "kat-lilis-bahan",
-   "n": "Bahan Bu Lilis",
-   "gsm": 0,
-   "lebar": 0,
-   "tub": false,
-   "ket": "Jenis bahan, gramasi, dan lebar belum diketahui. Harga dianggap per kg.",
+   "id": "kat-lilis-combed-24s",
+   "n": "Combed 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Gramasi dan lebar belum dari Bu Lilis; dipakai standar 24s (180 gsm) dan 42\" tubular. Harga dianggap per kg.",
    "harga": [
     {
      "t": "kat-lilis",
