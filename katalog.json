@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-08a",
+ "ver": "2026-12-08c",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -107,6 +107,13 @@
     "Putih": "Putih Blueish/Super White",
     "Benhur": "Tua Special"
    }
+  },
+  {
+   "id": "kat-lilis",
+   "n": "Bu Lilis",
+   "a": "",
+   "t": "",
+   "c": "Harga dari Bu Adeyanti, 8 Des 2026. Combed 24s; gramasi dan lebar memakai standar."
   }
  ],
  "bahans": [
@@ -6050,6 +6057,30 @@
      "u": "kg",
      "w": "Tua",
      "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-lilis-combed-24s",
+   "n": "Combed 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Gramasi dan lebar belum dari Bu Lilis; dipakai standar 24s (180 gsm) dan 42\" tubular. Harga dianggap per kg.",
+   "harga": [
+    {
+     "t": "kat-lilis",
+     "h": 80000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-12-08"
+    },
+    {
+     "t": "kat-lilis",
+     "h": 90000,
+     "u": "kg",
+     "w": "Hitam",
+     "d": "2026-12-08"
     }
    ]
   }
