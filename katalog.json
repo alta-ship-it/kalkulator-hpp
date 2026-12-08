@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-06a",
+ "ver": "2026-12-08a",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -42,6 +42,71 @@
    "a": "Pusat; cabang SAM Anugrah Textile (Bandung), SAM Sekawan Textile (Bandung), SAM Abadi (Jogjakarta)",
    "t": "Pusat 0813-1356-8736. Anugrah 0812-2095-6787, Sekawan 0851-8835-8778, Abadi 0812-9030-6180",
    "c": "Foto pricelist 6 Des 2026. Harga di katalog = harga roll per kg. Harga ecer (>5 kg dan <5 kg) dan rib per warna ada di catatan tiap bahan."
+  },
+  {
+   "id": "kat-nuansa",
+   "n": "Nuansa Warna Tex",
+   "a": "Jalan Holis No. 404, Bandung",
+   "t": "Admin 1: 0821-2075-3969, Admin 2: 0822-1777-1903, Admin 3: 0812-2446-6405",
+   "c": "Pricelist cotton 9 Juli 2026 (setting 42\", ecer/rib >3 kg di catatan bahan) dan PE 14 April 2026. Harga katalog = harga per roll per kg. Nama warna (Navy, Maroon, Almond, dll) otomatis masuk kelompok harga sesuai tabel kategori warna toko.",
+   "wmap": {
+    "Abu Tua": "Tua",
+    "Auntumn Orange": "Tua",
+    "Burgundy": "Tua",
+    "Coklat Tua": "Tua",
+    "Dark Mustard": "Tua",
+    "Hijau Army": "Tua",
+    "Hijau Botol": "Tua",
+    "Hijau Fuji": "Tua",
+    "Hijau Tni": "Tua",
+    "Magenta": "Tua",
+    "Mahogani": "Tua",
+    "Maroon": "Tua",
+    "Merah Bata": "Tua",
+    "Merah Cabe": "Tua",
+    "Navy": "Tua",
+    "Orange Bata": "Tua",
+    "Terracotta": "Tua",
+    "Toffe": "Tua",
+    "Tosca": "Tua",
+    "Turquise Tua": "Tua",
+    "Ungu Tua": "Tua",
+    "Almond": "Sedang",
+    "Candy": "Sedang",
+    "Coklat Susu": "Sedang",
+    "Deep Blue": "Sedang",
+    "Fanta": "Sedang",
+    "Hijau Stabilo": "Sedang",
+    "Hj Sampoerna": "Sedang",
+    "Hijau Semen At": "Sedang",
+    "Kubus": "Sedang",
+    "Kuning Kenari": "Sedang",
+    "Kuning Mas": "Sedang",
+    "Mineral Green": "Sedang",
+    "Moss Green": "Sedang",
+    "Mustard": "Sedang",
+    "Olive": "Sedang",
+    "Orange": "Sedang",
+    "Sage Green": "Sedang",
+    "Sky Blue": "Sedang",
+    "Steel Blue": "Sedang",
+    "Abu Sedang": "Muda",
+    "Aqua Haze": "Muda",
+    "Biru Baby": "Muda",
+    "Dusty Blue": "Muda",
+    "Dusty Peach": "Muda",
+    "Green Mint": "Muda",
+    "Khaki": "Muda",
+    "Merino": "Muda",
+    "Rose": "Muda",
+    "Tosca Muda": "Muda",
+    "Turquise Muda": "Muda",
+    "Ungu Muda": "Muda",
+    "Super White": "Putih Blueish/Super White",
+    "Putih Bluish": "Putih Blueish/Super White",
+    "Putih": "Putih Blueish/Super White",
+    "Benhur": "Tua Special"
+   }
   }
  ],
  "bahans": [
@@ -5423,6 +5488,568 @@
      "u": "kg",
      "w": "Putih",
      "d": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-cotton-carded-24s",
+   "n": "Cotton Carded 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Setting 42\". Gramasi 175-185. Ecer/rib >3 kg: Putih Blueish/Super White 95.500; Muda 103.500; Sedang 106.500; Tua 108.500; Tua Special 110.500; Hitam Sulfur 107.500; Hitam Bali 112.000.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 88500,
+     "u": "kg",
+     "w": "Putih Blueish/Super White",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 96500,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 99500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 101500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 103500,
+     "u": "kg",
+     "w": "Tua Special",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 100500,
+     "u": "kg",
+     "w": "Hitam Sulfur",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 105000,
+     "u": "kg",
+     "w": "Hitam Bali",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-cotton-carded-30s",
+   "n": "Cotton Carded 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Setting 42\". Gramasi 150-160. Ecer/rib >3 kg: Putih Blueish/Super White 98.000; Muda 105.500; Sedang 108.500; Tua 112.000; Tua Special 113.500; Hitam Sulfur 109.500; Hitam Bali 114.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 91000,
+     "u": "kg",
+     "w": "Putih Blueish/Super White",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 98500,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 101500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 105000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 106500,
+     "u": "kg",
+     "w": "Tua Special",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 102500,
+     "u": "kg",
+     "w": "Hitam Sulfur",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 107500,
+     "u": "kg",
+     "w": "Hitam Bali",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-cotton-combed-24s",
+   "n": "Cotton Combed 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Setting 42\". Gramasi 175-185. Ecer/rib >3 kg: Putih Blueish/Super White 103.000; Muda 109.000; Sedang 112.000; Tua 115.500; Tua Special 117.500; Hitam Sulfur 113.000.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 96000,
+     "u": "kg",
+     "w": "Putih Blueish/Super White",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 102000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 105000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 108500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 110500,
+     "u": "kg",
+     "w": "Tua Special",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 106000,
+     "u": "kg",
+     "w": "Hitam Sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-cotton-combed-30s",
+   "n": "Cotton Combed 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Setting 42\". Gramasi 150-160. Ecer/rib >3 kg: Putih Blueish/Super White 105.000; Muda 111.000; Sedang 114.000; Tua 118.500; Tua Special 120.500; Hitam Sulfur 115.000.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 98000,
+     "u": "kg",
+     "w": "Putih Blueish/Super White",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 104000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 107000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 111500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 113500,
+     "u": "kg",
+     "w": "Tua Special",
+     "d": "2026-07-09"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 108000,
+     "u": "kg",
+     "w": "Hitam Sulfur",
+     "d": "2026-07-09"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-pe-sk-30s",
+   "n": "PE SK 30s",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Gramasi dan lebar tidak tertulis. Ecer / rib: Putih 57.000/54.000; Muda 57.000/54.000; Sedang 58.000/55.000; Tua 59.000/56.000; Hitam 59.000/56.000.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 52000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 52000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 53000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 54000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 54000,
+     "u": "kg",
+     "w": "Hitam",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-fleece-garuk-280",
+   "n": "Fleece Garuk 280",
+   "gsm": 280,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Lebar tidak tertulis. Ecer / rib fleece garuk 2x2: Putih Blueish/Super White 69.000/63.000; Muda 69.000/63.000; Sedang 69.000/63.000; Tua 69.000/63.000; Hitam 69.000/63.000.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 62000,
+     "u": "kg",
+     "w": "Putih Blueish/Super White",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 62000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 62000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 62000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 62000,
+     "u": "kg",
+     "w": "Hitam",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-fleece-alp-280",
+   "n": "Fleece ALP 280",
+   "gsm": 280,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Lebar tidak tertulis. Ecer / rib fleece ALP 2x2: Putih Blueish/Super White 65.000/59.000; Muda 65.000/59.000; Sedang 65.000/59.000; Tua 65.000/59.000; Hitam 65.000/59.000; Misty 65.000/59.000.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 58000,
+     "u": "kg",
+     "w": "Putih Blueish/Super White",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 58000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 58000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 58000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 58000,
+     "u": "kg",
+     "w": "Hitam",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 58000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-scuba-pe",
+   "n": "Scuba (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih -.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 72500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-serena-pe",
+   "n": "Serena (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih -.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 62000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-milano-pe",
+   "n": "Milano (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih 67.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 65000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-benzema-pe",
+   "n": "Benzema (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih 67.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 65000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-wafel-pe",
+   "n": "Wafel (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih 67.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 65000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-brazil-pe",
+   "n": "Brazil (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih 67.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 65000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-spandex-pe",
+   "n": "Spandex (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih -.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 73000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-brazil-embos-pe",
+   "n": "Brazil Embos (PE)",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Hanya putih. Gramasi dan lebar tidak tertulis. Rib poly: Putih 82.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 80000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-pe-24-sk",
+   "n": "PE 24 SK",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Gramasi dan lebar tidak tertulis. Tidak ada rib.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 53000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 53000,
+     "u": "kg",
+     "w": "Muda",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 54000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 55000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "kat-nuansa-fleece-cvc-30s-elg",
+   "n": "Fleece CVC 30s ELG",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Gramasi dan lebar tidak tertulis. Rib non spandex: Sedang 101.500; Tua 104.500.",
+   "harga": [
+    {
+     "t": "kat-nuansa",
+     "h": 98500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-04-14"
+    },
+    {
+     "t": "kat-nuansa",
+     "h": 101500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-04-14"
     }
    ]
   }

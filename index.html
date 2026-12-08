@@ -1424,13 +1424,15 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var sz = sizeList();
     box.innerHTML = state.grid.map(function (r, i) {
       var gs = state.bahanSrc === 'katalog' && scheme === 'FOB' ? katGroups() : [], rg = gs.length ? rowGroup(r, gs) : null;
-      return '<div class="grow"><div class="ghead"><input type="text" class="txt" data-gi="' + i + '" data-gf="w" placeholder="Warna" value="' + esc(r.w || '') + '">' +
+      return '<div class="grow"><div class="ghead"><input type="text" class="txt" data-gi="' + i + '" data-gf="w" placeholder="Warna"' + (gs.length ? ' list="dl-warna"' : '') + ' value="' + esc(r.w || '') + '">' +
         '<button type="button" class="x" data-gdel="' + i + '" aria-label="Hapus warna">&times;</button></div>' +
         (gs.length ? '<select data-gi="' + i + '" data-gf="k" style="width:100%;margin:6px 0" aria-label="Kelompok harga kain"><option value="">Kelompok harga kain...</option>' + gs.map(function (e) { return '<option value="' + esc(e.w || '') + '"' + (rg === e ? ' selected' : '') + '>' + esc((e.w || 'Harga') + (ROLE !== 'mkt' ? ' · ' + rp(e.h) + '/' + satLabel(e.u) : '')) + '</option>'; }).join('') + '</select>' : '') +
         '<div class="gcells">' +
         sz.map(function (s) { return '<label><span>' + esc(s) + '</span><input type="text" class="num" inputmode="numeric" data-gi="' + i + '" data-gs="' + esc(s) + '" value="' + fmtIn(+(r.q || {})[s] || 0) + '"></label>'; }).join('') +
         '</div><div class="gsum">Total ' + esc(r.w || 'warna ini') + ': <b>' + n(rowTotal(r)) + '</b> pcs</div></div>';
     }).join('') || '<p class="note">Belum ada rincian. Jumlah order memakai angka di kartu Order.</p>';
+    var tk = state.bahanSrc === 'katalog' && scheme === 'FOB' ? tokoById(state.tokoSel) : null;
+    if (tk && tk.wmap) box.innerHTML += '<datalist id="dl-warna">' + Object.keys(tk.wmap).map(function (c) { return '<option value="' + esc(c) + '">' + esc(tk.wmap[c]) + '</option>'; }).join('') + '</datalist>';
     var el = document.getElementById('x-grid'); if (el) el.textContent = n(gridTotal(state.grid)) + ' pcs';
   }
   function renderDlv() {
@@ -2121,6 +2123,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var nm = String(r.w || '').trim().toLowerCase(), g = null;
     gs.forEach(function (e) { if (!g && r.k && (e.w || '') === r.k) g = e; });
     gs.forEach(function (e) { if (!g && nm && String(e.w || '').trim().toLowerCase() === nm) g = e; });
+    // Tabel kategori warna toko (mis. Navy = Tua, Almond = Sedang).
+    var t = tokoById(state.tokoSel), wm = t && t.wmap;
+    if (!g && nm && wm) for (var c in wm) if (c.toLowerCase() === nm) { var gn = String(wm[c]).toLowerCase(); gs.forEach(function (e) { if (!g && String(e.w || '').toLowerCase() === gn) g = e; }); break; }
     return g;
   }
   // Harga kain rata-rata dari warna di kartu Ukuran dan warna, ditimbang jumlah pcs (rata-rata biasa kalau jumlah belum diisi).
