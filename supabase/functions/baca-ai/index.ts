@@ -104,10 +104,11 @@ function tugasKatalog(catatan: string) {
               items: {
                 type: "object",
                 additionalProperties: false,
-                required: ["w", "h", "u"],
+                required: ["w", "h", "r", "u"],
                 properties: {
                   w: { type: "string", description: "Warna atau kelompok warna, mis. Putih, Muda, Sedang, Tua, Hitam" },
-                  h: { type: "number", description: "Harga dalam rupiah" },
+                  h: { type: "number", description: "Harga kain dalam rupiah" },
+                  r: { type: "number", description: "Harga rib per kg untuk warna ini dalam rupiah; 0 kalau tidak tertulis" },
                   u: { type: "string", enum: ["kg", "meter", "yard"] },
                 },
               },
@@ -135,7 +136,7 @@ Aturan:
 - Satu bahan per jenis kain dan benang (mis. "Cotton Combed 30s", "Cotton Carded 24s", "PE 30s", "Fleece CVC"). Kalau ada beberapa harga per warna atau kelompok warna (Putih, Muda, Sedang, Tua, Hitam, Misty, dll), masukkan semuanya di harga, satu baris per kelompok.
 - Harga dalam rupiah sebagai angka (Rp 103.000 -> 103000; "103" di tabel ribuan -> 103000). Satuan kg kecuali tertulis per meter atau per yard. Kalau ada harga roll dan ecer, pakai harga roll, dan tulis selisih ecer di catatan toko.
 - Gramasi dan lebar hanya kalau tertulis; selain itu 0. "42 inch", "cal 42", atau tubular berarti lebar 42 dan tub true. Kain terbuka (open width) tub false.
-- Rib, krah, atau manset yang hanya berupa tambahan harga (mis. "rib +Rp 10.000/kg") tulis di catatan toko, bukan sebagai bahan.
+- r = harga rib per kg untuk warna itu. Kalau tertulis harga rib langsung, pakai angkanya. Kalau tertulis selisih (mis. "rib +Rp 1.000/kg dari body"), r = harga kain + selisih. Kalau tidak ada info rib, 0. Rib, krah, atau manset bukan bahan tersendiri.
 - wmap: hanya kalau toko memberi tabel warna ke kelompok harga (mis. Navy = Tua). Selain itu kosong.
 - ket: komposisi atau catatan singkat bahan. catatan: satu sampai tiga kalimat bahasa Indonesia tentang bagian yang kurang jelas di foto. Jangan mengarang angka yang tidak terbaca.${catatan ? "\n\nCatatan dari pengguna: " + catatan : ""}`;
   return { schema, prompt, effort: "low" as const };

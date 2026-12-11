@@ -38,4 +38,4 @@ Tanpa kunci API, foto dikirim ke Claude di chat proyek, lalu Claude membalas kod
 
 - `PANDERA-SC:` size chart: `{"sizes":[{"size":"M","values":{"chest":50,"length":70,"shoulder":46,"sleeve":21,"opening":17}}],"catatan":""}`.
   Kunci `values` = `fields[].k` model Pattern Maker (kaos dan kaos_os: chest, length, shoulder, sleeve, opening), cm flat; 0 = tidak ada.
-- `PANDERA-KAT:` toko: `{"toko":{"n","a","t","c"},"bahans":[{"n","gsm","lebar_inch","tub","ket","harga":[{"w","h","u":"kg|meter|yard"}]}],"wmap":[{"warna","kelompok"}],"catatan":""}`.
+- `PANDERA-KAT:` toko: `{"toko":{"n","a","t","c"},"bahans":[{"n","gsm","lebar_inch","tub","ket","harga":[{"w","h","r","u":"kg|meter|yard"}]}],"wmap":[{"warna","kelompok"}],"catatan":""}`.
