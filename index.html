@@ -2827,7 +2827,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   // Alur sederhana: brand -> style -> size chart brand -> jumlah per warna dan ukuran -> toko dan bahan.
   // Consumption dari marker pola Pattern Maker, rib/upah/operasional dari Pengaturan awal, harga kain per warna dari katalog toko.
   // Semua isian tetap masuk ke order yang sama, jadi Rincian lengkap (kartu lama) dan dokumen order tetap memakai angka yang sama.
-  var Q_SET_DEF = { upah: 3800, ops: 1500, rol: 25, ribRol: 1, ribSel: 10000, susut: 0, lebarReg: 42, lebarOs: 36 };
+  var Q_SET_DEF = { upah: 3800, ops: 1500, rol: 25, ribRol: 1, ribSel: 10000, susut: 9, lebarReg: 42, lebarOs: 36, m9: 1 };
   var Q_STEPS = ['Brand', 'Style', 'Size chart', 'Quantity', 'Bahan', 'HPP per warna'];
   // Style apparel: tiap style memakai pola Pattern Maker (pm). os = setelan lebar tubular oversize, rib false = tanpa rib,
   // ch = ubahan size chart contoh (mis. lengan panjang). Upah default per style dari Yanti; yang kosong pakai upah dasar.
@@ -2971,6 +2971,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function qBusy() { return pmState === 1 || markerSibuk(); }
 
   function openQuick(step) {
+    // Cadangan 9% (Yanti 11 Des: kaos regular 24s dapat 110 pcs per roll 25 kg; marker murni 209 g/pcs).
+    if (state.qSet && Object.keys(state.qSet).length && !state.qSet.m9) { if (!(+state.qSet.susut > 0)) state.qSet.susut = 9; state.qSet.m9 = 1; save(); }
     curView = 'q'; scheme = 'FOB'; state.scheme = 'FOB'; state.bahanSrc = 'katalog'; CTAB = 'hpp';
     ['v-home', 'v-calc', 'v-docs', 'v-pl', 'v-gj'].forEach(function (v) { var el = document.getElementById(v); if (el) el.hidden = true; });
     document.getElementById('v-q').hidden = false;
@@ -3139,7 +3141,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var s = qS(), f = function (k, l, hint) { return '<div class="field"><label for="qs-' + k + '">' + esc(l) + '</label><input type="text" class="num" inputmode="decimal" id="qs-' + k + '" data-qs="' + k + '" value="' + fmtIn(s[k]) + '">' + (hint ? '<div class="hint">' + esc(hint) + '</div>' : '') + '</div>'; };
     return '<details><summary>Pengaturan awal</summary><p class="sub">Dipakai otomatis di setiap hitung HPP baru. Katalog toko dan harga bahan diatur di Rincian lengkap &gt; Daftar toko kain.</p>' +
       f('upah', 'Upah CMT per pcs (Rp)', 'Cutting, jahit, dan trimming.') + f('ops', 'Operasional per pcs (Rp)') +
-      f('rol', 'Berat satu roll kain (kg)') + f('ribRol', 'Rib per roll kain (kg)') + f('ribSel', 'Harga rib kalau tidak ada di pricelist = harga kain + (Rp/kg)') + f('susut', 'Cadangan susut kain (%)') +
+      f('rol', 'Berat satu roll kain (kg)') + f('ribRol', 'Rib per roll kain (kg)') + f('ribSel', 'Harga rib kalau tidak ada di pricelist = harga kain + (Rp/kg)') + f('susut', 'Cadangan kain (%)', 'Sisa ujung gelaran, sambungan roll, susut, salah potong. 9% = kaos regular 24s 110 pcs per roll.') +
       f('lebarReg', 'Lebar tubular kaos regular (inch)') + f('lebarOs', 'Lebar tubular kaos oversize (inch)') +
       '<h3 class="ph">Upah CMT per style (Rp per pcs)</h3><p class="sub">Kosong = pakai upah CMT di atas.</p>' +
       Q_STYLE.map(function (x) { var u = qUpahStyle(x.id); return '<div class="field"><label for="qsu-' + x.id + '">' + esc(x.n) + '</label><input type="text" class="num" inputmode="decimal" id="qsu-' + x.id + '" data-qsu="' + x.id + '" placeholder="' + fmtIn(s.upah) + '" value="' + (u ? fmtIn(u) : '') + '"></div>'; }).join('') + '</details>';
