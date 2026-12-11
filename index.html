@@ -2501,9 +2501,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function tlImport(code) {
     var j = code && typeof code === 'object' ? code : tlDecode(code);
     if (!j) { alert('Kode tidak terbaca. Salin ulang seluruh kode dari Claude, mulai dari PANDERA-PO.'); return false; }
-    if ((state.brand || gridTotal(state.grid)) && !confirm('Isi order ini dengan data PO ' + (j.po || '') + '? Brand, produk, ukuran, dan tanggal di order ini diganti. Untuk order baru, kembali ke beranda dan pilih FOB atau CMT dulu.')) return false;
+    if (curView !== 'q' && (state.brand || gridTotal(state.grid)) && !confirm('Isi order ini dengan data PO ' + (j.po || '') + '? Brand, produk, ukuran, dan tanggal di order ini diganti. Untuk order baru, kembali ke beranda dan pilih FOB atau CMT dulu.')) return false;
     var str = function (v) { return v == null ? '' : String(v); };
-    if (j.brand) state.brand = str(j.brand);
+    if (j.brand && !(curView === 'q' && String(state.brand || '').trim())) state.brand = str(j.brand);
     if (j.nama) state.nama = str(j.nama);
     else if (j.prod) state.nama = str(j.prod);
     if (j.up) state.up = str(j.up);
@@ -2793,7 +2793,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
 
   function poBlock() {
-    var kosong = !state.brand && !gridTotal(state.grid);
+    var kosong = (curView === 'q' || !state.brand) && !gridTotal(state.grid);
     return '<details class="po-in"' + (kosong ? ' open' : '') + '><summary>Isi dari PO buyer</summary>' +
       '<p class="sub">Tidak perlu ketik manual. Upload PDF PO, atau tempel teks PO (dari WhatsApp, email, atau Excel): brand, no. PO, tanggal, nama produk, serta jumlah per warna dan ukuran langsung terisi.</p>' +
       '<input type="file" id="f-tlpdf" accept="application/pdf,.pdf,image/*" hidden><div class="actions"><button type="button" id="b-tlpdf">Upload PDF PO</button></div>' +
@@ -2803,13 +2803,14 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   }
   // Setelah order terisi dari PO: tetap di Hitung harga, tunjukkan kartu Ukuran dan warna.
   function poDone() {
+    if (curView === 'q') { qAfterPo(); return; }
     enter(state.scheme || scheme || 'FOB'); setTab('hpp');
     var cg = document.getElementById('c-grid'); if (cg) { slideCur = cg; renderSlides(); cg.scrollIntoView(); }
   }
   function poText(txt) {
     var s = String(txt || '').trim();
     if (!s) { poNote('Tempel teks PO atau kode PANDERA-PO dulu.', 'bad'); return; }
-    if (/^PANDERA-PO/i.test(s) || s.charAt(0) === '{') { if (tlImport(s)) { poDone(); poNote('Terisi dari kode PO. Cek kartu Ukuran dan warna.', 'ok'); } return; }
+    if (/^PANDERA-PO/i.test(s) || s.charAt(0) === '{') { if (tlImport(s)) { poDone(); poNote('Terisi dari kode PO. ' + (curView === 'q' ? 'Cek jumlahnya di bawah.' : 'Cek kartu Ukuran dan warna.'), 'ok'); } return; }
     var r = poParseText(s);
     if (!r.grid.length) { poNote('Jumlah per warna dan ukuran tidak ketemu. Pastikan ada baris ukuran (mis. "Warna M L XL") lalu satu baris per warna dengan angkanya, atau kirim PO-nya ke Claude untuk dibuatkan kode.', 'bad'); return; }
     poFill(r, 'teks');
@@ -2820,7 +2821,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var ringkas = (r.po ? 'PO ' + r.po + ' · ' : '') + (r.brand ? r.brand + ' · ' : '') + (r.prod ? r.prod + ' · ' : '') + r.grid.length + ' warna · ' + n(tot) + ' pcs';
     if (!confirm('Terbaca: ' + ringkas + '.\nIsi order ini dengan data tersebut?')) { poNote('Batal. ' + esc(ringkas)); return; }
     r.mulai = r.tglPo;
-    if (tlImport(r)) { poDone(); poNote('Terisi dari ' + asal + ': ' + esc(ringkas) + '.' + cek + ' Cek kartu Ukuran dan warna.', cek ? '' : 'ok'); }
+    if (tlImport(r)) { poDone(); poNote('Terisi dari ' + asal + ': ' + esc(ringkas) + '.' + cek + (curView === 'q' ? ' Cek jumlahnya di bawah.' : ' Cek kartu Ukuran dan warna.'), cek ? '' : 'ok'); }
   }
   /* ---------- HPP otomatis per warna (alur utama) ---------- */
   // Alur sederhana: brand -> style -> size chart brand -> jumlah per warna dan ukuran -> toko dan bahan.
@@ -2895,6 +2896,24 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     state.brandSc[qKey(state.brand, qSid())] = { brand: String(state.brand).trim(), model: state.pmModel, style: qSid(), chart: JSON.parse(JSON.stringify(state.pmChart)), upd: Date.now() };
   }
   function qSizes() { return Object.keys(state.pmChart || {}); }
+  // Setelah quantity diisi dari PO: ukuran PO dicocokkan ke size chart (XXL = 2XL); ukuran yang belum ada ditambah ke size chart.
+  var qPoAdd = [];
+  function qAfterPo() {
+    var nz = function (x) { return String(x).toUpperCase().replace(/\s+/g, '').replace(/^XXXXL$/, '4XL').replace(/^XXXL$/, '3XL').replace(/^XXL$/, '2XL'); };
+    var map = {}; qSizes().forEach(function (k) { map[nz(k)] = k; });
+    qPoAdd = [];
+    (state.grid || []).forEach(function (r) {
+      var q = {};
+      Object.keys(r.q || {}).forEach(function (k) {
+        var key = map[nz(k)];
+        if (!key) { var ks = qSizes(), last = ks.length ? state.pmChart[ks[ks.length - 1]] : {}; key = String(k).trim().toUpperCase(); state.pmChart[key] = JSON.parse(JSON.stringify(last || {})); map[nz(k)] = key; qPoAdd.push(key); }
+        q[key] = (q[key] || 0) + (+r.q[k] || 0);
+      });
+      r.q = q;
+    });
+    if (state.qNamaAuto !== false) state.qNamaAuto = true;
+    qSaveChart(); qSyncSizes(); save(); renderQ();
+  }
   // Rasio marker dari jumlah order per ukuran (dibulatkan kecil supaya marker cepat disusun).
   function qRasio() {
     var sz = qSizes(), tot = {}, mn = 0;
@@ -2961,7 +2980,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     renderQ(); window.scrollTo(0, 0);
   }
   function newQuick() {
-    newOrderState('FOB');
+    newOrderState('FOB'); qPoAdd = [];
     state.quick = true; state.nama = ''; state.grid = []; state.pmChart = {}; state.pmFor = ''; state.rasio = {};
     state.tokoSel = ''; state.bahanSel = ''; state.warnaK = ''; state.consMode = 'marker'; state.emb = []; state.hargaFix = 0;
     if (!qStyleOf()) { state.pmModel = 'kaos'; state.qStyle = 'kaos'; } else state.qStyle = qSid();
@@ -3021,7 +3040,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       h += '</div>';
     } else if (qStep === 3) {
       var sz = qSizes();
-      h += '<div class="card"><h2>4. Quantity per warna</h2><p class="sub">Sesuai orderan. Satu baris per warna.</p>' +
+      h += '<div class="card"><h2>4. Quantity per warna</h2><p class="sub">Sesuai orderan. Satu baris per warna, atau isi langsung dari PO buyer.</p>' + poBlock() +
+        (qPoAdd.length ? '<p class="note warn">Ukuran ' + esc(qPoAdd.join(', ')) + ' dari PO belum ada di size chart, jadi ditambah dengan ukuran yang sama dengan ukuran terbesar. Cek angkanya di langkah Size chart.</p>' : '') +
         '<datalist id="q-dlwarna">' + Q_WARNA.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>' +
         (state.grid || []).map(function (r, i) {
           return '<div class="grow"><div class="ghead"><input type="text" class="txt" data-qgi="' + i + '" data-qgf="w" placeholder="Warna" list="q-dlwarna" value="' + esc(r.w || '') + '">' +
