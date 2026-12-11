@@ -452,6 +452,7 @@ tes('tebak kelompok harga dari nama warna', function () {
   assert.strictEqual(F.qGuess('Sage', G).w, 'Muda');
   assert.strictEqual(F.qGuess('Olive', G).w, 'Tua');
   assert.strictEqual(F.qGuess('WHITE', G).w, 'Putih');
+  assert.strictEqual(F.qGuess('White', [{ w: 'All color' }]).w, 'All color');
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');

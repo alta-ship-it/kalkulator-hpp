@@ -2940,6 +2940,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   // Kelompok harga warna: dari pilihan sendiri, nama sama, tabel warna toko, atau tebakan dari nama warna.
   function qGuess(nm, gs) {
     nm = String(nm || '').trim().toLowerCase(); if (!gs.length) return null;
+    // Toko dengan satu harga untuk semua warna (mis. CKP "All color").
+    if (gs.length === 1) return gs[0];
     var f = function (re) { return gs.filter(function (e) { return re.test(String(e.w || '').toLowerCase()); })[0] || null; };
     if (/putih|white/.test(nm)) return f(/putih|white/);
     if (/hitam|black/.test(nm)) return f(/hitam/) || f(/^tua$/) || f(/tua/);
