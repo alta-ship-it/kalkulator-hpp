@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf', 'hppWarna', 'qGuess'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -412,6 +412,29 @@ tes('ukuran besar dan total harga', function () {
   dekat(c.omzet, 80 * 10000 + 20 * 11000);
   s.qty = 60; s.grid = [];
   dekat(F.calc(s, 'CMT').harga, 11000, 'order 60 pcs kena +10%');
+});
+
+console.log('HPP otomatis per warna');
+tes('HPP tiap warna dari komposisi ukuran, harga kain warna, rib, upah, operasional', function () {
+  // L 0,25 kg, XL 0,30 kg. Upah 3.800, operasional 1.500, rib 1 kg per roll 25 kg, harga kain + 10.000.
+  var s = isian({ rol: 25, ribRol: 1, ribSel: 10000, making: 3800, custom: [{ v: 1500 }], emb: [] });
+  var r = F.hppWarna(s, { L: 0.25, XL: 0.30 }, [
+    { w: 'Putih', q: { L: 10, XL: 10 }, h: 100000 },
+    { w: 'Hitam', q: { L: 20, XL: 0 }, h: 120000 },
+    { w: 'Navy', q: {}, h: 110000 }], 0.27);
+  dekat(r[0].kgPcs, 0.275); dekat(r[0].kain, 27500); dekat(r[0].rib, 110000 * 0.275 / 25);
+  dekat(r[0].hpp, 27500 + 1210 + 3800 + 1500); dekat(r[0].total, r[0].hpp * 20);
+  dekat(r[1].kgPcs, 0.25); dekat(r[1].kain, 30000); dekat(r[1].hpp, 30000 + 130000 * 0.25 / 25 + 5300);
+  dekat(r[2].kgPcs, 0.27, 'warna tanpa jumlah pakai rata-rata'); assert.strictEqual(r[2].qty, 0);
+});
+tes('tebak kelompok harga dari nama warna', function () {
+  var G = [{ w: 'Putih' }, { w: 'Muda' }, { w: 'Sedang' }, { w: 'Tua' }, { w: 'Tua spesial' }];
+  assert.strictEqual(F.qGuess('Putih', G).w, 'Putih');
+  assert.strictEqual(F.qGuess('Hitam', G).w, 'Tua');
+  assert.strictEqual(F.qGuess('Navy', G).w, 'Tua');
+  assert.strictEqual(F.qGuess('Baby pink', G).w, 'Muda');
+  assert.strictEqual(F.qGuess('Merah', G).w, 'Sedang');
+  assert.strictEqual(F.qGuess('Hitam', [{ w: 'Putih' }, { w: 'Tua' }, { w: 'Hitam' }]).w, 'Hitam');
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
