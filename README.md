@@ -30,3 +30,12 @@ Kunci API Claude tidak pernah ada di repo atau di HP. Pemakai harus masuk ke Dat
    bahwa pemakainya anggota tim.
 
 Lewat CLI: `supabase secrets set ANTHROPIC_API_KEY=...` lalu `supabase functions deploy baca-ai --no-verify-jwt`.
+
+### Cara gratis: kode dari Claude di chat
+
+Tanpa kunci API, foto dikirim ke Claude di chat proyek, lalu Claude membalas kode yang ditempel di
+"Tempel kode dari Claude (gratis)". Kode = awalan + base64 dari JSON UTF-8 (JSON biasa juga diterima):
+
+- `PANDERA-SC:` size chart: `{"sizes":[{"size":"M","values":{"chest":50,"length":70,"shoulder":46,"sleeve":21,"opening":17}}],"catatan":""}`.
+  Kunci `values` = `fields[].k` model Pattern Maker (kaos dan kaos_os: chest, length, shoulder, sleeve, opening), cm flat; 0 = tidak ada.
+- `PANDERA-KAT:` toko: `{"toko":{"n","a","t","c"},"bahans":[{"n","gsm","lebar_inch","tub","ket","harga":[{"w","h","u":"kg|meter|yard"}]}],"wmap":[{"warna","kelompok"}],"catatan":""}`.
