@@ -21,7 +21,7 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf', 'hppWarna', 'qGuess'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf', 'hppWarna', 'qGuess', 'qRowFit'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
@@ -453,6 +453,17 @@ tes('tebak kelompok harga dari nama warna', function () {
   assert.strictEqual(F.qGuess('Olive', G).w, 'Tua');
   assert.strictEqual(F.qGuess('WHITE', G).w, 'Putih');
   assert.strictEqual(F.qGuess('White', [{ w: 'All color' }]).w, 'All color');
+});
+
+tes('baris PO dipilih sesuai style', function () {
+  var hl = { id: 'henley_lp', g: 'Kaos' }, hp = { id: 'henley', g: 'Kaos' }, os = { id: 'kaos_os', g: 'Kaos', os: 1 };
+  assert.ok(F.qRowFit('Waffle 01 Long Sleeve Regular Berry Waffle', hl));
+  assert.ok(!F.qRowFit('Waffle 01 Short Sleeve Regular Berry Waffle', hl));
+  assert.ok(F.qRowFit('Waffle 01 Short Sleeve Regular Berry Waffle', hp));
+  assert.ok(!F.qRowFit('Putih Natural Short Sleeve Oversized Cotton Combed 24S', hp));
+  assert.ok(F.qRowFit('Putih Natural Short Sleeve Oversized Cotton Combed 24S', os));
+  assert.ok(!F.qRowFit('Putih Natural 3/4 Sleeve Oversized Cotton Combed 24S', os));
+  assert.ok(F.qRowFit('Black', os));
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');

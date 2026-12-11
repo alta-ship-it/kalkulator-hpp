@@ -2675,12 +2675,19 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function poParse(items) {
     var lines = poLines(items), all = lines.map(function (l) { return l.text; }).join('\n'), r = poMeta(all), m;
     var isSz = function (x) { return UKURAN.test(String(x.s).trim()); }, cx = function (x) { return x.x + (x.w || 0) / 2; };
-    var hi = -1;
+    var hi = -1, qtyH = null;
     for (var i = 0; i < lines.length && hi < 0; i++) if (lines[i].items.filter(isSz).length >= 2) hi = i;
+    // PO tanpa rincian ukuran (mis. PO Duha: satu kolom Quantity per artikel): kolom jumlah dipakai sebagai TOTAL,
+    // nanti dibagi ke ukuran memakai rasio ukuran.
+    if (hi < 0) for (i = 0; i < lines.length && hi < 0; i++) {
+      qtyH = lines[i].items.filter(function (x) { return /^(quantity|qty|jumlah|jml|total qty|qty total|total pcs|pcs)$/i.test(String(x.s).trim()); })[0] || null;
+      if (qtyH) hi = i;
+    }
     m = /grand\s*total\D*([\d.,]+)/i.exec(all);
     if (m) r.grand = poNum(m[1]);
     if (hi < 0) return r;
-    var hy = lines[hi].y, szH = lines[hi].items.filter(isSz);
+    var hy = lines[hi].y, szH = qtyH ? [qtyH] : lines[hi].items.filter(isSz);
+    if (qtyH) r.tanpaUkuran = true;
     // Judul kolom: semua teks di pita judul (±9 pt), yang bertumpuk digabung jadi satu kolom.
     var hband = items.filter(function (x) { return Math.abs(x.y - hy) <= 9 && String(x.s).trim() && szH.indexOf(x) < 0; }).sort(function (a, b) { return a.x - b.x; });
     var cols = [];
@@ -2690,7 +2697,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       else cols.push({ x0: x.x, x1: x.x + (x.w || 0), parts: [x] });
     });
     cols.forEach(function (c) { c.n = c.parts.sort(function (a, b) { return a.y - b.y || a.x - b.x; }).map(function (x) { return String(x.s).trim(); }).join(' '); c.c = (c.x0 + c.x1) / 2; });
-    szH.forEach(function (x) { cols.push({ n: String(x.s).trim().toUpperCase(), c: cx(x), sz: 1 }); });
+    szH.forEach(function (x) { cols.push({ n: qtyH ? 'TOTAL' : String(x.s).trim().toUpperCase(), c: cx(x), sz: 1 }); });
     cols.sort(function (a, b) { return a.c - b.c; });
     cols.forEach(function (c, k) { c.lo = k ? (cols[k - 1].c + c.c) / 2 : -Infinity; c.hi = k < cols.length - 1 ? (c.c + cols[k + 1].c) / 2 : Infinity; });
     var colOf = function (x) { var p = cx(x); for (var k = 0; k < cols.length; k++) if (p >= cols[k].lo && p < cols[k].hi) return cols[k]; return null; };
@@ -2905,7 +2912,34 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function qSizes() { return Object.keys(state.pmChart || {}); }
   // Setelah quantity diisi dari PO: ukuran PO dicocokkan ke size chart (XXL = 2XL); ukuran yang belum ada ditambah ke size chart.
   var qPoAdd = [];
+  // Pembagian ukuran untuk PO yang hanya berisi jumlah total per artikel. Default dari PO Duha Extra (S 7, M 15, L 30, XL 15, XXL 8).
+  var Q_SPLIT_DEF = { S: 7, M: 15, L: 30, XL: 15, '2XL': 8, XS: 4, '3XL': 4, '4XL': 2 };
+  function qSplitW(sz) { var n = String(sz).toUpperCase().replace(/^XXXL$/, '3XL').replace(/^XXL$/, '2XL'), u = state.qSplit || {}; return sz in u ? Math.max(0, +u[sz] || 0) : (n in Q_SPLIT_DEF ? Q_SPLIT_DEF[n] : 10); }
+  function qSplit(tot) {
+    var sz = qSizes(), w = sz.map(qSplitW), sw = w.reduce(function (a, b) { return a + b; }, 0), q = {}, sisa = tot;
+    if (!sw) return q;
+    var ex = sz.map(function (s, i) { var v = tot * w[i] / sw; q[s] = Math.floor(v); sisa -= q[s]; return { s: s, f: v - q[s] }; });
+    ex.sort(function (a, b) { return b.f - a.f; }).slice(0, sisa).forEach(function (e) { q[e.s]++; });
+    return q;
+  }
+  // Baris PO yang cocok dengan style (lengan panjang/pendek/3/4, regular/oversize). Baris tanpa keterangan lengan/fit selalu ikut.
+  function qRowFit(name, st) {
+    if (!st || st.g !== 'Kaos') return true;
+    var t = String(name || '').toLowerCase(), lp = /_lp$/.test(st.id), os = !!st.os;
+    var tLong = /long sleeve|lengan panjang|\blp\b|tangan panjang/.test(t), t34 = /3\/4|three quarter/.test(t), tShort = /short sleeve|lengan pendek|\blpd\b|tangan pendek/.test(t);
+    var tOs = /oversize/.test(t), tReg = /regular|reguler/.test(t);
+    if ((tLong || t34 || tShort) && !(lp ? tLong : tShort)) return false;
+    if ((tOs || tReg) && (os ? !tOs : !tReg)) return false;
+    return true;
+  }
+  var qPoSkip = [];
   function qAfterPo() {
+    var stF = qStyleOf(); qPoSkip = [];
+    if ((state.grid || []).length > 1) {
+      var ok = state.grid.filter(function (r) { return qRowFit(r.w, stF); });
+      if (ok.length && ok.length < state.grid.length) { qPoSkip = state.grid.filter(function (r) { return ok.indexOf(r) < 0; }).map(function (r) { return r.w; }); state.grid = ok; }
+    }
+    (state.grid || []).forEach(function (r) { var k = Object.keys(r.q || {}); if (k.length === 1 && k[0] === 'TOTAL') { r.tot = +r.q.TOTAL || 0; r.q = qSplit(r.tot); } });
     var nz = function (x) { return String(x).toUpperCase().replace(/\s+/g, '').replace(/^XXXXL$/, '4XL').replace(/^XXXL$/, '3XL').replace(/^XXL$/, '2XL'); };
     var map = {}; qSizes().forEach(function (k) { map[nz(k)] = k; });
     qPoAdd = [];
@@ -3007,7 +3041,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function newQuick() {
     newOrderState('FOB'); qPoAdd = [];
     state.quick = true; state.nama = ''; state.grid = []; state.pmChart = {}; state.pmFor = ''; state.rasio = {};
-    state.tokoSel = ''; state.bahanSel = ''; state.warnaK = ''; state.consMode = 'marker'; state.emb = []; state.hargaFix = 0;
+    state.tokoSel = ''; state.bahanSel = ''; state.warnaK = ''; state.qSplit = {}; qPoSkip = []; state.consMode = 'marker'; state.emb = []; state.hargaFix = 0;
     if (!qStyleOf()) { state.pmModel = 'kaos'; state.qStyle = 'kaos'; } else state.qStyle = qSid();
     qApplySet(); save();
     openQuick(0);
@@ -3066,6 +3100,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     } else if (qStep === 3) {
       var sz = qSizes();
       h += '<div class="card"><h2>4. Quantity per warna</h2><p class="sub">Sesuai orderan. Satu baris per warna, atau isi langsung dari PO buyer.</p>' + poBlock() +
+        (qPoSkip.length ? '<p class="note">' + n(qPoSkip.length) + ' baris PO untuk style lain tidak dimasukkan (' + esc(qPoSkip.slice(0, 3).join('; ')) + (qPoSkip.length > 3 ? '; ...' : '') + '). Hitung di order terpisah dengan style yang sesuai.</p>' : '') +
+        ((state.grid || []).some(function (r) { return r.tot > 0; }) ? '<div class="note warn">PO ini hanya berisi jumlah total per warna, tanpa rincian ukuran. Jumlahnya dibagi ke ukuran dengan perbandingan di bawah. Ubah kalau buyer punya rincian sendiri.<div class="qchips" style="margin-top:6px">' +
+          sz.map(function (s) { return '<label style="display:inline-flex;align-items:center;gap:4px;margin-right:8px">' + esc(s) + ' <input type="text" class="num" inputmode="decimal" style="width:52px" data-qsp="' + esc(s) + '" value="' + fmtIn(qSplitW(s)) + '"></label>'; }).join('') + '</div></div>' : '') +
         (qPoAdd.length ? '<p class="note warn">Ukuran ' + esc(qPoAdd.join(', ')) + ' dari PO belum ada di size chart, jadi ditambah dengan ukuran yang sama dengan ukuran terbesar. Cek angkanya di langkah Size chart.</p>' : '') +
         '<datalist id="q-dlwarna">' + Q_WARNA.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>' +
         (state.grid || []).map(function (r, i) {
@@ -3203,6 +3240,12 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       state.qSet = state.qSet || {}; state.qSet.upahSt = state.qSet.upahSt || {};
       var uv = parseNum(v) || 0; if (uv > 0) state.qSet.upahSt[su] = uv; else { delete state.qSet.upahSt[su]; if (Q_UPAH_DEF[su]) state.qSet.upahSt[su] = 0; }
       qApplyStyle(); save(); if (e.type === 'change') renderQ(); return true;
+    }
+    var sp = el.getAttribute('data-qsp');
+    if (sp) {
+      state.qSplit = state.qSplit || {}; state.qSplit[sp] = parseNum(v) || 0;
+      (state.grid || []).forEach(function (r) { if (r.tot > 0) r.q = qSplit(r.tot); });
+      syncQty(); qRasio(); save(); if (e.type === 'change') renderQ(); return true;
     }
     var sl = el.getAttribute('data-qsl');
     if (sl) {
