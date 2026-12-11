@@ -427,6 +427,15 @@ tes('HPP tiap warna dari komposisi ukuran, harga kain warna, rib, upah, operasio
   dekat(r[1].kgPcs, 0.25); dekat(r[1].kain, 30000); dekat(r[1].hpp, 30000 + 130000 * 0.25 / 25 + 5300);
   dekat(r[2].kgPcs, 0.27, 'warna tanpa jumlah pakai rata-rata'); assert.strictEqual(r[2].qty, 0);
 });
+tes('harga rib dari pricelist toko per warna, selain itu harga kain + selisih', function () {
+  var s = isian({ rol: 25, ribRol: 1, ribSel: 10000, making: 3800, custom: [{ v: 1500 }], emb: [] });
+  var r = F.hppWarna(s, { L: 0.25 }, [
+    { w: 'Putih', q: { L: 10 }, h: 100000, rib: 101000 },
+    { w: 'Hitam', q: { L: 10 }, h: 120000 }], 0.25);
+  dekat(r[0].rib, 101000 * 0.25 / 25, 'rib pricelist'); dekat(r[0].ribKg, 101000); assert.strictEqual(r[0].ribToko, true);
+  dekat(r[1].rib, 130000 * 0.25 / 25, 'rib = kain + 10.000'); dekat(r[1].ribKg, 130000); assert.strictEqual(r[1].ribToko, false);
+  assert.strictEqual(s.ribSel, 10000, 'setelan order tidak berubah');
+});
 tes('tebak kelompok harga dari nama warna', function () {
   var G = [{ w: 'Putih' }, { w: 'Muda' }, { w: 'Sedang' }, { w: 'Tua' }, { w: 'Tua spesial' }];
   assert.strictEqual(F.qGuess('Putih', G).w, 'Putih');
