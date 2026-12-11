@@ -444,6 +444,14 @@ tes('tebak kelompok harga dari nama warna', function () {
   assert.strictEqual(F.qGuess('Baby pink', G).w, 'Muda');
   assert.strictEqual(F.qGuess('Merah', G).w, 'Sedang');
   assert.strictEqual(F.qGuess('Hitam', [{ w: 'Putih' }, { w: 'Tua' }, { w: 'Hitam' }]).w, 'Hitam');
+  // Warna dari PO buyer (Duha, NPLUS)
+  assert.strictEqual(F.qGuess('Misty Grey', G).w, 'Muda');
+  assert.strictEqual(F.qGuess('DARKGREY', G).w, 'Tua');
+  assert.strictEqual(F.qGuess('Dark Grey/ Charcoal', G).w, 'Tua');
+  assert.strictEqual(F.qGuess('Abu Tua', G).w, 'Tua');
+  assert.strictEqual(F.qGuess('Sage', G).w, 'Muda');
+  assert.strictEqual(F.qGuess('Olive', G).w, 'Tua');
+  assert.strictEqual(F.qGuess('WHITE', G).w, 'Putih');
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');
