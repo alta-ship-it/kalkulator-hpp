@@ -2210,6 +2210,14 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     state.satuan = 'kg';
     var hk = hargaPerKg(); if (hk > 0) state.kain = Math.round(hk);
     var kc = katCalc(); if (kc && kc.hasil > 0) state.hasil = Math.round(kc.hasil * 1000) / 1000;
+    // Sama dengan Hitung HPP: hasil potong lapangan (tanpa cadangan) atau efisiensi marker minimal.
+    var pk = qLap(bahanById(state.bahanSel));
+    if (pk > 0) { state.hasil = pk; if (!state.susLap) { state.susLap = 1; state.susut = 0; } }
+    else {
+      if (state.susLap) { state.susLap = 0; state.susut = qS().susut; }
+      var effMin = qS().effMin / 100;
+      if (kc && kc.marker && kc.eff > 0 && effMin > 0 && kc.eff < effMin && kc.kgPcs > 0) state.hasil = Math.round(effMin / kc.eff / kc.kgPcs * 1000) / 1000;
+    }
   }
   function tokoById(id) { for (var i = 0; i < state.tokos.length; i++) if (state.tokos[i].id === id) return state.tokos[i]; return null; }
   function bahanById(id) { for (var i = 0; i < state.bahans.length; i++) if (state.bahans[i].id === id) return state.bahans[i]; return null; }
