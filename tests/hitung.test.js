@@ -21,9 +21,10 @@ function ambil(nama) {
   return src.slice(m.index, j + 1);
 }
 
-var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf', 'hppWarna', 'qGuess', 'qRowFit'];
+var NAMA = ['parseNum', 'roundUp', 'labaFor', 'calc', 'embHarga', 'terbilang', 'rp', 'labaRekap', 'tlD', 'tlIso', 'tlKerja', 'tlMaju1', 'tlTambah', 'tlHari', 'tlBatchJadwal', 'tlRencana', 'tlBagi', 'tlSelisih', 'tlSt', 'tlDecode', 'poNum', 'poTitle', 'poLines', 'poMeta', 'poParseText', 'poParse', 'bolehLihat', 'pdfModesFor', 'cekPenawaran', 'hargaMin', 'sbMergeOrders', 'tierPct', 'bigOf', 'hppWarna', 'qGuess', 'qRowFit', 'qBenang', 'qLapKainOk'];
 var ctx = { atob: atob, DAY: 864e5,
   BULAN: { januari: 1, desember: 12, december: 12, des: 12 },
+  Q_LAP_KAIN: { kaos: '24s', kaos_os: '24s', henley_lp: 'waffle', henley: 'waffle' },
   UKURAN: /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|ALL ?SIZE|FREE ?SIZE)$/i };
 vm.createContext(ctx);
 vm.runInContext(NAMA.map(ambil).join('\n') + '\nthis.F = {' + NAMA.map(function (x) { return x + ':' + x; }).join(',') + '};', ctx);
@@ -464,6 +465,14 @@ tes('baris PO dipilih sesuai style', function () {
   assert.ok(F.qRowFit('Putih Natural Short Sleeve Oversized Cotton Combed 24S', os));
   assert.ok(!F.qRowFit('Putih Natural 3/4 Sleeve Oversized Cotton Combed 24S', os));
   assert.ok(F.qRowFit('Black', os));
+});
+
+tes('hasil lapangan hanya untuk kain yang cocok', function () {
+  assert.ok(F.qLapKainOk('henley_lp', { n: 'Berry Waffel 72"' }));
+  assert.ok(!F.qLapKainOk('henley_lp', { n: 'Combed 24s' }));
+  assert.ok(F.qLapKainOk('kaos', { n: 'Combed 24s' }));
+  assert.ok(!F.qLapKainOk('kaos', { n: 'Combed 30s' }));
+  assert.ok(F.qLapKainOk('polo', { n: 'Lacoste' }));
 });
 
 console.log('\n' + lulus + ' lulus, ' + gagal + ' gagal');

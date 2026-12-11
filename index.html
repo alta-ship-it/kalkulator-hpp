@@ -2862,9 +2862,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   var Q_UPAH_DEF = { kaos: 3800, kaos_os: 3800, kaos_lp: 4800, kaos_os_lp: 4800 };
   // Hasil potong lapangan (pcs per kg) untuk kain 24s, ukuran S-XL, dari Yanti (11 Des): regular 110 pcs per roll 25 kg, oversize 3,5 pcs/kg.
   // Kalau ada, kain per pcs mengikuti angka ini (sudah termasuk sisa potong), dibagi per ukuran menurut marker. Kalau tidak ada: marker + cadangan.
-  var Q_LAP_DEF = { kaos: 4.4, kaos_os: 3.5 };
+  // Henley waffle (Yanti, 8 & 11 Des): lengan panjang 2,5 pcs/kg, lengan pendek 3 pcs/kg.
+  var Q_LAP_DEF = { kaos: 4.4, kaos_os: 3.5, henley_lp: 2.5, henley: 3 };
+  // Angka lapangan hanya berlaku untuk kain ini. Style yang tidak ada di sini: semua kain.
+  var Q_LAP_KAIN = { kaos: '24s', kaos_os: '24s', henley_lp: 'waffle', henley: 'waffle' };
+  function qLapKainOk(id, b) { var k = Q_LAP_KAIN[id]; if (!k) return true; if (k === 'waffle') return /waff/i.test(String(b.n || '') + ' ' + String(b.jenis || '')); return qBenang(b) === k; }
   function qLapStyle(id) { var u = (state.qSet || {}).lapSt || {}; return id in u ? (u[id] > 0 ? +u[id] : 0) : Q_LAP_DEF[id] > 0 ? Q_LAP_DEF[id] : 0; }
-  function qLap(b) { var pk = qLapStyle(qSid()); return pk > 0 && b && qBenang(b) === '24s' ? pk : 0; }
+  function qLap(b) { var id = qSid(), pk = qLapStyle(id); return pk > 0 && b && qLapKainOk(id, b) ? pk : 0; }
   function qStyleOf() {
     var id = state.qStyle, st = null;
     Q_STYLE.forEach(function (x) { if (!st && id && x.id === id && x.pm === state.pmModel) st = x; });
@@ -3208,8 +3212,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       f('rol', 'Berat satu roll kain (kg)') + f('ribRol', 'Rib per roll kain (kg)') + f('ribSel', 'Harga rib kalau tidak ada di pricelist = harga kain + (Rp/kg)') + f('susut', 'Cadangan kain (%)', 'Sisa ujung gelaran, sambungan roll, susut, salah potong. Hanya dipakai untuk style yang belum punya hasil lapangan.') +
       f('effMin', 'Efisiensi marker minimal (%)', 'Kalau susunan otomatis aplikasi lebih boros, kain dihitung dengan efisiensi ini.') +
       f('lebarReg', 'Lebar tubular kaos regular (inch)', 'Dipakai kalau lebar kain di katalog toko kosong.') + f('lebarOs', 'Lebar tubular kaos oversize (inch)', 'Dipakai kalau lebar kain di katalog toko kosong.') +
-      '<h3 class="ph">Hasil potong lapangan, kain 24s (pcs per kg)</h3><p class="sub">Ukuran S-XL. Kalau diisi, kain per pcs mengikuti angka ini, bukan marker. Kosong = marker + cadangan.</p>' +
-      Q_STYLE.map(function (x) { var u = qLapStyle(x.id); return '<div class="field"><label for="qsl-' + x.id + '">' + esc(x.n) + '</label><input type="text" class="num" inputmode="decimal" id="qsl-' + x.id + '" data-qsl="' + x.id + '" placeholder="belum ada" value="' + (u ? fmtIn(u) : '') + '"></div>'; }).join('') +
+      '<h3 class="ph">Hasil potong lapangan (pcs per kg)</h3><p class="sub">Ukuran S-XL. Kalau diisi, kain per pcs mengikuti angka ini, bukan marker. Kosong = marker + cadangan.</p>' +
+      Q_STYLE.map(function (x) { var u = qLapStyle(x.id), kn = Q_LAP_KAIN[x.id]; return '<div class="field"><label for="qsl-' + x.id + '">' + esc(x.n) + (kn ? ' (kain ' + kn + ')' : '') + '</label><input type="text" class="num" inputmode="decimal" id="qsl-' + x.id + '" data-qsl="' + x.id + '" placeholder="belum ada" value="' + (u ? fmtIn(u) : '') + '"></div>'; }).join('') +
       '<h3 class="ph">Upah CMT per style (Rp per pcs)</h3><p class="sub">Kosong = pakai upah CMT di atas.</p>' +
       Q_STYLE.map(function (x) { var u = qUpahStyle(x.id); return '<div class="field"><label for="qsu-' + x.id + '">' + esc(x.n) + '</label><input type="text" class="num" inputmode="decimal" id="qsu-' + x.id + '" data-qsu="' + x.id + '" placeholder="' + fmtIn(s.upah) + '" value="' + (u ? fmtIn(u) : '') + '"></div>'; }).join('') + '</details>';
   }
