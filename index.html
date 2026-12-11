@@ -3388,6 +3388,9 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       var best = out.tables.sort(function (a, b) { return b.t.rows.length - a.t.rows.length; })[0];
       if (!best) throw new Error('size chart tidak terbaca otomatis' + (out.skipped.length ? ' (' + out.skipped.join(', ') + ')' : '') + '. Isi angkanya di tabel, atau kirim fotonya ke Claude di chat lalu tempel kodenya.');
       var res = window.PolaImport.toChart(best.t, M, { unit: window.PolaImport.detectUnit(best.text) });
+      // Kolom yang tidak ada di file memakai angka contoh style ini (mis. ujung lengan panjang), bukan contoh pola dasar.
+      var stI = curView === 'q' ? qStyleOf() : null;
+      if (stI && stI.ch) Object.keys(res.chart).forEach(function (sz, i) { for (var fk in stI.ch) if ((res.matched || []).indexOf(fk) < 0) { var arr = stI.ch[fk]; res.chart[sz][fk] = arr[Math.min(i, arr.length - 1)]; } });
       state.pmChart = res.chart; state.pmFor = state.pmModel; qSaveChart(); qSyncSizes(); save();
       aiMsg.sc = 'Size chart terbaca dari ' + best.src + ': ' + Object.keys(res.chart).join(', ') + '. Cek angkanya.' + (res.notes.length ? ' ' + res.notes.join(' ') : '');
     } catch (e) { aiMsg.sc = 'Gagal: ' + (e && e.message || 'tidak diketahui'); }
