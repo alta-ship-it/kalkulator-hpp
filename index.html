@@ -2821,30 +2821,71 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   // Semua isian tetap masuk ke order yang sama, jadi Rincian lengkap (kartu lama) dan dokumen order tetap memakai angka yang sama.
   var Q_SET_DEF = { upah: 3800, ops: 1500, rol: 25, ribRol: 1, ribSel: 10000, susut: 0, lebarReg: 42, lebarOs: 36 };
   var Q_STEPS = ['Brand', 'Style', 'Size chart', 'Quantity', 'Bahan', 'HPP per warna'];
-  var Q_STYLE = [['kaos', 'Kaos regular', 'Lengan pendek, leher O. Lengan panjang: isi panjang lengan di size chart.'], ['kaos_os', 'Kaos oversize', 'Drop shoulder, leher O rib.']];
+  // Style apparel: tiap style memakai pola Pattern Maker (pm). os = setelan lebar tubular oversize, rib false = tanpa rib,
+  // ch = ubahan size chart contoh (mis. lengan panjang). Upah default per style dari Yanti; yang kosong pakai upah dasar.
+  var Q_STYLE = [
+    { id: 'kaos', g: 'Kaos', n: 'Kaos regular', pm: 'kaos', d: 'Lengan pendek, leher O rib.' },
+    { id: 'kaos_os', g: 'Kaos', n: 'Kaos oversize', pm: 'kaos_os', os: 1, d: 'Drop shoulder, leher O rib.' },
+    { id: 'kaos_lp', g: 'Kaos', n: 'Kaos lengan panjang', pm: 'kaos', d: 'Pola kaos regular, lengan panjang.', ch: { sleeve: [58, 60, 61, 62, 63, 64], opening: [10, 10, 10.5, 11, 11.5, 12] } },
+    { id: 'kaos_os_lp', g: 'Kaos', n: 'Kaos oversize lengan panjang', pm: 'kaos_os', os: 1, d: 'Drop shoulder, lengan panjang.', ch: { sleeve: [56, 57, 58, 59, 60, 61], opening: [11, 11, 11.5, 12, 12.5, 13] } },
+    { id: 'henley', g: 'Kaos', n: 'Henley', pm: 'kaos', d: 'Pola dasar kaos regular. Kancing masuk operasional.' },
+    { id: 'polo', g: 'Kaos', n: 'Polo shirt', pm: 'kaos', d: 'Pola dasar kaos regular. Kerah rajut dan kancing masuk operasional.' },
+    { id: 'sweater', g: 'Sweater dan jaket', n: 'Crewneck / sweater', pm: 'fs_sven', d: 'Lengan panjang, rib manset dan bawah.' },
+    { id: 'hoodie', g: 'Sweater dan jaket', n: 'Hoodie', pm: 'fs_hugo', d: 'Raglan, tudung, kantong kanguru, rib.' },
+    { id: 'coach', g: 'Sweater dan jaket', n: 'Coach jacket', pm: 'coach', rib: false, d: 'Jaket kerah, kancing depan.' },
+    { id: 'kemeja', g: 'Kemeja', n: 'Kemeja lengan panjang', pm: 'kemeja', rib: false, d: 'Kerah, manset, plaket, kantong dada.' },
+    { id: 'kemeja_pdk', g: 'Kemeja', n: 'Kemeja lengan pendek', pm: 'kemeja', rib: false, d: 'Pola kemeja, lengan pendek.', ch: { sleeve: [24, 25, 25, 26, 26, 27], cuff: [16, 17, 18, 19, 20, 21] } },
+    { id: 'jogger', g: 'Bawahan', n: 'Celana pinggang karet / jogger', pm: 'celana', rib: false, d: 'Pinggang karet, kantong samping.' },
+    { id: 'celana_pdk', g: 'Bawahan', n: 'Celana pendek', pm: 'celana', rib: false, d: 'Pola celana pinggang karet, panjang selutut.', ch: { length: [46, 48, 50, 52, 54, 56], opening: [28, 29, 30, 31, 32, 33] } },
+    { id: 'chino', g: 'Bawahan', n: 'Celana chino', pm: 'fs_charlie', rib: false, d: 'Resleting depan, kantong miring dan belakang.' },
+    { id: 'rok', g: 'Bawahan', n: 'Rok A-line', pm: 'rok', rib: false, d: 'Rok A dengan ban pinggang.' },
+    { id: 'rok_pensil', g: 'Bawahan', n: 'Rok pensil', pm: 'fs_penelope', rib: false, d: 'Rok lurus pas badan.' },
+    { id: 'rok_lingkar', g: 'Bawahan', n: 'Rok lingkar', pm: 'fs_sandy', rib: false, d: 'Rok lingkar (circle skirt).' }
+  ];
+  var Q_UPAH_DEF = { kaos: 3800, kaos_os: 3800, henley: 15000 };
+  function qStyleOf() {
+    var id = state.qStyle, st = null;
+    Q_STYLE.forEach(function (x) { if (!st && id && x.id === id && x.pm === state.pmModel) st = x; });
+    Q_STYLE.forEach(function (x) { if (!st && !id && x.pm === state.pmModel) st = x; });
+    return st;
+  }
+  function qSid() { var st = qStyleOf(); return st ? st.id : state.pmModel; }
+  function qUpahStyle(id) { var u = (state.qSet || {}).upahSt || {}; return id in u ? (u[id] > 0 ? +u[id] : 0) : Q_UPAH_DEF[id] > 0 ? Q_UPAH_DEF[id] : 0; }
+  // Upah dan rib menurut style: style tanpa rib (kemeja, celana) tidak dihitung rib-nya.
+  function qApplyStyle() {
+    var st = qStyleOf(), s = qS();
+    state.kerjaMode = 'rinci'; state.cutting = 0; state.trimming = 0; state.making = qUpahStyle(qSid()) || s.upah;
+    state.ribRol = st && st.rib === false ? 0 : s.ribRol;
+  }
   var Q_WARNA = ['Putih', 'Hitam', 'Navy', 'Abu misty', 'Maroon', 'Merah', 'Cream', 'Hijau army', 'Coklat', 'Biru benhur', 'Baby pink', 'Kuning'];
   var qStep = 0, qF = { jenis: '', benang: '' }, qNewSize = '';
   function qS() { var o = {}, k, s = state.qSet || {}; for (k in Q_SET_DEF) o[k] = s[k] !== undefined && isFinite(+s[k]) ? +s[k] : Q_SET_DEF[k]; return o; }
-  function qKey(brand, model) { return String(brand || '').trim().toLowerCase() + '|' + model; }
+  function qKey(brand, sid) { return String(brand || '').trim().toLowerCase() + '|' + sid; }
   // Pengaturan awal ke order ini: upah CMT, operasional, rib, roll, susut.
   function qApplySet() {
     var s = qS();
     state.kerjaMode = 'rinci'; state.cutting = 0; state.making = s.upah; state.trimming = 0;
     state.custom = [{ n: 'Operasional', v: s.ops, by: '' }];
     state.rol = s.rol; state.ribRol = s.ribRol; state.ribSel = s.ribSel; state.susut = s.susut;
+    qApplyStyle();
   }
   function qUpah() { return calc(state, 'FOB').kerja; }
   function qOps() { return (state.custom || []).reduce(function (a, x) { return a + (+x.v || 0); }, 0); }
   // Size chart brand: dipakai lagi otomatis untuk order berikutnya dengan brand dan style yang sama.
   function qLoadChart() {
-    var sv = (state.brandSc || {})[qKey(state.brand, state.pmModel)];
+    var sv = (state.brandSc || {})[qKey(state.brand, qSid())];
     if (sv && sv.chart && Object.keys(sv.chart).length) { state.pmChart = JSON.parse(JSON.stringify(sv.chart)); state.pmFor = state.pmModel; return true; }
-    state.pmChart = {}; state.pmFor = ''; pmEnsureChart(); return false;
+    state.pmChart = {}; state.pmFor = ''; pmEnsureChart(); qStyleChart(); return false;
+  }
+  // Ubahan size chart contoh untuk style turunan (mis. lengan panjang dari pola kaos).
+  function qStyleChart() {
+    var st = qStyleOf(); if (!st || !st.ch) return;
+    Object.keys(state.pmChart || {}).forEach(function (sz, i) { for (var f in st.ch) { var a = st.ch[f]; state.pmChart[sz][f] = a[Math.min(i, a.length - 1)]; } });
   }
   function qSaveChart() {
     if (!String(state.brand || '').trim() || !Object.keys(state.pmChart || {}).length) return;
     state.brandSc = state.brandSc || {};
-    state.brandSc[qKey(state.brand, state.pmModel)] = { brand: String(state.brand).trim(), model: state.pmModel, chart: JSON.parse(JSON.stringify(state.pmChart)), upd: Date.now() };
+    state.brandSc[qKey(state.brand, qSid())] = { brand: String(state.brand).trim(), model: state.pmModel, style: qSid(), chart: JSON.parse(JSON.stringify(state.pmChart)), upd: Date.now() };
   }
   function qSizes() { return Object.keys(state.pmChart || {}); }
   // Rasio marker dari jumlah order per ukuran (dibulatkan kecil supaya marker cepat disusun).
@@ -2914,7 +2955,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     newOrderState('FOB');
     state.quick = true; state.nama = ''; state.grid = []; state.pmChart = {}; state.pmFor = ''; state.rasio = {};
     state.tokoSel = ''; state.bahanSel = ''; state.warnaK = ''; state.consMode = 'marker'; state.emb = []; state.hargaFix = 0;
-    if (!pmModels()[state.pmModel] && state.pmModel !== 'kaos_os') state.pmModel = 'kaos';
+    if (!qStyleOf()) { state.pmModel = 'kaos'; state.qStyle = 'kaos'; } else state.qStyle = qSid();
     qApplySet(); save();
     openQuick(0);
   }
@@ -2927,8 +2968,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return false;
   }
   function qNama() {
-    var st = Q_STYLE.filter(function (x) { return x[0] === state.pmModel; })[0], M = pmModels()[state.pmModel], b = bahanById(state.bahanSel);
-    return (st ? st[1] : (M && M.name) || 'Kaos') + (b ? ', ' + b.n : '');
+    var st = qStyleOf(), M = pmModels()[state.pmModel], b = bahanById(state.bahanSel);
+    return (st ? st.n : (M && M.name) || 'Kaos') + (b ? ', ' + b.n : '');
   }
   function renderQ() {
     var box = document.getElementById('q-body'); if (!box) return;
@@ -2943,25 +2984,30 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         '<datalist id="q-dlbrand">' + Object.keys(brands).sort().map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></div></div>';
     } else if (qStep === 1) {
       var M = pmModels();
-      h += '<div class="card"><h2>2. Style kaos</h2><p class="sub">Pola diambil dari Pattern Maker, dipakai untuk menghitung consumption kain.</p><div class="qpick">' +
-        Q_STYLE.map(function (x) { return '<button type="button" data-qstyle="' + x[0] + '"' + (state.pmModel === x[0] ? ' class="on"' : '') + '><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></button>'; }).join('') + '</div>' +
-        (Object.keys(M).length ? '<div class="field full" style="margin-top:12px"><label for="q-model">Model lain dari Pattern Maker</label><select id="q-model" data-q="model">' +
-          Object.keys(M).map(function (k) { return '<option value="' + esc(k) + '"' + (state.pmModel === k ? ' selected' : '') + '>' + esc(M[k].name || k) + '</option>'; }).join('') + '</select></div>' : '') + '</div>';
+      var cur = qSid(), grp = [];
+      Q_STYLE.forEach(function (x) { if ((!Object.keys(M).length || M[x.pm]) && grp.indexOf(x.g) < 0) grp.push(x.g); });
+      h += '<div class="card"><h2>2. Style</h2><p class="sub">Pola style ini dipakai untuk menghitung consumption kain otomatis.</p>' +
+        grp.map(function (g) {
+          return '<h3 class="ph">' + esc(g) + '</h3><div class="qpick">' + Q_STYLE.filter(function (x) { return x.g === g && (!Object.keys(M).length || M[x.pm]); }).map(function (x) {
+            return '<button type="button" data-qstyle="' + x.id + '"' + (cur === x.id ? ' class="on"' : '') + '><b>' + esc(x.n) + '</b><small>' + esc(x.d) + '</small></button>';
+          }).join('') + '</div>';
+        }).join('') +
+        '</div>';
     } else if (qStep === 2) {
       var M2 = pmModel();
       h += '<div class="card"><h2>3. Size chart ' + esc(state.brand || 'brand') + '</h2>';
-      if (pmState === 3) h += '<p class="note">Pola dari Pattern Maker belum bisa dimuat. Cek internet, lalu buka lagi.</p>';
-      else if (!M2) h += '<p class="note">Memuat pola dari Pattern Maker...</p>';
+      if (pmState === 3) h += '<p class="note">Pola belum bisa dimuat. Cek internet, lalu buka lagi.</p>';
+      else if (!M2) h += '<p class="note">Memuat pola...</p>';
       else {
-        var sv = (state.brandSc || {})[qKey(state.brand, state.pmModel)];
-        h += '<p class="sub">Ukuran jadi (flat) dalam cm. ' + (sv ? 'Size chart ' + esc(sv.brand) + ' yang tersimpan sudah dipakai.' : 'Ini contoh dari Pattern Maker; ganti dengan size chart brand. Otomatis tersimpan untuk brand ini.') + '</p>' +
+        var sv = (state.brandSc || {})[qKey(state.brand, qSid())];
+        h += '<p class="sub">Ukuran jadi (flat) dalam cm. ' + (sv ? 'Size chart ' + esc(sv.brand) + ' yang tersimpan sudah dipakai.' : 'Ini ukuran contoh; ganti dengan size chart brand. Otomatis tersimpan untuk brand ini.') + '</p>' +
           '<div style="overflow-x:auto"><table class="sct"><thead><tr><th>Ukuran</th>' + M2.fields.map(function (f) { return '<th>' + esc(f.label) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>' +
           qSizes().map(function (s) {
             return '<tr><td><b>' + esc(s) + '</b></td>' + M2.fields.map(function (f) { return '<td><input type="text" class="num" inputmode="decimal" data-qsc="' + esc(s + '|' + f.k) + '" value="' + fmtIn(+(state.pmChart[s] || {})[f.k] || 0) + '"></td>'; }).join('') +
               '<td><button type="button" class="x" data-qszdel="' + esc(s) + '" aria-label="Hapus ukuran">&times;</button></td></tr>';
           }).join('') + '</tbody></table></div>' +
           '<div class="qadd"><input type="text" class="txt" id="q-newsz" data-q="newsz" placeholder="Ukuran baru, mis. 3XL" value="' + esc(qNewSize) + '"><button type="button" id="b-qszadd">+ Ukuran</button></div>' +
-          '<div class="actions"><button type="button" id="b-qscdef">Pakai contoh Pattern Maker</button></div>';
+          '';
       }
       h += '</div>';
     } else if (qStep === 3) {
@@ -3005,7 +3051,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
         h += '<h3 class="ph">Spesifikasi dipakai</h3>' +
           '<div class="field"><label for="q-gsm">Gramasi (gsm)</label><input type="text" class="num" inputmode="decimal" id="q-gsm" data-q="gsm" value="' + fmtIn(state.gsm || 0) + '"></div>' +
           '<div class="field"><label for="q-lebar">Lebar kain (inch)' + (state.tubular ? ', tubular' : '') + '</label><input type="text" class="num" inputmode="decimal" id="q-lebar" data-q="lebar" value="' + fmtIn(Math.round((state.lebarK || 0) / 2.54 * 10) / 10) + '"></div>' +
-          '<p class="note">' + (b.tub ? 'Kain tubular: lebar memakai setelan ' + (state.pmModel === 'kaos_os' ? 'oversize' : 'regular') + ' di Pengaturan awal. ' : '') + (b.ket ? 'Catatan katalog: ' + esc(b.ket) : '') + '</p>' +
+          '<p class="note">' + (b.tub ? 'Kain tubular: lebar memakai setelan ' + ((qStyleOf() || {}).os ? 'oversize' : 'regular') + ' di Pengaturan awal. ' : '') + (b.ket ? 'Catatan katalog: ' + esc(b.ket) : '') + '</p>' +
           (!(state.gsm > 0) ? '<p class="note warn">Gramasi bahan ini belum ada di katalog. Isi dulu supaya consumption bisa dihitung.</p>' : '') +
           (!(state.lebarK > 0) ? '<p class="note warn">Lebar kain belum ada di katalog. Isi dulu supaya marker bisa disusun.</p>' : '');
       }
@@ -3020,7 +3066,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var miss = [0, 1, 2, 3, 4].filter(function (i) { return !qDone(i) && i !== 0; });
     if (miss.length) return '<div class="card"><h2>HPP per warna</h2><p class="note warn">Belum lengkap: ' + miss.map(function (i) { return Q_STEPS[i]; }).join(', ') + '. Ketuk langkahnya di atas.</p></div>';
     var R = qResult(), kc = R.kc, busy = qBusy(), mkt = ROLE === 'mkt';
-    if (!kc || !R.rows.length) return '<div class="card"><h2>HPP per warna</h2><p class="note">' + (pmState === 1 || !kc ? 'Memuat pola dari Pattern Maker...' : 'Isi gramasi dan lebar kain di langkah Bahan.') + '</p></div>';
+    if (!kc || !R.rows.length) return '<div class="card"><h2>HPP per warna</h2><p class="note">' + (pmState === 1 || !kc ? 'Memuat pola...' : 'Isi gramasi dan lebar kain di langkah Bahan.') + '</p></div>';
     var tq = 0, tt = 0, tkg = 0, sus = 1 + (state.susut || 0) / 100;
     R.rows.forEach(function (r) { tq += r.qty; tt += r.total; tkg += r.kgPcs * r.qty * sus; });
     var avg = tq ? tt / tq : 0, rib = tkg * (state.ribRol || 0) / (state.rol || 25), emb = R.rows.some(function (r) { return r.emb > 0; });
@@ -3044,6 +3090,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       '<tr><td>Kain total</td><td style="text-align:right"><b>' + fmtIn(Math.round(tkg * 10) / 10) + ' kg</b> (±' + fmtIn(Math.round(tkg / (state.rol || 25) * 10) / 10) + ' roll)</td></tr>' +
       '<tr><td>Rib total</td><td style="text-align:right">' + fmtIn(Math.round(rib * 10) / 10) + ' kg</td></tr>' +
       '</tbody></table><p class="note">Rib ' + fmtIn(state.ribRol) + ' kg per roll ' + fmtIn(state.rol) + ' kg, harga kain + ' + rp(state.ribSel) + '/kg. Upah ' + rp(qUpah()) + ' dan operasional ' + rp(qOps()) + ' per pcs dari Pengaturan awal.</p></div>';
+    var stN = qStyleOf();
+    if (!qUpahStyle(qSid()) && !(stN && stN.id === 'kaos')) h = h.replace('<div class="card"><h2>HPP per warna</h2>', '<div class="card"><h2>HPP per warna</h2><p class="note warn">Upah CMT untuk ' + esc(stN ? stN.n : 'model ini') + ' belum diatur, sementara pakai upah dasar ' + rp(qS().upah) + '. Atur di Pengaturan awal &gt; Upah CMT per style.</p>');
     h += '<div class="card"><details><summary>Ubah upah dan operasional untuk order ini</summary>' +
       '<div class="field"><label for="q-upah">Upah CMT per pcs (cutting, jahit, trimming)</label><input type="text" class="num" inputmode="decimal" id="q-upah" data-q="upah" value="' + fmtIn(qUpah()) + '"></div>' +
       '<div class="field"><label for="q-ops">Operasional per pcs</label><input type="text" class="num" inputmode="decimal" id="q-ops" data-q="ops" value="' + fmtIn(qOps()) + '"></div>' +
@@ -3056,11 +3104,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     return '<details><summary>Pengaturan awal</summary><p class="sub">Dipakai otomatis di setiap hitung HPP baru. Katalog toko dan harga bahan diatur di Rincian lengkap &gt; Daftar toko kain.</p>' +
       f('upah', 'Upah CMT per pcs (Rp)', 'Cutting, jahit, dan trimming.') + f('ops', 'Operasional per pcs (Rp)') +
       f('rol', 'Berat satu roll kain (kg)') + f('ribRol', 'Rib per roll kain (kg)') + f('ribSel', 'Harga rib = harga kain + (Rp/kg)') + f('susut', 'Cadangan susut kain (%)') +
-      f('lebarReg', 'Lebar tubular kaos regular (inch)') + f('lebarOs', 'Lebar tubular kaos oversize (inch)') + '</details>';
+      f('lebarReg', 'Lebar tubular kaos regular (inch)') + f('lebarOs', 'Lebar tubular kaos oversize (inch)') +
+      '<h3 class="ph">Upah CMT per style (Rp per pcs)</h3><p class="sub">Kosong = pakai upah CMT di atas.</p>' +
+      Q_STYLE.map(function (x) { var u = qUpahStyle(x.id); return '<div class="field"><label for="qsu-' + x.id + '">' + esc(x.n) + '</label><input type="text" class="num" inputmode="decimal" id="qsu-' + x.id + '" data-qsu="' + x.id + '" placeholder="' + fmtIn(s.upah) + '" value="' + (u ? fmtIn(u) : '') + '"></div>'; }).join('') + '</details>';
   }
   function qLebar() {
     var b = bahanById(state.bahanSel); if (!b) return;
-    if (b.tub) { var s = qS(); state.lebarK = Math.round((state.pmModel === 'kaos_os' ? s.lebarOs : s.lebarReg) * 2.54 * 10) / 10; }
+    if (b.tub) { var s = qS(); state.lebarK = Math.round(((qStyleOf() || {}).os ? s.lebarOs : s.lebarReg) * 2.54 * 10) / 10; }
   }
   function qPickBahan(id) {
     var b = bahanById(id); if (!b) return;
@@ -3070,8 +3120,8 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
   function qInput(el, e) {
     var q = el.getAttribute('data-q'), v = el.value;
     if (q) {
-      if (q === 'brand') { state.brand = v; if (e.type === 'change' && String(v).trim()) { var sv = (state.brandSc || {})[qKey(v, state.pmModel)]; if (sv) { qLoadChart(); qSyncSizes(); } else qSaveChart(); } save(); var sb = document.getElementById('q-sub'); if (sb) sb.textContent = v; return true; }
-      if (q === 'model') { if (e.type === 'change') { state.pmModel = v; qLoadChart(); qSyncSizes(); qLebar(); if (state.qNamaAuto) state.nama = qNama(); save(); renderQ(); } return true; }
+      if (q === 'brand') { state.brand = v; if (e.type === 'change' && String(v).trim()) { var sv = (state.brandSc || {})[qKey(v, qSid())]; if (sv) { qLoadChart(); qSyncSizes(); } else qSaveChart(); } save(); var sb = document.getElementById('q-sub'); if (sb) sb.textContent = v; return true; }
+      if (q === 'model') { if (e.type === 'change') { state.pmModel = v; state.qStyle = ''; qApplyStyle(); qLoadChart(); qSyncSizes(); qLebar(); if (state.qNamaAuto) state.nama = qNama(); save(); renderQ(); } return true; }
       if (q === 'newsz') { qNewSize = v; return true; }
       if (q === 'gsm') { state.gsm = parseNum(v) || 0; save(); return true; }
       if (q === 'lebar') { state.lebarK = Math.round((parseNum(v) || 0) * 2.54 * 10) / 10; save(); return true; }
@@ -3079,7 +3129,13 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
       if (q === 'ops') { state.custom = [{ n: 'Operasional', v: parseNum(v) || 0, by: '' }]; save(); if (e.type === 'change') renderQ(); return true; }
     }
     var qs = el.getAttribute('data-qs');
-    if (qs) { state.qSet = qS(); state.qSet[qs] = parseNum(v) || 0; qApplySet(); if (/^lebar/.test(qs)) qLebar(); save(); if (e.type === 'change') renderQ(); return true; }
+    if (qs) { var keepU = (state.qSet || {}).upahSt; state.qSet = qS(); if (keepU) state.qSet.upahSt = keepU; state.qSet[qs] = parseNum(v) || 0; qApplySet(); if (/^lebar/.test(qs)) qLebar(); save(); if (e.type === 'change') renderQ(); return true; }
+    var su = el.getAttribute('data-qsu');
+    if (su) {
+      state.qSet = state.qSet || {}; state.qSet.upahSt = state.qSet.upahSt || {};
+      var uv = parseNum(v) || 0; if (uv > 0) state.qSet.upahSt[su] = uv; else { delete state.qSet.upahSt[su]; if (Q_UPAH_DEF[su]) state.qSet.upahSt[su] = 0; }
+      qApplyStyle(); save(); if (e.type === 'change') renderQ(); return true;
+    }
     var sc = el.getAttribute('data-qsc');
     if (sc) { var p = sc.split('|'); state.pmChart[p[0]] = state.pmChart[p[0]] || {}; state.pmChart[p[0]][p[1]] = parseNum(v) || 0; qSaveChart(); save(); return true; }
     var gi = el.getAttribute('data-qgi');
@@ -3100,7 +3156,7 @@ h3.ph { font-size: 14px; margin: 14px 0 4px; }
     var go = t.closest('[data-qgo]');
     if (go) { qStep = +go.getAttribute('data-qgo'); if (qStep === 2 || qStep === 3) qSyncSizes(); save(); renderQ(); window.scrollTo(0, 0); return true; }
     var st = t.closest('[data-qstyle]');
-    if (st) { state.pmModel = st.getAttribute('data-qstyle'); qLoadChart(); qSyncSizes(); qLebar(); if (state.qNamaAuto) state.nama = qNama(); save(); renderQ(); return true; }
+    if (st) { var sx = Q_STYLE.filter(function (x) { return x.id === st.getAttribute('data-qstyle'); })[0]; if (!sx) return true; state.qStyle = sx.id; state.pmModel = sx.pm; qApplyStyle(); qLoadChart(); qSyncSizes(); qLebar(); if (state.qNamaAuto) state.nama = qNama(); save(); renderQ(); return true; }
     var sd = t.closest('[data-qszdel]');
     if (sd) { delete state.pmChart[sd.getAttribute('data-qszdel')]; qSaveChart(); qSyncSizes(); save(); renderQ(); return true; }
     var gd = t.closest('[data-qgdel]');
