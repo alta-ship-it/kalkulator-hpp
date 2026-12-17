@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-11b",
+ "ver": "2026-12-17a",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -114,6 +114,24 @@
    "a": "",
    "t": "",
    "c": "Harga dari Bu Adeyanti, 8 Des 2026. Combed 24s; gramasi dan lebar memakai standar."
+  },
+  {
+   "id": "kat-kenari",
+   "n": "Kenari (CV Surya Jaya Abadi)",
+   "a": "Bandung",
+   "t": "",
+   "c": "Dari nota pesanan Della Hijabchic 14 Des 2026 (no. 12-14-071). Harga katalog = harga roll setelah diskon (113.000 - 2.000). Ecer 126.000/kg tanpa diskon. Hitam Reaktif dan Plum Red masuk kelompok Tua.",
+   "wmap": {
+    "Hitam Reaktif": "Tua",
+    "Plum Red": "Tua"
+   }
+  },
+  {
+   "id": "kat-nirwana",
+   "n": "Nirwana (PT Singa Global Tekstil)",
+   "a": "Bandung",
+   "t": "",
+   "c": "Dari quotation Della Hijabchic 12 Des 2026 (02NFO-QOU/202612.0629). Harga = harga per kg setelah diskon Rp 750/kg."
   }
  ],
  "bahans": [
@@ -6590,6 +6608,50 @@
      "w": "Hitam",
      "d": "2026-12-08",
      "r": 90000
+    }
+   ]
+  },
+  {
+   "id": "kat-kenari-sj-cotton-combed-24s",
+   "n": "SJ. Cotton Combed 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Gramasi dan lebar belum tertulis di nota; dipakai standar 24s (180 gsm) dan 42\" tubular. Roll 113.000 diskon 2.000 = 111.000/kg; ecer 126.000/kg. Rib SJ Cotton Combed 24s 127.000 diskon 2.750 = 124.250/kg. Order Della Hijabchic 14 Des 2026.",
+   "harga": [
+    {
+     "t": "kat-kenari",
+     "h": 111000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-12-14",
+     "r": 124250
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-combed-bci-24s-supersoft",
+   "n": "Cotton Combed BCI 24s Supersoft",
+   "gsm": 185,
+   "lebar": 109.2,
+   "tub": true,
+   "ket": "185 gsm, 43\" (dianggap tubular seperti 42\"). Rib 1x1 Cotton Combed BCI 24s Supersoft 225 gsm, 35\". Dusty Pink: kain 123.000, rib 138.000; Grey: kain 120.000, rib 135.000; semua diskon 750/kg. Order Della Hijabchic 12 Des 2026.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 122250,
+     "u": "kg",
+     "w": "Dusty Pink",
+     "d": "2026-12-12",
+     "r": 137250
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 119250,
+     "u": "kg",
+     "w": "Grey",
+     "d": "2026-12-12",
+     "r": 134250
     }
    ]
   }
