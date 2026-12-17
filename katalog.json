@@ -116,11 +116,11 @@
    "c": "Harga dari Bu Adeyanti, 8 Des 2026. Combed 24s; gramasi dan lebar memakai standar."
   },
   {
-   "id": "kat-kenari",
-   "n": "Kenari (CV Surya Jaya Abadi)",
+   "id": "kat-sja",
+   "n": "SJA",
    "a": "Bandung",
    "t": "",
-   "c": "Dari nota pesanan Della Hijabchic 14 Des 2026 (no. 12-14-071). Harga katalog = harga roll setelah diskon (113.000 - 2.000). Ecer 126.000/kg tanpa diskon. Hitam Reaktif dan Plum Red masuk kelompok Tua.",
+   "c": "Nama toko sementara (rekening CV Surya Jaya Abadi), akan diperbarui Bu Adeyanti. Dari nota pesanan Della Hijabchic 14 Des 2026 (no. 12-14-071). Harga katalog = harga roll setelah diskon (113.000 - 2.000). Ecer 126.000/kg tanpa diskon. Hitam Reaktif dan Plum Red masuk kelompok Tua.",
    "wmap": {
     "Hitam Reaktif": "Tua",
     "Plum Red": "Tua"
@@ -6612,7 +6612,7 @@
    ]
   },
   {
-   "id": "kat-kenari-sj-cotton-combed-24s",
+   "id": "kat-sja-sj-cotton-combed-24s",
    "n": "SJ. Cotton Combed 24s",
    "gsm": 180,
    "lebar": 106.7,
@@ -6620,7 +6620,7 @@
    "ket": "Gramasi dan lebar belum tertulis di nota; dipakai standar 24s (180 gsm) dan 42\" tubular. Roll 113.000 diskon 2.000 = 111.000/kg; ecer 126.000/kg. Rib SJ Cotton Combed 24s 127.000 diskon 2.750 = 124.250/kg. Order Della Hijabchic 14 Des 2026.",
    "harga": [
     {
-     "t": "kat-kenari",
+     "t": "kat-sja",
      "h": 111000,
      "u": "kg",
      "w": "Tua",
