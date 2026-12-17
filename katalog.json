@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-17b",
+ "ver": "2026-12-17c",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -128,10 +128,14 @@
   },
   {
    "id": "kat-nirwana",
-   "n": "Nirwana (PT Singa Global Tekstil)",
-   "a": "Bandung",
-   "t": "",
-   "c": "Dari quotation Della Hijabchic 12 Des 2026 (02NFO-QOU/202612.0629). Harga = harga per kg setelah diskon Rp 750/kg."
+   "n": "Nirwana Textile (PT Singa Global Tekstil)",
+   "a": "Bandung (juga Jogja, Surabaya, Semarang)",
+   "t": "WA 0821-1399-9884",
+   "c": "Pricelist Pulau Jawa update 1 Okt 2026 (gateway.nirwanatextile.com). Harga katalog = harga roll (bruto) per kg; harga ecer (netto) di catatan tiap bahan. Kategori: White = Putih, Medium = Sedang, Dark = Tua; Special, Misty, Royal Benhur terpisah. Quotation Hijabchic 12 Des 2026 dapat diskon Rp 750/kg dari harga ini.",
+   "wmap": {
+    "Grey": "Sedang",
+    "Dusty Pink": "Tua"
+   }
   },
   {
    "id": "kat-kenari",
@@ -6637,28 +6641,2348 @@
    ]
   },
   {
-   "id": "kat-nirwana-cotton-combed-bci-24s-supersoft",
-   "n": "Cotton Combed BCI 24s Supersoft",
-   "gsm": 185,
+   "id": "kat-nirwana-combed-bci-supersoft-16s",
+   "n": "Combed BCI Supersoft 16s",
+   "gsm": 230,
    "lebar": 109.2,
    "tub": true,
-   "ket": "185 gsm, 43\" (dianggap tubular seperti 42\"). Rib 1x1 Cotton Combed BCI 24s Supersoft 225 gsm, 35\". Dusty Pink: kain 123.000, rib 138.000; Grey: kain 120.000, rib 135.000; semua diskon 750/kg. Order Della Hijabchic 12 Des 2026.",
+   "ket": "230 gsm, lebar 43\" (tubular). Ecer (netto) per kg: Putih 123.000, Sedang 132.000, Tua 135.000.",
    "harga": [
     {
      "t": "kat-nirwana",
-     "h": 122250,
+     "h": 108000,
      "u": "kg",
-     "w": "Dusty Pink",
-     "d": "2026-12-12",
-     "r": 137250
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 123000
     },
     {
      "t": "kat-nirwana",
-     "h": 119250,
+     "h": 117000,
      "u": "kg",
-     "w": "Grey",
-     "d": "2026-12-12",
-     "r": 134250
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 132000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 135000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-supersoft-20s",
+   "n": "Combed BCI Supersoft 20s",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "200 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 125.000, Sedang 134.000, Tua 137.000, Special 142.000, Royal Benhur 147.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 110000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 125000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 119000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 134000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 137000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 142000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 132000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 147000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-combed-bci-24s-supersoft",
+   "n": "Combed BCI Supersoft 24s",
+   "gsm": 185,
+   "lebar": 109.2,
+   "tub": true,
+   "ket": "185 gsm, lebar 43\" (quotation Hijabchic; pricelist tulis 42\") (tubular). Ecer (netto) per kg: Putih 126.000, Sedang 135.000, Tua 138.000, Special 143.000, Misty 162.500, Royal Benhur 148.000. Quotation Hijabchic 12 Des 2026 dapat diskon Rp 750/kg (kain dan rib); Grey = Sedang, Dusty Pink = Tua. Rib 1x1 225 gsm, 35\".",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 126000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 135000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 138000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 143000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 147500,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 162500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 133000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 148000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-supersoft-30s",
+   "n": "Combed BCI Supersoft 30s",
+   "gsm": 160,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "160 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 129.000, Sedang 138.000, Tua 141.000, Special 146.000, Misty 164.500, Royal Benhur 151.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 114000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 129000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 138000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 126000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 141000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 131000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 146000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 149500,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 164500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 151000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-biowash-16s",
+   "n": "Combed BCI Biowash 16s",
+   "gsm": 220,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "220 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 133.000, Sedang 142.000, Tua 145.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 118000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 133000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 142000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 145000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-biowash-20s",
+   "n": "Combed BCI Biowash 20s",
+   "gsm": 195,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "195 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 135.000, Sedang 144.000, Tua 147.000, Royal Benhur 157.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 135000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 129000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 144000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 132000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 147000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 142000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 157000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-biowash-24s",
+   "n": "Combed BCI Biowash 24s",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "180 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 137.000, Sedang 146.000, Tua 149.000, Special 154.000, Royal Benhur 159.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 122000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 137000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 131000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 146000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 134000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 149000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 139000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 154000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 144000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 159000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-biowash-30s",
+   "n": "Combed BCI Biowash 30s",
+   "gsm": 155,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "155 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 139.000, Sedang 148.000, Tua 151.000, Special 156.000, Misty 168.000, Royal Benhur 161.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 124000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 139000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 133000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 148000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 151000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 141000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 156000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 153000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 168000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 146000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 161000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-hydro-16s",
+   "n": "Combed BCI Hydro 16s",
+   "gsm": 230,
+   "lebar": 109.2,
+   "tub": true,
+   "ket": "230 gsm, lebar 43\" (tubular). Ecer (netto) per kg: Putih 131.000, Sedang 140.000, Tua 143.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 116000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 131000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 140000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 143000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-hydro-20s",
+   "n": "Combed BCI Hydro 20s",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "200 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 133.000, Sedang 142.000, Tua 145.000, Special 150.000, Royal Benhur 155.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 118000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 133000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 142000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 145000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 135000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 150000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 140000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 155000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-hydro-24s",
+   "n": "Combed BCI Hydro 24s",
+   "gsm": 185,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "185 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 135.000, Sedang 144.000, Tua 147.000, Special 152.000, Royal Benhur 157.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 135000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 129000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 144000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 132000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 147000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 137000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 152000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 142000,
+     "u": "kg",
+     "w": "Royal Benhur",
+     "d": "2026-10-01",
+     "r": 157000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-combed-bci-hydro-30s",
+   "n": "Combed BCI Hydro 30s",
+   "gsm": 160,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "160 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 137.000, Sedang 146.000, Tua 149.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 122000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 137000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 131000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 146000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 134000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 149000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-combed-bci-20s-striper",
+   "n": "Cotton Combed BCI 20s Striper",
+   "gsm": 190,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "190 gsm, lebar 72\". Harga sama semua warna. Rib spandex 177.000.. Ecer (netto) per kg: All color 174.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 159000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-01",
+     "r": 174000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-combed-bci-24s-striper",
+   "n": "Cotton Combed BCI 24s Striper",
+   "gsm": 175,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "175 gsm, lebar 72\". Harga sama semua warna. Rib spandex 179.000.. Ecer (netto) per kg: All color 176.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 161000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-01",
+     "r": 176000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-bci-downy-20s",
+   "n": "Cotton BCI Downy 20s",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "200 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 120.000, Sedang 129.000, Tua 132.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 105000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 120000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 114000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 129000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 117000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 132000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-bci-downy-24s",
+   "n": "Cotton BCI Downy 24s",
+   "gsm": 185,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "185 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 122.000, Sedang 131.000, Tua 134.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 107000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 122000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 116000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 131000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 119000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 134000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-bci-downy-30s",
+   "n": "Cotton BCI Downy 30s",
+   "gsm": 160,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "160 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 124.000, Sedang 133.000, Tua 136.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 109000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 124000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 118000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 133000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 121000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 136000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-carded-soft-24s",
+   "n": "Cotton Carded Soft 24s",
+   "gsm": 185,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "185 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 118.000, Sedang 127.000, Tua 130.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 103000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 118000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 112000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 127000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 115000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 130000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-carded-soft-30s",
+   "n": "Cotton Carded Soft 30s",
+   "gsm": 160,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "160 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 120.000, Sedang 129.000, Tua 132.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 105000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 120000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 114000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 129000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 117000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 132000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cross-stitch-30s-cvc-spandex",
+   "n": "Cross Stitch 30s CVC Spandex",
+   "gsm": 260,
+   "lebar": 154.9,
+   "tub": false,
+   "ket": "260 gsm, lebar 61\". Ecer (netto) per kg: Putih 130.000, Sedang 139.000, Tua 142.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 118000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 130000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 139000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 142000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-korea-coolbreeze-270",
+   "n": "Cotton Korea Coolbreeze 270",
+   "gsm": 270,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "270 gsm, lebar 72\". Ecer (netto) per kg: Putih 160.500, Sedang 169.500, Tua 172.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 145500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 163500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 154500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 172500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 157500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 175500
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-korea-coolbreeze-350",
+   "n": "Cotton Korea Coolbreeze 350",
+   "gsm": 350,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "350 gsm, lebar 72\". Ecer (netto) per kg: Putih 158.500, Sedang 167.500, Tua 170.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 143500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 161500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 152500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 170500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 155500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 173500
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-jeju-prime-coolbreeze",
+   "n": "Cotton Jeju Prime Coolbreeze",
+   "gsm": 420,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "420 gsm, lebar 73\". Ecer (netto) per kg: Putih 165.500, Sedang 174.500, Tua 177.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 147500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 165500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 156500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 174500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 159500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 177500
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-australia-coolbreeze",
+   "n": "Australia Coolbreeze",
+   "gsm": 250,
+   "lebar": 109.2,
+   "tub": true,
+   "ket": "250 gsm, lebar 43\" (tubular). Ecer (netto) per kg: Putih 148.000, Sedang 157.000, Tua 160.000, Special 165.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 133000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 148000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 142000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 157000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 145000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 160000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 150000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 165000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-japan-aloe",
+   "n": "Japan Aloe",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "200 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 149.000, Sedang 158.000, Tua 161.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 134000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 149000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 143000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 158000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 146000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 161000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-america-coolbreeze",
+   "n": "Cotton America Coolbreeze",
+   "gsm": 320,
+   "lebar": 96.5,
+   "tub": true,
+   "ket": "320 gsm, lebar 38\" (tubular). Ecer (netto) per kg: Putih 142.000, Sedang 151.000, Tua 154.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 142000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 151000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 139000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 154000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-danbowl-coolbreeze-185",
+   "n": "Micro Danbowl Coolbreeze 185",
+   "gsm": 185,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "185 gsm, lebar 74\". Ecer (netto) per kg: Putih 118.500, Sedang 127.500, Tua 130.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 129000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 138000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 141000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-danbowl-200",
+   "n": "Micro Danbowl 200",
+   "gsm": 200,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "200 gsm, lebar 42\" (tubular). Ecer (netto) per kg: Putih 116.500, Sedang 125.500, Tua 128.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 109000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 124000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 118000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 133000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 121000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 136000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-danbowl-coolbreeze-210",
+   "n": "Micro Danbowl Coolbreeze 210",
+   "gsm": 210,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "210 gsm, lebar 72\". Ecer (netto) per kg: Putih 118.500, Sedang 127.500, Tua 130.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 129000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 138000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 141000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-danbowl-spandex-coolbreeze",
+   "n": "Micro Danbowl Spandex Coolbreeze",
+   "gsm": 270,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "270 gsm, lebar 73\". Ecer (netto) per kg: Putih 123.500, Sedang 132.500, Tua 135.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 116000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 134000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 143000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 146000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-danbowl-coolbreeze-290",
+   "n": "Micro Danbowl Coolbreeze 290",
+   "gsm": 290,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "290 gsm, lebar 74\". Ecer (netto) per kg: Putih 120.500, Sedang 129.500, Tua 132.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 113000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 131000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 122000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 140000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 143000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-double-knit-micro-cotton-pique-coolbreeze",
+   "n": "Double Knit Micro Cotton Pique Coolbreeze",
+   "gsm": 300,
+   "lebar": 200.7,
+   "tub": false,
+   "ket": "300 gsm, lebar 79\". Ecer (netto) per kg: Putih 143.000, Sedang 152.000, Tua 155.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 143000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 134000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 152000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 137000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 155000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-fleece-standart-nt-uk-280",
+   "n": "Cotton Fleece Standart NT & UK 280",
+   "gsm": 280,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "280 gsm, lebar 72\". Ecer (netto) per kg: Putih 146.000, Sedang 155.000, Tua 158.000, Special 163.000, Misty 168.000, Hitam sulphur 155.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 146000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 137000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 155000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 140000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 158000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 145000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 163000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 150000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 168000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 137000,
+     "u": "kg",
+     "w": "Hitam sulphur",
+     "d": "2026-10-01",
+     "r": 155000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-fleece-dilan",
+   "n": "Cotton Fleece Dilan",
+   "gsm": 280,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "280 gsm, lebar 72\". Ecer (netto) per kg: Putih 134.000, Sedang 143.000, Tua 146.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 119000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 137000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 146000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 131000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 149000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-fleece-standart-nt-uk-330",
+   "n": "Cotton Fleece Standart NT & UK 330",
+   "gsm": 330,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "330 gsm, lebar 72\". Ecer (netto) per kg: Putih 145.000, Sedang 154.000, Tua 157.000, Special 162.000, Misty 167.000, Hitam sulphur 152.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 145000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 154000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 139000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 157000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 144000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 162000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 149000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 167000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 134000,
+     "u": "kg",
+     "w": "Hitam sulphur",
+     "d": "2026-10-01",
+     "r": 152000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-fleece-uk-375",
+   "n": "Cotton Fleece UK 375",
+   "gsm": 375,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "375 gsm, lebar 72\". Ecer (netto) per kg: Putih 153.000, Sedang 162.000, Tua 165.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 135000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 153000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 144000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 162000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 147000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 165000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-fleece-440",
+   "n": "Cotton Fleece 440",
+   "gsm": 440,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "440 gsm, lebar 72\". Hanya warna Dark.. Ecer (netto) per kg: Tua 162.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 144000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 162000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-fleece",
+   "n": "Poly Fleece",
+   "gsm": 280,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "280 gsm, lebar 74\". Ecer (netto) per kg: All color 92.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 82000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-01",
+     "r": 100000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-baby-terry-30s",
+   "n": "Cotton Baby Terry 30s",
+   "gsm": 220,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "220 gsm, lebar 72\". Ecer (netto) per kg: Putih 142.000, Sedang 151.000, Tua 154.000, Misty 171.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 145000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 154000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 139000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 157000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 156000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 174000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cvc-baby-terry-20s",
+   "n": "CVC Baby Terry 20s",
+   "gsm": 255,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "255 gsm, lebar 72\". Ecer (netto) per kg: Putih 129.000, Sedang 138.000, Tua 141.000, Misty 151.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 114000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 132000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 141000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 126000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 144000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 154000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-french-terry",
+   "n": "Cotton French Terry",
+   "gsm": 330,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "330 gsm, lebar 72\". Ecer (netto) per kg: Putih 145.000, Sedang 154.000, Tua 157.000, Misty 167.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 145000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 136000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 154000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 139000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 157000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 149000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 167000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cvc-pique-24s-coolbreeze",
+   "n": "CVC Pique 24s Coolbreeze",
+   "gsm": 210,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "210 gsm, lebar 42\" (tubular). Harga rib = kerah & manset.. Ecer (netto) per kg: Putih 126.000, Sedang 135.000, Tua 138.000, Special 143.000, Misty 148.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 111000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 131000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 140000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 143000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 148000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 133000,
+     "u": "kg",
+     "w": "Misty",
+     "d": "2026-10-01",
+     "r": 153000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-pique-20s",
+   "n": "Poly Pique 20s",
+   "gsm": 230,
+   "lebar": 91.4,
+   "tub": true,
+   "ket": "230 gsm, lebar 36\" (tubular). Harga rib = kerah & manset.. Ecer (netto) per kg: Putih 77.500, Sedang 82.500, Tua 85.500, Special 90.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 67500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 84500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 72500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 89500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 75500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 92500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 80500,
+     "u": "kg",
+     "w": "Special",
+     "d": "2026-10-01",
+     "r": 97500
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-cotton-pique",
+   "n": "Micro Cotton Pique",
+   "gsm": 225,
+   "lebar": 175.3,
+   "tub": false,
+   "ket": "225 gsm, lebar 69\". Tanpa kerah & manset.. Ecer (netto) per kg: Putih 131.000, Sedang 140.000, Tua 143.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 113000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 122000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cvc-30s-cross-knitt",
+   "n": "CVC 30s Cross Knitt",
+   "gsm": 225,
+   "lebar": 190.5,
+   "tub": false,
+   "ket": "225 gsm, lebar 75\". Harga rib = kerah & manset.. Ecer (netto) per kg: Putih 138.000, Sedang 147.000, Tua 150.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 143000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 132000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 152000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 135000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 155000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-cotton-seersucker",
+   "n": "Micro Cotton Seersucker",
+   "gsm": 220,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "220 gsm, lebar 74\". Harga rib = kerah & manset.. Ecer (netto) per kg: Putih 138.000, Sedang 147.000, Tua 150.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 140000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 129000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 149000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 132000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 152000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-spandex-280",
+   "n": "Cotton Spandex 280",
+   "gsm": 280,
+   "lebar": 170.2,
+   "tub": false,
+   "ket": "280 gsm, lebar 67\". Lebar 66-68 inch.. Ecer (netto) per kg: Putih 148.000, Sedang 159.000, Tua 161.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 130000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 141000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 143000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-spandex-175",
+   "n": "Cotton Spandex 175",
+   "gsm": 175,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "175 gsm, lebar 73\". Hanya warna Dark.. Ecer (netto) per kg: Tua 176.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 158000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-cotton-spandex-205",
+   "n": "Cotton Spandex 205",
+   "gsm": 205,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "205 gsm, lebar 72\". Ecer (netto) per kg: Putih 149.000, Sedang 159.000, Tua 162.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 131000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 141000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 144000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-rayon-spandex-180",
+   "n": "Rayon Spandex 180",
+   "gsm": 180,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "180 gsm, lebar 73\". Lebar 72-74 inch.. Ecer (netto) per kg: Putih 122.000, Sedang 132.000, Tua 134.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 110000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 122000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-rayon-spandex-310",
+   "n": "Rayon Spandex 310",
+   "gsm": 310,
+   "lebar": 180.3,
+   "tub": false,
+   "ket": "310 gsm, lebar 71\". Lebar 70-72 inch.. Ecer (netto) per kg: Putih 129.000, Sedang 140.000, Tua 142.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 114000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-tencel-spandex",
+   "n": "Tencel Spandex",
+   "gsm": 170,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "170 gsm, lebar 74\". Ecer (netto) per kg: Putih 168.000, Sedang 178.000, Tua 180.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 156000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 166000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 168000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-tencel",
+   "n": "Tencel",
+   "gsm": 155,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "155 gsm, lebar 72\". Ecer (netto) per kg: Putih 159.000, Sedang 172.000, Tua 174.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 144000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 157000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 159000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-waffle-rib-orion-coolbreeze",
+   "n": "Waffle Rib Orion Coolbreeze",
+   "gsm": 210,
+   "lebar": 208.3,
+   "tub": false,
+   "ket": "210 gsm, lebar 82\". Ecer (netto) per kg: Putih 145.500, Sedang 154.500, Tua 157.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 130500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 148500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 139500,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 157500
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 142500,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 160500
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-waffle",
+   "n": "Micro Waffle",
+   "gsm": 230,
+   "lebar": 193.0,
+   "tub": false,
+   "ket": "230 gsm, lebar 76\". Ecer (netto) per kg: All color 95.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 85000,
+     "u": "kg",
+     "w": "All color",
+     "d": "2026-10-01",
+     "r": 103000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-cotton-waffle",
+   "n": "Micro Cotton Waffle",
+   "gsm": 230,
+   "lebar": 193.0,
+   "tub": false,
+   "ket": "230 gsm, lebar 76\". Ecer (netto) per kg: Putih 143.000, Sedang 152.000, Tua 155.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 125000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 134000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 137000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-twill-cotton-30s-spandex",
+   "n": "Twill Cotton 30s Spandex",
+   "gsm": 360,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "360 gsm, lebar 73\". Ecer (netto) per kg: Putih 141.000, Sedang 150.000, Tua 153.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 123000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 132000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 135000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-cotton-twill",
+   "n": "Micro Cotton Twill",
+   "gsm": 305,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "305 gsm, lebar 74\". Ecer (netto) per kg: Putih 136.000, Sedang 145.000, Tua 148.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 118000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 127000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 130000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-cotton-diamond",
+   "n": "Micro Cotton Diamond",
+   "gsm": 300,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "300 gsm, lebar 74\". Ecer (netto) per kg: Putih 146.000, Sedang 155.000, Tua 158.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 128000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 140000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 137000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01",
+     "r": 149000
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 140000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01",
+     "r": 152000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-dk-micro-cotton-pique-spandex",
+   "n": "DK Micro Cotton Pique Spandex",
+   "gsm": 300,
+   "lebar": 200.7,
+   "tub": false,
+   "ket": "300 gsm, lebar 79\". Ecer (netto) per kg: Putih 126.000, Sedang 135.000, Tua 138.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 108000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 117000,
+     "u": "kg",
+     "w": "Sedang",
+     "d": "2026-10-01"
+    },
+    {
+     "t": "kat-nirwana",
+     "h": 120000,
+     "u": "kg",
+     "w": "Tua",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-micro-rib",
+   "n": "Poly Micro Rib",
+   "gsm": 215,
+   "lebar": 157.5,
+   "tub": false,
+   "ket": "215 gsm, lebar 62\". Ecer (netto) per kg: Putih 78.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 68000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-micro-double-knitt",
+   "n": "Poly Micro Double Knitt",
+   "gsm": 140,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "140 gsm, lebar 73\". Ecer (netto) per kg: Putih 79.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 69000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-micro-benzema",
+   "n": "Poly Micro Benzema",
+   "gsm": 155,
+   "lebar": 185.4,
+   "tub": false,
+   "ket": "155 gsm, lebar 73\". Ecer (netto) per kg: Putih 87.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 77500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-back-mesh-ultracool",
+   "n": "Poly Back Mesh Ultracool",
+   "gsm": 140,
+   "lebar": 190.5,
+   "tub": false,
+   "ket": "140 gsm, lebar 75\". Ecer (netto) per kg: Putih 91.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 81500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-flat-back-mesh-ultracool",
+   "n": "Poly Flat Back Mesh Ultracool",
+   "gsm": 90,
+   "lebar": 182.9,
+   "tub": false,
+   "ket": "90 gsm, lebar 72\". Ecer (netto) per kg: Putih 90.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 80000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-herringbone-ultracool",
+   "n": "Poly Herringbone Ultracool",
+   "gsm": 130,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "130 gsm, lebar 74\". Ecer (netto) per kg: Putih 91.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 81500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-micro-spandex",
+   "n": "Poly Micro Spandex",
+   "gsm": 170,
+   "lebar": 175.3,
+   "tub": false,
+   "ket": "170 gsm, lebar 69\". Ecer (netto) per kg: Putih 91.500.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 81500,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-micro-spandex-hole-mesh",
+   "n": "Poly Micro Spandex Hole Mesh",
+   "gsm": 240,
+   "lebar": 160.0,
+   "tub": false,
+   "ket": "240 gsm, lebar 63\". Ecer (netto) per kg: Putih 96.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 86000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-double-knit-micro-filament-hole-kotak",
+   "n": "Double Knit Micro Filament Hole Kotak",
+   "gsm": 175,
+   "lebar": 0.0,
+   "tub": false,
+   "ket": "175 gsm. Lebar \"relax\" (tidak tertulis angka).. Ecer (netto) per kg: Putih 96.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 86000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-poly-fleece-360-uk",
+   "n": "Poly Fleece 360 UK",
+   "gsm": 360,
+   "lebar": 188.0,
+   "tub": false,
+   "ket": "360 gsm, lebar 74\". Untuk sublim.. Ecer (netto) per kg: Putih 98.000.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 88000,
+     "u": "kg",
+     "w": "Putih",
+     "d": "2026-10-01",
+     "r": 106000
+    }
+   ]
+  },
+  {
+   "id": "kat-nirwana-micro-parasut-l",
+   "n": "Micro Parasut L",
+   "gsm": 0,
+   "lebar": 0,
+   "tub": false,
+   "ket": "Bahan puffer jaket. All colour Rp 46.000 per yard.",
+   "harga": [
+    {
+     "t": "kat-nirwana",
+     "h": 46000,
+     "u": "yard",
+     "w": "All color",
+     "d": "2026-10-01"
     }
    ]
   },
