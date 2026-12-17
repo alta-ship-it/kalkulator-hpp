@@ -1,5 +1,5 @@
 {
- "ver": "2026-12-17a",
+ "ver": "2026-12-17b",
  "tokos": [
   {
    "id": "kat-adnan",
@@ -132,6 +132,13 @@
    "a": "Bandung",
    "t": "",
    "c": "Dari quotation Della Hijabchic 12 Des 2026 (02NFO-QOU/202612.0629). Harga = harga per kg setelah diskon Rp 750/kg."
+  },
+  {
+   "id": "kat-kenari",
+   "n": "Kenari (PT Kenari Mulia Lestari / Fabriku)",
+   "a": "Jl. Kenari No. 14, Bandung 40117",
+   "t": "022-4206669, WA 0811-1111-6110",
+   "c": "Dari proforma invoice A035 order Della Hijabchic, 11 Nov 2026. Harga per roll per kg; roll ±15 kg kena harga ecer (Biru Tua 138.500, Burgundy 136.500)."
   }
  ],
  "bahans": [
@@ -6652,6 +6659,38 @@
      "w": "Grey",
      "d": "2026-12-12",
      "r": 134250
+    }
+   ]
+  },
+  {
+   "id": "kat-kenari-cotton-combed-24s-jersey",
+   "n": "Cotton Combed 24s Jersey (S COT 24 CM)",
+   "gsm": 180,
+   "lebar": 106.7,
+   "tub": true,
+   "ket": "Gramasi dan lebar tidak tertulis di nota; dipakai standar 24s (180 gsm) dan 42\" tubular. Ecer (roll ±15 kg): Biru Tua 138.500, Burgundy 136.500. Rib 1x1 (R COT 24 CM 1X1) Sage 127.500; rib warna lain belum ada. Order Della Hijabchic 11 Nov 2026.",
+   "harga": [
+    {
+     "t": "kat-kenari",
+     "h": 118500,
+     "u": "kg",
+     "w": "Sage",
+     "d": "2026-11-11",
+     "r": 127500
+    },
+    {
+     "t": "kat-kenari",
+     "h": 125500,
+     "u": "kg",
+     "w": "Biru Tua",
+     "d": "2026-11-11"
+    },
+    {
+     "t": "kat-kenari",
+     "h": 123500,
+     "u": "kg",
+     "w": "Burgundy",
+     "d": "2026-11-11"
     }
    ]
   }
